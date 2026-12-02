@@ -1,0 +1,2 @@
+body { background: #000 url("../img/fondo.gif") repeat; color: #fff; font-family: "Comic Sans MS", cursive; }
+.caja { border: 3px solid #0ff; box-shadow: 0 0 12px #f0f; background: #fff; color: #00f; width: 250px; padding: 10px; }
