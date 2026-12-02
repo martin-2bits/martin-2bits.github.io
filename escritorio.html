@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>escritorio ~ martín</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<!--
+  ESCRITORIO VIRTUAL (inspirado en whoishohokam.neocities.org)
+  - Los íconos de la izquierda abren ventanas.
+  - Cada ventana es un <section class="ventana"> con un id. Las que tienen
+    el atributo "hidden" empiezan cerradas.
+  - Cualquier botón con data-ventana="ID" abre la ventana con ese id
+    (íconos, menú Inicio, links dentro de otras ventanas). Eso lo maneja js/main.js.
+  - El contenido de cada ventana usa la estructura de cajas
+    (inspirada en midnightarcade.net): .marco, .caja, .tarjeta, etc.
+-->
+<body class="pagina-escritorio">
+
+  <div class="escritorio">
+
+    <!-- ============ IMÁGENES DECORATIVAS DEL FONDO ============ -->
+    <!-- Quedan detrás de íconos y ventanas. Su posición está en style.css (.deco-...) -->
+    <img class="decoracion deco-pistola" src="img/rainbow-skeleton-gun.gif" alt="">
+    <img class="decoracion deco-albert" src="img/albert.jpeg" alt="">
+    <img class="decoracion deco-perro" src="img/perro.jpeg" alt="">
+
+    <!-- ============ ÍCONOS DEL ESCRITORIO ============ -->
+    <!-- Los íconos son emojis por ahora. Para usar una imagen, cambia
+         <span class="icono-img">🖥️</span> por <img class="icono-img" src="img/iconos/..." alt=""> -->
+    <ul class="iconos">
+      <li><button class="icono" data-ventana="v-bienvenida"><span class="icono-img">🖥️</span><span class="icono-texto">Bienvenida</span></button></li>
+      <li><button class="icono" data-ventana="v-sobre-mi"><span class="icono-img">🙂</span><span class="icono-texto">Sobre mí</span></button></li>
+      <li><button class="icono" data-ventana="v-redes"><span class="icono-img">🌐</span><span class="icono-texto">Mis redes</span></button></li>
+      <li><button class="icono" data-ventana="v-pensamientos"><span class="icono-img">📝</span><span class="icono-texto">Pensamientos</span></button></li>
+      <li><button class="icono" data-ventana="v-reproductor"><span class="icono-img">💿</span><span class="icono-texto">Reproductor</span></button></li>
+      <li><button class="icono" data-ventana="v-paint"><span class="icono-img">🎨</span><span class="icono-texto">Paint</span></button></li>
+      <li><a class="icono" href="index.html"><span class="icono-img">🚪</span><span class="icono-texto">Salir</span></a></li>
+    </ul>
+
+
+    <!-- ============ VENTANA: BIENVENIDA (abierta al entrar) ============ -->
+    <section class="ventana" id="v-bienvenida">
+      <header class="ventana-barra">
+        <span class="ventana-titulo">bienvenida.exe</span>
+        <span class="ventana-botones">
+          <button class="btn-min" title="Minimizar">_</button>
+          <button class="btn-cerrar" title="Cerrar">X</button>
+        </span>
+      </header>
+
+      <div class="ventana-cuerpo">
+        <div class="marco">
+
+          <!-- Cabecera: frase chica arriba + título grande en recuadro -->
+          <div class="marco-cabecera">
+            <p class="etiqueta">// cine • música • libros • ingeniería //</p>
+            <h1 class="titulo-neon">MARTÍN<span class="cursor">_</span></h1>
+          </div>
+
+          <!-- Cita -->
+          <blockquote class="cita">
+            "Aquí va una cita que te guste."
+            <cite>— autor, obra (año)</cite>
+          </blockquote>
+
+          <!-- Barra con texto que se desliza -->
+          <marquee class="ticker" scrollamount="4">
+            ÚLTIMA ACTUALIZACIÓN: [DIC 2026] ~ armando el sitio ~ pronto más cosas...
+          </marquee>
+
+          <hr class="divisor">
+
+          <!-- Dos columnas: menú lateral + contenido principal -->
+          <div class="columnas">
+
+            <aside class="caja caja-lateral">
+              <h2 class="caja-titulo">Navegación</h2>
+              <ul class="lista-nav">
+                <li><button data-ventana="v-sobre-mi">Sobre mí</button></li>
+                <li><button data-ventana="v-redes">Mis redes</button></li>
+                <li><button data-ventana="v-pensamientos">Pensamientos</button></li>
+                <li><button data-ventana="v-reproductor">Reproductor</button></li>
+                <li><button data-ventana="v-paint">Paint</button></li>
+              </ul>
+
+              <h2 class="caja-titulo">Últimos pensamientos</h2>
+              <ul class="lista-estrella">
+                <li><a href="pensamientos/primer-ensayo.html">Título de mi primer ensayo</a></li>
+              </ul>
+            </aside>
+
+            <div class="caja caja-principal">
+              <h2 class="caja-titulo-grande">Bienvenido/a a mi escritorio</h2>
+              <p>
+                Esta es mi página personal. Haz clic en los íconos de la izquierda
+                para abrir ventanas. Puedes arrastrarlas desde la barra de título,
+                minimizarlas con <b>_</b> y cerrarlas con <b>X</b>.
+              </p>
+
+              <!-- "Buscador" con estilo de terminal (por ahora solo decorativo) -->
+              <label class="terminal">
+                <span class="terminal-prompt">C:\&gt; BUSCAR.EXE -q</span>
+                <input type="text" placeholder="escribe algo..." aria-label="buscar">
+              </label>
+
+              <h2 class="caja-titulo-grande">Lo más reciente</h2>
+              <div class="tarjetas">
+                <article class="tarjeta">
+                  <p class="tarjeta-categoria">// pensamientos</p>
+                  <h3>Título de mi primer ensayo</h3>
+                  <p>Una línea que resuma el ensayo.</p>
+                </article>
+                <article class="tarjeta tarjeta-alt">
+                  <p class="tarjeta-categoria">// escuchando</p>
+                  <h3>Álbum de la semana</h3>
+                  <p>Artista — Álbum (año)</p>
+                </article>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============ VENTANA: SOBRE MÍ ============ -->
+    <section class="ventana" id="v-sobre-mi" hidden>
+      <header class="ventana-barra">
+        <span class="ventana-titulo">sobre_mi.txt</span>
+        <span class="ventana-botones">
+          <button class="btn-min" title="Minimizar">_</button>
+          <button class="btn-cerrar" title="Cerrar">X</button>
+        </span>
+      </header>
+      <div class="ventana-cuerpo">
+        <div class="marco">
+          <div class="columnas">
+            <aside class="caja caja-lateral">
+              <h2 class="caja-titulo">My Status</h2>
+              <p class="estado">😴 estudiando para el certamen...</p>
+              <p class="estado-fecha">actualizado: 02/12/2026</p>
+            </aside>
+            <div class="caja caja-principal">
+              <h2 class="caja-titulo-grande">Hola, soy Martín</h2>
+              <p>Estudiante de Ingeniería Eléctrica. Aquí va una presentación corta.</p>
+
+              <h2 class="caja-titulo-grande">Intereses</h2>
+              <div class="tarjetas">
+                <article class="tarjeta"><p class="tarjeta-categoria">// cine</p><h3>Película favorita</h3><p>...</p></article>
+                <article class="tarjeta tarjeta-alt"><p class="tarjeta-categoria">// música</p><h3>Álbum favorito</h3><p>...</p></article>
+                <article class="tarjeta"><p class="tarjeta-categoria">// libros</p><h3>Libro favorito</h3><p>...</p></article>
+                <article class="tarjeta tarjeta-alt"><p class="tarjeta-categoria">// otros</p><h3>Otra cosa</h3><p>...</p></article>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============ VENTANA: MIS REDES ============ -->
+    <section class="ventana" id="v-redes" hidden>
+      <header class="ventana-barra">
+        <span class="ventana-titulo">mis_redes.lnk</span>
+        <span class="ventana-botones">
+          <button class="btn-min" title="Minimizar">_</button>
+          <button class="btn-cerrar" title="Cerrar">X</button>
+        </span>
+      </header>
+      <div class="ventana-cuerpo">
+        <div class="marco">
+          <div class="caja">
+            <h2 class="caja-titulo">Dónde califico cosas</h2>
+            <!-- target="_blank" abre el link en otra pestaña (así no se cierra tu página);
+                 rel="noopener" es una medida de seguridad que va siempre con _blank -->
+            <ul class="lista-nav">
+              <li><a href="https://letterboxd.com/martin_bits/" target="_blank" rel="noopener">Letterboxd</a> — películas</li>
+              <li><a href="https://www.albumoftheyear.org/user/martin-bits/" target="_blank" rel="noopener">AOTY</a> — álbumes</li>
+              <li><a href="https://www.last.fm/user/tim_24b" target="_blank" rel="noopener">Last.fm</a> — lo que escucho</li>
+              <li><a href="https://www.goodreads.com/user/show/196049892-mart-n-medel" target="_blank" rel="noopener">Goodreads</a> — libros</li>
+              <li><a href="https://myanimelist.net/profile/martin_bits" target="_blank" rel="noopener">MyAnimeList</a> — anime</li>
+            </ul>
+
+            <h2 class="caja-titulo">Otros</h2>
+            <ul class="lista-nav">
+              <li><a href="https://github.com/martin-2bits" target="_blank" rel="noopener">GitHub</a> — el código de esta página</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============ VENTANA: PENSAMIENTOS ============ -->
+    <section class="ventana" id="v-pensamientos" hidden>
+      <header class="ventana-barra">
+        <span class="ventana-titulo">pensamientos/</span>
+        <span class="ventana-botones">
+          <button class="btn-min" title="Minimizar">_</button>
+          <button class="btn-cerrar" title="Cerrar">X</button>
+        </span>
+      </header>
+      <div class="ventana-cuerpo">
+        <div class="marco">
+          <div class="caja">
+            <h2 class="caja-titulo">Ensayos</h2>
+            <!-- Cada ensayo nuevo: agrega un <li> aquí y en pensamientos/index.html -->
+            <ul class="lista-estrella">
+              <li><a href="pensamientos/primer-ensayo.html">Título de mi primer ensayo</a> <span class="fecha">02/12/2026</span></li>
+            </ul>
+            <p><a href="pensamientos/index.html">» ver todos los pensamientos</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============ VENTANA: REPRODUCTOR (inspirado en fungi-genesis) ============ -->
+    <!-- La lista de canciones se edita en js/reproductor.js -->
+    <section class="ventana" id="v-reproductor" hidden>
+      <header class="ventana-barra">
+        <span class="ventana-titulo">reproductor.exe</span>
+        <span class="ventana-botones">
+          <button class="btn-min" title="Minimizar">_</button>
+          <button class="btn-cerrar" title="Cerrar">X</button>
+        </span>
+      </header>
+      <div class="ventana-cuerpo">
+        <div class="reproductor">
+          <img class="rep-portada" id="rep-portada" src="" alt="" hidden>
+          <span class="hueco-img rep-portada" id="rep-sin-portada">sin portada</span>
+          <div class="rep-info">
+            <p class="rep-titulo" id="rep-titulo">—</p>
+            <p class="rep-contador" id="rep-contador">—</p>
+          </div>
+          <input class="rep-progreso" id="rep-progreso" type="range" min="0" max="100" value="0" aria-label="progreso">
+          <div class="rep-controles">
+            <button id="rep-anterior" title="Anterior">⏮</button>
+            <button id="rep-play" title="Reproducir">▶</button>
+            <button id="rep-siguiente" title="Siguiente">⏭</button>
+          </div>
+          <!-- Aviso que aparece solo si el navegador bloquea la música automática -->
+          <p class="rep-aviso" id="rep-aviso" hidden>🔇 haz clic en cualquier parte para el sonido</p>
+          <!-- El elemento <audio> es el que realmente suena; no se ve porque no tiene "controls" -->
+          <audio id="rep-audio"></audio>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============ VENTANA: PAINT (inspirado en fungi-genesis) ============ -->
+    <section class="ventana" id="v-paint" hidden>
+      <header class="ventana-barra">
+        <span class="ventana-titulo">paint.exe</span>
+        <span class="ventana-botones">
+          <button class="btn-min" title="Minimizar">_</button>
+          <button class="btn-cerrar" title="Cerrar">X</button>
+        </span>
+      </header>
+      <div class="ventana-cuerpo">
+        <div class="paint">
+          <div class="paint-herramientas">
+            <button class="paint-herr activa" data-herramienta="lapiz">✏️ Lápiz</button>
+            <button class="paint-herr" data-herramienta="goma">🧽 Goma</button>
+            <label>Tamaño <input id="paint-tamano" type="range" min="1" max="30" value="4"></label>
+          </div>
+          <canvas id="paint-lienzo" width="560" height="340"></canvas>
+          <div class="paint-paleta">
+            <!-- Cada botón guarda su color en data-color -->
+            <button data-color="#000000" style="background:#000000" title="negro"></button>
+            <button data-color="#ffffff" style="background:#ffffff" title="blanco"></button>
+            <button data-color="#808080" style="background:#808080" title="gris"></button>
+            <button data-color="#ff0000" style="background:#ff0000" title="rojo"></button>
+            <button data-color="#ff8800" style="background:#ff8800" title="naranjo"></button>
+            <button data-color="#ffee00" style="background:#ffee00" title="amarillo"></button>
+            <button data-color="#22cc44" style="background:#22cc44" title="verde"></button>
+            <button data-color="#00ccff" style="background:#00ccff" title="celeste"></button>
+            <button data-color="#2244ff" style="background:#2244ff" title="azul"></button>
+            <button data-color="#aa33ff" style="background:#aa33ff" title="morado"></button>
+            <button data-color="#ff66cc" style="background:#ff66cc" title="rosado"></button>
+            <input id="paint-color" type="color" value="#000000" title="otro color">
+          </div>
+          <div class="paint-acciones">
+            <button id="paint-deshacer">Deshacer</button>
+            <button id="paint-limpiar">Limpiar</button>
+            <button id="paint-guardar">Guardar dibujo</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+
+  <!-- ============ BARRA DE TAREAS ============ -->
+  <footer class="barra-tareas">
+    <button class="boton-inicio">⊞ Inicio</button>
+    <div class="tareas"></div>   <!-- aquí main.js agrega un botón por ventana abierta -->
+    <div class="reloj" id="reloj">--:--</div>
+  </footer>
+
+  <!-- Menú Inicio (aparece al apretar "Inicio") -->
+  <nav class="menu-inicio" hidden>
+    <button data-ventana="v-bienvenida">🖥️ Bienvenida</button>
+    <button data-ventana="v-sobre-mi">🙂 Sobre mí</button>
+    <button data-ventana="v-redes">🌐 Mis redes</button>
+    <button data-ventana="v-pensamientos">📝 Pensamientos</button>
+    <button data-ventana="v-reproductor">💿 Reproductor</button>
+    <button data-ventana="v-paint">🎨 Paint</button>
+    <a href="index.html">🚪 Salir</a>
+  </nav>
+
+  <script src="js/main.js"></script>
+  <script src="js/reproductor.js"></script>
+  <script src="js/paint.js"></script>
+</body>
+</html>

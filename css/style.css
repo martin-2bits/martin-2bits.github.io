@@ -1,2 +1,644 @@
-body { background: #000 url("../img/fondo.gif") repeat; color: #fff; font-family: "Comic Sans MS", cursive; }
-.caja { border: 3px solid #0ff; box-shadow: 0 0 12px #f0f; background: #fff; color: #00f; width: 250px; padding: 10px; }
+/* =====================================================================
+   style.css — estilos de todo el sitio
+   Índice:
+     1. Variables (colores y fuentes: cámbialos aquí y cambia todo el sitio)
+     2. Base
+     3. Fondo estrellado
+     4. Pantalla de entrada (index.html)
+     5. Escritorio: íconos, ventanas, barra de tareas, menú Inicio
+     6. Estructura de cajas (contenido de las ventanas y de los ensayos)
+     7. Reproductor
+     8. Paint
+     9. Pensamientos / ensayos + colores de Waline
+    10. Pantallas chicas (celular)
+   ===================================================================== */
+
+
+/* ---------- 1. Variables ---------- */
+/* Una variable CSS se define con --nombre y se usa con var(--nombre). */
+:root {
+  /* Contenido (estilo midnightarcade, con tus colores) */
+  --fondo: #000;
+  --fondo-caja: #0c0a10;
+  --texto: #e6e6e6;
+  --texto-suave: #9a9aa6;
+  --acento: #ff2a4d;        /* rojo: títulos, bordes principales */
+  --acento-2: #33e0ff;      /* celeste: segundo color de bordes y links */
+  --acento-3: #66ff66;      /* verde: ticker y terminal */
+  --borde: #3a2a36;
+
+  /* "Cromo" de las ventanas (estilo Windows clásico) */
+  --cromo: #c0c0c0;
+  --cromo-luz: #ffffff;
+  --cromo-sombra: #808080;
+  --cromo-oscuro: #000000;
+  --barra-desde: #5a0010;   /* degradado de la barra de título */
+  --barra-hasta: #e0113a;
+
+  /* Fuentes (todas vienen instaladas en Windows; no hay que descargar nada) */
+  --fuente-texto: "Courier New", "Lucida Console", monospace;
+  --fuente-ventana: Tahoma, "MS Sans Serif", Verdana, sans-serif;
+  --fuente-titulo: Impact, "Arial Black", sans-serif;
+}
+
+
+/* ---------- 2. Base ---------- */
+* { box-sizing: border-box; }   /* el ancho incluye borde y padding */
+
+/* El atributo hidden debe ocultar SIEMPRE, aunque otra regla diga display:flex */
+[hidden] { display: none !important; }
+
+html, body { margin: 0; }
+
+body {
+  background-color: var(--fondo);
+  color: var(--texto);
+  font-family: var(--fuente-texto);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+a { color: var(--acento-2); }
+a:hover { color: var(--acento); }
+
+/* Recuadro gris para imágenes que aún no tienes: reemplázalo por un <img> */
+.hueco-img {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 88px;
+  height: 88px;
+  border: 2px dashed var(--texto-suave);
+  color: var(--texto-suave);
+  font-size: 12px;
+  text-align: center;
+}
+
+
+/* ---------- 3. Fondo estrellado ---------- */
+/* Hecho con dos capas de radial-gradient: cada una dibuja un puntito
+   que se repite cada X píxeles (background-size). Sin imágenes. */
+.fondo-estrellas {
+  background-color: #000;
+  background-image:
+    radial-gradient(circle, #ff3344 1.5px, transparent 2.5px),
+    radial-gradient(circle, #552228 1px, transparent 1.5px);
+  background-size: 220px 220px, 70px 70px;
+  background-position: 0 0, 35px 45px;
+}
+
+
+/* ---------- 4. Pantalla de entrada ---------- */
+.entrada {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;   /* todo apilado hacia abajo */
+  align-items: center;      /* centrado horizontal */
+  padding: 30px 16px;
+  text-align: center;
+}
+
+.entrada-titulo { margin: 0 0 16px; }
+.entrada-titulo img { width: 260px; height: auto; }
+
+/* Calavera: el GIF mide 184x136, lo mostramos más grande */
+.entrada-gif { width: 400px; max-width: 100%; height: auto; }
+
+.entrada-boton {
+  margin-top: 26px;
+  font-family: Arial, sans-serif;
+  font-size: 20px;
+  font-weight: bold;
+  letter-spacing: 10px;       /* letras separadas */
+  color: #c4001c;
+  text-decoration: none;
+}
+.entrada-boton:hover { color: #ff2a4d; }
+
+/* La palabra "enter" brilla y late */
+.entrada-enter {
+  color: #ff1a3c;
+  text-shadow: 0 0 8px #ff0022, 0 0 16px #ff0022;
+  animation: latido 1.2s ease-in-out infinite;
+}
+@keyframes latido {
+  50% { text-shadow: 0 0 2px #ff0022; opacity: 0.6; }
+}
+
+/* Línea de sangre (blood.gif mide 532px de ancho) */
+.entrada-sangre { width: 532px; max-width: 100%; margin: 12px 0 30px; }
+
+/* Meme: texto de fuego arriba, esqueleto abajo, centrados en columna */
+.meme {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.meme-texto { width: 300px; max-width: 90%; }
+.meme-esqueleto { width: 320px; max-width: 90%; margin-top: -6px; }
+
+/* Esqueletos pegados a las esquinas de la pantalla.
+   position: fixed = no se mueven aunque hagas scroll.
+   pointer-events: none = los clics "atraviesan" la imagen. */
+.esquina {
+  position: fixed;
+  bottom: 0;
+  height: auto;
+  pointer-events: none;
+}
+.esquina-izq { left: 0; width: 260px; }
+.esquina-der { right: 0; width: 240px; }
+
+.entrada-pie {
+  margin-top: auto;
+  padding-top: 30px;
+  font-size: 12px;
+  color: #772030;
+}
+
+
+/* ---------- 5. Escritorio ---------- */
+/* Fondo de pantalla: el GIF estirado para cubrir toda la ventana (cover).
+   El color de atrás se ve mientras el GIF (7 MB) carga. */
+.pagina-escritorio {
+  background: #3a6ea5 url("../img/fondo.gif") center / cover no-repeat fixed;
+}
+
+/* Imágenes decorativas sobre el fondo, detrás de íconos y ventanas */
+.decoracion {
+  position: absolute;
+  z-index: 0;
+  height: auto;
+  pointer-events: none;
+}
+.deco-pistola { right: 30px; bottom: 20px; width: 340px; }   /* la principal: grande */
+.deco-albert  { right: 380px; top: 20px; width: 170px; border: 4px ridge #fff; }
+.deco-perro   { right: 400px; bottom: 30px; width: 170px; border: 4px ridge #fff; }
+
+.escritorio {
+  position: fixed;
+  inset: 0 0 36px 0;        /* ocupa toda la pantalla menos la barra de tareas */
+  overflow: hidden;
+}
+
+/* Íconos: grilla que se llena en columnas, de arriba hacia abajo */
+.iconos {
+  position: relative;
+  z-index: 1;               /* encima de las imágenes decorativas */
+  list-style: none;
+  margin: 0;
+  padding: 10px;
+  height: 100%;
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(auto-fill, 90px);
+  grid-auto-columns: 84px;
+  gap: 4px;
+  width: max-content;
+}
+
+.icono {
+  width: 84px;
+  height: 86px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  background: none;
+  border: 1px solid transparent;
+  color: #fff;
+  font-family: var(--fuente-ventana);
+  font-size: 12px;
+  text-decoration: none;
+  text-shadow: 1px 1px 0 #000;
+  cursor: pointer;
+}
+.icono:hover, .icono:focus { border: 1px dotted #fff; background: rgba(224, 17, 58, 0.35); }
+.icono-img { font-size: 34px; width: 40px; height: 40px; line-height: 40px; }
+
+/* Ventanas. Cada una define su posición y ancho con variables (ver más abajo) */
+.ventana {
+  position: absolute;
+  left: var(--x, 120px);
+  top: var(--y, 30px);
+  width: var(--ancho, 500px);
+  max-width: calc(100vw - var(--x, 120px) - 10px);  /* nunca se sale por la derecha */
+  max-height: calc(100% - 10px);
+  display: flex;
+  flex-direction: column;
+  background: var(--cromo);
+  /* Borde "en relieve": claro arriba/izquierda, oscuro abajo/derecha */
+  border: 2px solid;
+  border-color: var(--cromo-luz) var(--cromo-oscuro) var(--cromo-oscuro) var(--cromo-luz);
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.5);
+  font-family: var(--fuente-ventana);
+}
+
+/* Posición inicial y tamaño de cada ventana */
+#v-bienvenida   { --x: 200px; --y: 20px;  --ancho: 760px; }
+#v-sobre-mi     { --x: 260px; --y: 60px;  --ancho: 700px; }
+#v-redes        { --x: 320px; --y: 100px; --ancho: 420px; }
+#v-pensamientos { --x: 380px; --y: 80px;  --ancho: 480px; }
+/* El reproductor se ancla a la esquina superior DERECHA (right en vez de left) */
+#v-reproductor  { left: auto; right: 12px; --y: 12px; --ancho: 300px; }
+#v-paint        { --x: 240px; --y: 40px;  --ancho: 620px; }
+
+.ventana-barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 3px 4px 3px 8px;
+  background: linear-gradient(90deg, #808080, #b0b0b0);  /* inactiva: gris */
+  color: #fff;
+  font-weight: bold;
+  font-size: 13px;
+  cursor: move;
+  user-select: none;     /* para que al arrastrar no se seleccione el texto */
+  touch-action: none;    /* para poder arrastrar con el dedo */
+}
+.ventana.activa .ventana-barra {
+  background: linear-gradient(90deg, var(--barra-desde), var(--barra-hasta));
+}
+
+.ventana-botones { display: flex; gap: 2px; }
+
+/* Botón clásico (se reutiliza en varias partes) */
+.ventana-botones button,
+.barra-tareas button,
+.paint button,
+.rep-controles button {
+  background: var(--cromo);
+  border: 2px solid;
+  border-color: var(--cromo-luz) var(--cromo-oscuro) var(--cromo-oscuro) var(--cromo-luz);
+  font-family: var(--fuente-ventana);
+  cursor: pointer;
+}
+.ventana-botones button:active,
+.barra-tareas button:active,
+.paint button:active,
+.rep-controles button:active {
+  border-color: var(--cromo-oscuro) var(--cromo-luz) var(--cromo-luz) var(--cromo-oscuro);
+}
+.ventana-botones button { width: 22px; height: 20px; padding: 0; font-size: 11px; font-weight: bold; }
+
+.ventana-cuerpo {
+  overflow: auto;          /* barra de scroll si el contenido no cabe */
+  margin: 3px;
+  border: 2px solid;
+  border-color: var(--cromo-sombra) var(--cromo-luz) var(--cromo-luz) var(--cromo-sombra);
+  background: var(--fondo-caja);
+  font-family: var(--fuente-texto);
+}
+
+/* Barra de tareas */
+.barra-tareas {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px;
+  background: var(--cromo);
+  border-top: 2px solid var(--cromo-luz);
+  font-family: var(--fuente-ventana);
+  font-size: 12px;
+}
+.boton-inicio { height: 28px; padding: 0 10px; font-weight: bold; }
+.tareas { flex: 1; display: flex; gap: 3px; overflow: hidden; }
+.tarea {
+  height: 28px;
+  max-width: 160px;
+  padding: 0 8px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;   /* "..." si el nombre es muy largo */
+}
+.barra-tareas .tarea.activa {
+  border-color: var(--cromo-oscuro) var(--cromo-luz) var(--cromo-luz) var(--cromo-oscuro);
+  background: #dcdcdc;
+}
+.reloj {
+  padding: 4px 10px;
+  border: 1px solid;
+  border-color: var(--cromo-sombra) var(--cromo-luz) var(--cromo-luz) var(--cromo-sombra);
+}
+
+/* Menú Inicio */
+.menu-inicio {
+  position: fixed;
+  left: 3px;
+  bottom: 36px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  min-width: 190px;
+  padding: 3px;
+  background: var(--cromo);
+  border: 2px solid;
+  border-color: var(--cromo-luz) var(--cromo-oscuro) var(--cromo-oscuro) var(--cromo-luz);
+  border-left: 24px solid var(--barra-desde);   /* franja de color a la izquierda */
+  font-family: var(--fuente-ventana);
+}
+.menu-inicio button,
+.menu-inicio a {
+  padding: 6px 10px;
+  background: none;
+  border: none;
+  color: #000;
+  text-align: left;
+  text-decoration: none;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.menu-inicio button:hover,
+.menu-inicio a:hover { background: var(--barra-hasta); color: #fff; }
+
+
+/* ---------- 6. Estructura de cajas (inspirada en midnightarcade) ---------- */
+.marco {
+  padding: 22px;
+  border: 1px solid var(--acento);
+  box-shadow: inset 0 0 14px rgba(255, 42, 77, 0.35);
+  /* rayitas horizontales tipo monitor CRT */
+  background-image: repeating-linear-gradient(transparent 0 2px, rgba(255, 255, 255, 0.025) 2px 3px);
+}
+
+.marco-cabecera { text-align: center; }
+
+.etiqueta {
+  margin: 0 0 14px;
+  color: var(--acento);
+  font-weight: bold;
+  letter-spacing: 3px;
+  font-size: 13px;
+}
+
+.titulo-neon {
+  display: inline-block;
+  margin: 0;
+  padding: 16px 40px;
+  border: 2px solid var(--acento);
+  box-shadow: 0 0 10px var(--acento);
+  font-family: var(--fuente-titulo);
+  font-size: 54px;
+  letter-spacing: 6px;
+  color: var(--acento-2);
+  text-shadow: 3px 0 0 var(--acento), 0 0 12px var(--acento-2);
+}
+
+/* Cursor que parpadea */
+.cursor { animation: parpadeo 1s steps(1) infinite; color: var(--acento); }
+@keyframes parpadeo { 50% { opacity: 0; } }
+
+.cita {
+  margin: 20px auto;
+  max-width: 600px;
+  text-align: center;
+  font-style: italic;
+  color: var(--texto-suave);
+}
+.cita cite {
+  display: block;
+  margin-top: 8px;
+  font-style: normal;
+  font-weight: bold;
+  color: var(--acento);
+  font-size: 13px;
+}
+
+.ticker {
+  display: block;
+  padding: 6px;
+  border: 1px solid var(--acento-3);
+  color: var(--acento-3);
+  font-size: 13px;
+}
+
+.divisor {
+  margin: 22px 0;
+  border: none;
+  border-top: 2px dashed var(--acento-2);
+}
+
+/* Dos columnas: la izquierda angosta, la derecha ocupa el resto */
+.columnas {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.caja {
+  padding: 16px 20px;
+  border: 1px solid var(--acento-2);
+  background: rgba(0, 0, 0, 0.4);
+}
+.caja-lateral { border-color: var(--acento); }
+
+.caja-titulo {
+  margin: 0 0 12px;
+  padding-bottom: 6px;
+  border-bottom: 1px dashed var(--acento);
+  color: var(--acento);
+  text-transform: uppercase;
+  font-size: 16px;
+  letter-spacing: 1px;
+}
+.caja-titulo ~ .caja-titulo { margin-top: 22px; }
+
+.caja-titulo-grande {
+  margin: 0 0 12px;
+  color: var(--acento-2);
+  text-transform: uppercase;
+  font-size: 20px;
+}
+.caja-titulo-grande:not(:first-child) { margin-top: 26px; color: var(--acento); }
+
+/* Lista con triangulito ▸ */
+.lista-nav { list-style: none; margin: 0; padding: 0; }
+.lista-nav li { margin: 6px 0; }
+.lista-nav li::before { content: "▸ "; color: var(--texto); }
+.lista-nav a,
+.lista-nav button {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  font-weight: bold;
+  color: var(--acento-2);
+  cursor: pointer;
+  text-decoration: none;
+}
+.lista-nav a:hover,
+.lista-nav button:hover { color: var(--acento); text-decoration: underline; }
+
+/* Lista con estrellita ★ */
+.lista-estrella { list-style: none; margin: 0; padding: 0; font-size: 13px; }
+.lista-estrella li { margin: 6px 0; }
+.lista-estrella li::before { content: "★ "; }
+
+.fecha { color: var(--texto-suave); font-size: 12px; }
+
+/* Buscador estilo terminal */
+.terminal {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 18px 0;
+  padding: 12px 14px;
+  border: 1px solid var(--acento-2);
+}
+.terminal-prompt { color: var(--acento); font-weight: bold; white-space: nowrap; }
+.terminal input {
+  flex: 1;
+  min-width: 0;
+  background: none;
+  border: none;
+  outline: none;
+  color: var(--acento-3);
+  font: inherit;
+}
+
+/* Tarjetas con borde de color a la izquierda */
+.tarjetas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));  /* tantas columnas como quepan */
+  gap: 14px;
+}
+.tarjeta {
+  padding: 12px 14px;
+  border-left: 4px solid var(--acento-2);
+  background: rgba(255, 255, 255, 0.04);
+}
+.tarjeta-alt { border-left-color: var(--acento); }
+.tarjeta h3 { margin: 4px 0; font-size: 16px; }
+.tarjeta p { margin: 0; font-size: 13px; }
+.tarjeta-categoria { color: var(--acento-2); font-weight: bold; letter-spacing: 1px; }
+.tarjeta-alt .tarjeta-categoria { color: var(--acento); }
+
+.estado { font-size: 14px; }
+.estado-fecha { font-size: 11px; color: var(--texto-suave); }
+
+
+/* ---------- 7. Reproductor ---------- */
+.reproductor {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 16px;
+  background: #e8e8e8;
+  color: #000;
+  font-family: var(--fuente-ventana);
+}
+.rep-portada { width: 120px; height: 120px; object-fit: cover; }
+.reproductor .hueco-img { border-color: #888; color: #666; }
+.rep-info { text-align: center; }
+.rep-info p { margin: 0; }
+.rep-titulo { font-weight: bold; }
+.rep-contador { color: #555; font-size: 12px; }
+.rep-progreso { width: 100%; }
+.rep-controles { display: flex; gap: 6px; }
+.rep-controles button { width: 42px; height: 26px; }
+.rep-aviso { margin: 0; font-size: 12px; color: #b00018; text-align: center; }
+
+
+/* ---------- 8. Paint ---------- */
+.paint {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  background: var(--cromo);
+  color: #000;
+  font-family: var(--fuente-ventana);
+  font-size: 12px;
+}
+.paint-herramientas,
+.paint-paleta,
+.paint-acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.paint-herr { padding: 3px 8px; }
+.paint .paint-herr.activa {
+  border-color: var(--cromo-oscuro) var(--cromo-luz) var(--cromo-luz) var(--cromo-oscuro);
+  background: #dcdcdc;
+}
+#paint-lienzo {
+  width: 100%;              /* se ve del ancho de la ventana... */
+  height: auto;             /* ...manteniendo la proporción */
+  background: #fff;
+  border: 2px solid;
+  border-color: var(--cromo-sombra) var(--cromo-luz) var(--cromo-luz) var(--cromo-sombra);
+  cursor: crosshair;
+  touch-action: none;       /* para dibujar con el dedo sin mover la página */
+}
+.paint-paleta button { width: 22px; height: 22px; padding: 0; }
+.paint-paleta input[type="color"] { width: 34px; height: 24px; padding: 0; border: none; }
+.paint-acciones button { padding: 4px 12px; }
+
+
+/* ---------- 9. Pensamientos / ensayos ---------- */
+.pagina-ensayo .marco {
+  max-width: 820px;
+  margin: 30px auto;
+  background-color: var(--fondo-caja);
+}
+.nav-ensayo { margin-bottom: 18px; font-size: 13px; }
+.ensayo h1 { color: var(--acento-2); margin-top: 0; }
+.ensayo p { margin: 0 0 14px; }
+.visitas { color: var(--texto-suave); font-size: 13px; }
+
+/* Colores del widget de comentarios Waline */
+#waline {
+  --waline-theme-color: var(--acento);
+  --waline-active-color: var(--acento-2);
+  --waline-color: var(--texto);
+  --waline-bg-color: var(--fondo-caja);
+  --waline-bg-color-light: #1a1620;
+  --waline-border-color: var(--borde);
+  --waline-info-color: var(--texto-suave);
+  --waline-dark-grey: var(--texto-suave);
+  --waline-light-grey: var(--texto-suave);
+  --waline-white: #000;
+}
+
+
+/* ---------- 10. Pantallas chicas (celular) ---------- */
+/* @media aplica estas reglas SOLO si la pantalla mide 700px o menos */
+@media (max-width: 700px) {
+  .entrada-titulo img { width: 200px; }
+  .entrada-boton { font-size: 15px; letter-spacing: 5px; }
+  .esquina-izq { width: 120px; }
+  .esquina-der { width: 110px; }
+  .entrada { padding-bottom: 110px; }   /* espacio para que las esquinas no tapen el pie */
+
+  /* Escritorio: solo la pistola, más chica */
+  .deco-pistola { width: 170px; right: 10px; bottom: 10px; }
+  .deco-albert, .deco-perro { display: none; }
+  #v-reproductor { left: 8px; right: 8px; }
+
+  /* Íconos en filas arriba; ventanas a todo el ancho y sin arrastrar */
+  .iconos {
+    height: auto;
+    grid-auto-flow: row;
+    grid-template-columns: repeat(auto-fill, 84px);
+    grid-template-rows: none;
+    width: auto;
+  }
+  .ventana {
+    left: 8px;
+    right: 8px;
+    top: 8px;
+    width: auto;
+    max-width: none;
+  }
+  .ventana-barra { cursor: default; }
+
+  .columnas { grid-template-columns: 1fr; }   /* una sola columna */
+  .marco { padding: 14px; }
+  .titulo-neon { font-size: 34px; padding: 10px 16px; }
+  .tarea { max-width: 90px; }
+}

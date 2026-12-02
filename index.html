@@ -3,22 +3,45 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>~ el blog de martín ~</title>
+  <title>~ martín ~</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
-  <h1>HOLA</h1>
-  <marquee>*** bienvenidos***</marquee>
+<!--
+  PANTALLA DE ENTRADA (inspirada en trickortreatsimulator.neocities.org)
+  Es solo una "puerta": el botón lleva a escritorio.html.
+-->
+<body class="pagina-entrada fondo-estrellas">
 
-  <div class="caja">
-    <h2>mis redes</h2>
-    <ul>
-      <li><a href="https://letterboxd.com/TUUSUARIO">Letterboxd</a></li>
-      <li><a href="https://www.last.fm/user/TUUSUARIO">Last.fm</a></li>
-      <li><a href="https://www.albumoftheyear.org/user/TUUSUARIO">AOTY</a></li>
-    </ul>
-  </div>
+  <main class="entrada">
 
-  <script src="js/main.js"></script>
+    <!-- Título: el <h1> contiene la imagen; el alt es lo que "lee" Google o un lector de pantalla -->
+    <h1 class="entrada-titulo"><img src="img/welcome.gif" alt="Welcome"></h1>
+
+    <!-- Calavera grande -->
+    <img class="entrada-gif" src="img/skull.gif" alt="calavera">
+
+    <!-- El botón para entrar. "?autoplay=1" le avisa al escritorio que debe
+         abrir el reproductor y tocar la primera señal (ver final de js/reproductor.js) -->
+    <a class="entrada-boton" href="escritorio.html?autoplay=1">
+      [ click here to <span class="entrada-enter">enter</span> ]
+    </a>
+
+    <!-- Línea de sangre -->
+    <img class="entrada-sangre" src="img/blood.gif" alt="">
+
+    <!-- Meme: texto de fuego encima del esqueleto disparando.
+         <figure> agrupa imágenes que forman una sola cosa. -->
+    <figure class="meme">
+      <img class="meme-texto" src="img/fire-text-cool-text.gif" alt="AUTISM">
+      <img class="meme-esqueleto" src="img/excited-skeleton.gif" alt="esqueleto disparando">
+    </figure>
+
+    <p class="entrada-pie">best viewed at 1024x768 ~ hecho a mano con HTML y CSS</p>
+  </main>
+
+  <!-- Esqueletos fijos en las esquinas inferiores (position: fixed en el CSS) -->
+  <img class="esquina esquina-izq" src="img/skeleton-run.gif" alt="">
+  <img class="esquina esquina-der" src="img/skeleton-mad-skeleton.gif" alt="">
+
 </body>
 </html>
