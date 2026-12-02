@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Primer ensayo ~ martin</title>
+
+  <!-- Primero el CSS de Waline, después el tuyo para que el tuyo tenga prioridad -->
+  <link rel="stylesheet" href="https://unpkg.com/@waline/client@v3/dist/waline.css">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <nav>
+    <a href="../index.html">&laquo; inicio</a> |
+    <a href="index.html">pensamientos</a>
+  </nav>
+
+  <article>
+    <h1>Título de mi primer ensayo</h1>
+    <p class="fecha">2 de diciembre de 2026</p>
+
+    <p>
+      Aquí va el primer párrafo del ensayo.
+    </p>
+
+    <p>
+      Aquí va el segundo párrafo. Cada párrafo va dentro de su propia
+      etiqueta &lt;p&gt;.
+    </p>
+  </article>
+
+  <hr>
+
+  <p>Visitas: <span class="waline-pageview-count">...</span></p>
+
+  <section>
+    <h2>Comentarios</h2>
+    <div id="waline"></div>
+  </section>
+
+  <script type="module" src="../js/comments.js"></script>
+</body>
+</html>
