@@ -36,6 +36,8 @@
     <img class="decoracion deco-ikari" src="img/ikari-shinji.jpeg" alt="">
     <img class="decoracion deco-dio" src="img/dio.gif" alt="">
     <img class="decoracion deco-perro-cyber" src="img/perro_cyber.jpeg" alt="">
+    <!-- Escondida detrás de bienvenida.exe: aparece al mover o cerrar esa ventana -->
+    <img class="decoracion deco-l" src="img/L.gif" alt="">
 
     <!-- ============ ÍCONOS DEL ESCRITORIO ============ -->
     <!-- Cada ícono es una imagen de 32x32 px (pixel art) de la carpeta img/ -->
@@ -285,16 +287,16 @@
       <div class="ventana-cuerpo">
         <!-- Pestañas: cambian entre el panel de dibujo y la galería (js/galeria.js) -->
         <div class="pestanas">
-          <button class="pestana activa" data-panel="panel-dibujar">✏️ Dibujar</button>
-          <button class="pestana" data-panel="panel-galeria">🖼️ Galería</button>
+          <button class="pestana activa" data-panel="panel-dibujar"><img class="pestana-icono" src="img/lapiz.png" alt=""> Dibujar</button>
+          <button class="pestana" data-panel="panel-galeria"><img class="pestana-icono" src="img/galeria.png" alt=""> Galería</button>
         </div>
 
         <!-- ===== Panel 1: dibujar ===== -->
         <div class="panel-pestana" id="panel-dibujar">
         <div class="paint">
           <div class="paint-herramientas">
-            <button class="paint-herr activa" data-herramienta="lapiz">✏️ Lápiz</button>
-            <button class="paint-herr" data-herramienta="goma">🧽 Goma</button>
+            <button class="paint-herr activa" data-herramienta="lapiz"><img class="paint-icono" src="img/lapiz.png" alt=""> Lápiz</button>
+            <button class="paint-herr" data-herramienta="goma"><img class="paint-icono" src="img/goma.png" alt=""> Goma</button>
             <label>Tamaño <input id="paint-tamano" type="range" min="1" max="30" value="4"></label>
           </div>
           <canvas id="paint-lienzo" width="560" height="340"></canvas>

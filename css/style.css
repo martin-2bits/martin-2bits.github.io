@@ -233,6 +233,9 @@ a:hover { color: var(--acento); }
 .deco-jojo-dio   { right: 640px; top: 445px;   width: 300px; }
 .deco-perro-cyber{ right: 760px; top: 640px;   width: 160px; border: 4px ridge #fff; }
 .deco-perro      { right: 400px; bottom: 30px; width: 170px; border: 4px ridge #fff; }
+/* L (Death Note): detrás de bienvenida.exe (que va de left 200px a 960px).
+   Se mide con left, como esa ventana, para que siempre quede tapada por ella. */
+.deco-l          { left: 420px; top: 170px;   width: 300px; border: 4px ridge #fff; }
 
 .escritorio {
   position: fixed;
@@ -682,7 +685,9 @@ a:hover { color: var(--acento); }
 .paint-herramientas,
 .paint-paleta,
 .paint-acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-.paint-herr { padding: 3px 8px; }
+.paint-herr { display: flex; align-items: center; gap: 4px; padding: 3px 8px; }
+/* Íconos de 16px mostrados al doble: 2x exacto = píxeles nítidos */
+.paint-icono { width: 32px; height: 32px; image-rendering: pixelated; pointer-events: none; }
 .paint .paint-herr.activa {
   border-color: var(--cromo-oscuro) var(--cromo-luz) var(--cromo-luz) var(--cromo-oscuro);
   background: #dcdcdc;
@@ -721,6 +726,9 @@ a:hover { color: var(--acento); }
   font-size: 12px;
 }
 .pestana.activa { background: var(--cromo); font-weight: bold; }
+.pestana { display: flex; align-items: center; gap: 5px; }
+/* En las pestañas los íconos van a su tamaño real (16px), más chicos que en los botones */
+.pestana-icono { width: 16px; height: 16px; image-rendering: pixelated; pointer-events: none; }
 
 /* Galería: cuadrícula de miniaturas */
 #panel-galeria {
@@ -865,7 +873,7 @@ a:hover { color: var(--acento); }
   .deco-pistola    { width: 160px; right: 10px; bottom: 10px; }
   .deco-evangelion { width: 160px; right: auto; left: 10px; top: auto; bottom: 10px; }
   .deco-albert, .deco-perro, .deco-neon, .deco-ikari,
-  .deco-dio, .deco-jojo-dio, .deco-perro-cyber { display: none; }
+  .deco-dio, .deco-jojo-dio, .deco-perro-cyber, .deco-l { display: none; }
   #v-reproductor { left: 8px; right: 8px; }
 
   /* Íconos en filas arriba; ventanas a todo el ancho y sin arrastrar */
