@@ -1,0 +1,9 @@
+{
+  "name": "martin-galeria",
+  "private": true,
+  "description": "Servidor de la galería del Paint de martin-2bits.github.io (funciones de Vercel + base de datos Neon)",
+  "type": "module",
+  "dependencies": {
+    "@neondatabase/serverless": "^1.0.0"
+  }
+}

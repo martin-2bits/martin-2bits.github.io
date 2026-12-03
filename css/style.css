@@ -1,7 +1,7 @@
 /* =====================================================================
    style.css — estilos de todo el sitio
    Índice:
-     1. Variables (colores y fuentes: cámbialos aquí y cambia todo el sitio)
+     1. Fuentes propias (@font-face) y variables (colores y fuentes: cámbialos aquí y cambia todo el sitio)
      2. Base
      3. Fondo estrellado
      4. Pantalla de entrada (index.html)
@@ -9,12 +9,31 @@
      6. Estructura de cajas (contenido de las ventanas y de los ensayos)
      7. Reproductor
      8. Paint
-     9. Pensamientos / ensayos + colores de Waline
+     9. Reflexiones / ensayos + colores de Waline
     10. Pantallas chicas (celular)
    ===================================================================== */
 
 
-/* ---------- 1. Variables ---------- */
+/* ---------- 1. Fuentes propias y variables ---------- */
+
+/* @font-face "registra" una fuente: le pone un nombre (font-family) y le dice al
+   navegador dónde está el archivo. Después se usa ese nombre como cualquier fuente.
+   Los archivos están en la carpeta fonts/ (licencia OFL: libres, sin crédito obligatorio). */
+@font-face {
+  font-family: "Share Tech Mono";
+  src: url("../fonts/ShareTechMono-Regular.ttf") format("truetype");
+  font-display: swap;   /* mientras carga, muestra otra fuente en vez de texto invisible */
+}
+
+/* unicode-range: esta fuente SOLO se usa (y solo se descarga) para caracteres
+   japoneses: hiragana, katakana, kanji y signos como ！。 */
+@font-face {
+  font-family: "DotGothic16";
+  src: url("../fonts/DotGothic16-Regular.ttf") format("truetype");
+  font-display: swap;
+  unicode-range: U+3000-30FF, U+4E00-9FFF, U+FF00-FFEF;
+}
+
 /* Una variable CSS se define con --nombre y se usa con var(--nombre). */
 :root {
   /* Contenido (estilo midnightarcade, con tus colores) */
@@ -35,10 +54,12 @@
   --barra-desde: #5a0010;   /* degradado de la barra de título */
   --barra-hasta: #e0113a;
 
-  /* Fuentes (todas vienen instaladas en Windows; no hay que descargar nada) */
-  --fuente-texto: "Courier New", "Lucida Console", monospace;
-  --fuente-ventana: Tahoma, "MS Sans Serif", Verdana, sans-serif;
-  --fuente-titulo: Impact, "Arial Black", sans-serif;
+  /* Fuentes. Si una letra no existe en la primera fuente de la lista,
+     el navegador prueba con la siguiente: así el japonés cae en DotGothic16. */
+  --fuente-texto: "Courier New", "Lucida Console", "DotGothic16", monospace;
+  --fuente-ventana: Tahoma, "MS Sans Serif", Verdana, "DotGothic16", sans-serif;
+  --fuente-titulo: Impact, "Arial Black", "DotGothic16", sans-serif;
+  --fuente-neon: "Share Tech Mono", "Courier New", "DotGothic16", monospace;  /* títulos en recuadro neón */
 }
 
 
@@ -102,7 +123,20 @@ a:hover { color: var(--acento); }
 .entrada-titulo img { width: 260px; height: auto; }
 
 /* Calavera: el GIF mide 184x136, lo mostramos más grande */
-.entrada-gif { width: 400px; max-width: 100%; height: auto; }
+.entrada-gif { display: block; width: 400px; max-width: 100%; height: auto; }
+
+/* Contenedor de la calavera: sirve de "punto de referencia" para JoJo */
+.entrada-calavera { position: relative; }
+
+/* Onomatopeyas de JoJo: pegadas al lado derecho de la calavera.
+   left: 100% = justo donde termina el contenedor. */
+.entrada-jojo {
+  position: absolute;
+  left: 100%;
+  top: 15%;
+  width: 110px;
+  height: auto;
+}
 
 .entrada-boton {
   margin-top: 26px;
@@ -147,8 +181,8 @@ a:hover { color: var(--acento); }
   height: auto;
   pointer-events: none;
 }
-.esquina-izq { left: 0; width: 260px; }
-.esquina-der { right: 0; width: 240px; }
+.esquina-izq { left: 0; width: 420px; }
+.esquina-der { right: 0; width: 230px; }
 
 .entrada-pie {
   margin-top: auto;
@@ -172,9 +206,22 @@ a:hover { color: var(--acento); }
   height: auto;
   pointer-events: none;
 }
-.deco-pistola { right: 30px; bottom: 20px; width: 340px; }   /* la principal: grande */
-.deco-albert  { right: 380px; top: 20px; width: 170px; border: 4px ridge #fff; }
-.deco-perro   { right: 400px; bottom: 30px; width: 170px; border: 4px ridge #fff; }
+/* Pensado para una pantalla ancha (~1920px): todo va en la mitad derecha,
+   porque la ventana de bienvenida ocupa la izquierda.
+   Se miden desde la derecha (right) para que sigan al reproductor. */
+
+/* Las dos principales: mismo tamaño (340px) */
+.deco-pistola    { right: 30px;  bottom: 20px; width: 340px; }
+.deco-evangelion { right: 330px; top: 20px;    width: 340px; }   /* entre Einstein y el reproductor */
+
+/* Las secundarias. border: ridge = borde "en relieve" tipo foto pegada */
+.deco-albert     { right: 690px; top: 20px;    width: 170px; border: 4px ridge #fff; }
+.deco-neon       { right: 680px; top: 230px;   width: 260px; }
+.deco-ikari      { right: 460px; top: 385px;   width: 160px; border: 4px ridge #fff; }
+.deco-dio        { right: 385px; top: 400px;   width: 66px; }
+.deco-jojo-dio   { right: 640px; top: 445px;   width: 300px; }
+.deco-perro-cyber{ right: 760px; top: 640px;   width: 160px; border: 4px ridge #fff; }
+.deco-perro      { right: 400px; bottom: 30px; width: 170px; border: 4px ridge #fff; }
 
 .escritorio {
   position: fixed;
@@ -216,7 +263,19 @@ a:hover { color: var(--acento); }
   cursor: pointer;
 }
 .icono:hover, .icono:focus { border: 1px dotted #fff; background: rgba(224, 17, 58, 0.35); }
-.icono-img { font-size: 34px; width: 40px; height: 40px; line-height: 40px; }
+/* Imagen del ícono: 32px (su tamaño real, así no se deforma).
+   image-rendering: pixelated = si se escala, mantiene los pixeles nítidos en vez de borrosos. */
+.icono-img {
+  width: 32px;
+  height: 32px;
+  margin: 4px 0;
+  image-rendering: pixelated;
+}
+
+/* La ventana Reflexiones del escritorio también lleva el cielo de nubes */
+#v-reflexiones .ventana-cuerpo {
+  background: #7aaee0 url("../img/Clouds.png") center / cover;
+}
 
 /* Ventanas. Cada una define su posición y ancho con variables (ver más abajo) */
 .ventana {
@@ -225,7 +284,7 @@ a:hover { color: var(--acento); }
   top: var(--y, 30px);
   width: var(--ancho, 500px);
   max-width: calc(100vw - var(--x, 120px) - 10px);  /* nunca se sale por la derecha */
-  max-height: calc(100% - 10px);
+  max-height: calc(100% - var(--y, 30px) - 10px);    /* nunca se sale por abajo */
   display: flex;
   flex-direction: column;
   background: var(--cromo);
@@ -240,10 +299,11 @@ a:hover { color: var(--acento); }
 #v-bienvenida   { --x: 200px; --y: 20px;  --ancho: 760px; }
 #v-sobre-mi     { --x: 260px; --y: 60px;  --ancho: 700px; }
 #v-redes        { --x: 320px; --y: 100px; --ancho: 420px; }
-#v-pensamientos { --x: 380px; --y: 80px;  --ancho: 480px; }
+#v-reflexiones  { --x: 380px; --y: 80px;  --ancho: 480px; }
 /* El reproductor se ancla a la esquina superior DERECHA (right en vez de left) */
 #v-reproductor  { left: auto; right: 12px; --y: 12px; --ancho: 300px; }
 #v-paint        { --x: 240px; --y: 40px;  --ancho: 620px; }
+#v-chat         { --x: 975px; --y: 380px; --ancho: 400px; }
 
 .ventana-barra {
   display: flex;
@@ -344,6 +404,9 @@ a:hover { color: var(--acento); }
 }
 .menu-inicio button,
 .menu-inicio a {
+  display: flex;          /* ícono y texto en una fila... */
+  align-items: center;    /* ...centrados verticalmente */
+  gap: 8px;
   padding: 6px 10px;
   background: none;
   border: none;
@@ -356,6 +419,9 @@ a:hover { color: var(--acento); }
 }
 .menu-inicio button:hover,
 .menu-inicio a:hover { background: var(--barra-hasta); color: #fff; }
+
+/* Íconos del menú Inicio: la mitad del tamaño de los del escritorio */
+.menu-icono { width: 16px; height: 16px; image-rendering: pixelated; }
 
 
 /* ---------- 6. Estructura de cajas (inspirada en midnightarcade) ---------- */
@@ -377,18 +443,29 @@ a:hover { color: var(--acento); }
   font-size: 13px;
 }
 
+/* Base de los títulos grandes en recuadro (MARTÍN_, REFLEXIONES_).
+   El "look" (borde, fondo, sombras) lo pone una segunda clase: .estilo-... */
 .titulo-neon {
   display: inline-block;
   margin: 0;
   padding: 16px 40px;
-  border: 2px solid var(--acento);
-  box-shadow: 0 0 10px var(--acento);
-  font-family: var(--fuente-titulo);
+  font-family: var(--fuente-neon);
   font-size: 54px;
   letter-spacing: 6px;
-  color: var(--acento-2);
-  text-shadow: 3px 0 0 var(--acento), 0 0 12px var(--acento-2);
+  color: #fff;
 }
+
+/* Estilo STICKER: caja con borde blanco y una sombra roja sólida desplazada.
+   box-shadow: x y difuminado color → con difuminado 0 queda como un bloque. */
+.estilo-sticker {
+  border: 3px solid #fff;
+  background: var(--fondo-caja);
+  box-shadow: 8px 8px 0 #d7141a;
+  text-shadow: 3px 3px 0 #000;
+}
+
+/* El "_" del título: blanco, igual que las letras */
+.titulo-neon .cursor { color: #fff; }
 
 /* Cursor que parpadea */
 .cursor { animation: parpadeo 1s steps(1) infinite; color: var(--acento); }
@@ -520,6 +597,23 @@ a:hover { color: var(--acento); }
 .tarjeta-categoria { color: var(--acento-2); font-weight: bold; letter-spacing: 1px; }
 .tarjeta-alt .tarjeta-categoria { color: var(--acento); }
 
+/* Álbum de la semana: carátula a la izquierda, texto a la derecha */
+.album {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+.album-portada {
+  width: 72px;
+  height: 72px;
+  flex-shrink: 0;          /* que la carátula no se aplaste si el título es largo */
+  object-fit: cover;       /* si la imagen no es cuadrada, la recorta en vez de deformarla */
+  border: 2px solid #fff;
+  background: #222;        /* se ve gris mientras no haya imagen */
+}
+.album-artista { color: var(--texto-suave); }
+
 .estado { font-size: 14px; }
 .estado-fecha { font-size: 11px; color: var(--texto-suave); }
 
@@ -579,8 +673,111 @@ a:hover { color: var(--acento); }
 .paint-paleta input[type="color"] { width: 34px; height: 24px; padding: 0; border: none; }
 .paint-acciones button { padding: 4px 12px; }
 
+/* Publicar en la galería */
+.paint-publicar { display: flex; flex-wrap: wrap; gap: 6px; }
+.paint-publicar input { flex: 1; min-width: 140px; padding: 3px 6px; font: inherit; }
+.paint-publicar button { padding: 4px 12px; font-weight: bold; }
+.paint-mensaje { margin: 0; min-height: 1em; color: #b00018; }
 
-/* ---------- 9. Pensamientos / ensayos ---------- */
+/* Pestañas Dibujar / Galería (como las de las ventanas de Windows clásico) */
+.pestanas {
+  display: flex;
+  gap: 2px;
+  padding: 6px 10px 0;
+  background: var(--cromo);
+}
+.pestana {
+  padding: 4px 14px;
+  border-bottom: none;
+  background: #b8b8b8;
+  font-family: var(--fuente-ventana);
+  font-size: 12px;
+}
+.pestana.activa { background: var(--cromo); font-weight: bold; }
+
+/* Galería: cuadrícula de miniaturas */
+#panel-galeria {
+  padding: 10px;
+  background: var(--cromo);
+  color: #000;
+  font-family: var(--fuente-ventana);
+  font-size: 12px;
+}
+.galeria-estado { margin: 20px 0; text-align: center; }
+.galeria-lista {
+  display: grid;
+  /* tantas columnas de 160px como quepan */
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.galeria-lista button {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  padding: 4px;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.galeria-lista img {
+  width: 100%;
+  aspect-ratio: 560 / 340;   /* misma forma que el lienzo, aunque aún no cargue */
+  background: #fff;
+}
+.galeria-lista span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+
+/* Galería: un dibujo en grande */
+.galeria-detalle { display: flex; flex-direction: column; gap: 8px; }
+.galeria-detalle[hidden] { display: none; }   /* sin esto, display:flex ganaría a hidden */
+#galeria-volver { align-self: flex-start; padding: 3px 10px; }
+#galeria-imagen {
+  width: 100%;
+  background: #fff;
+  border: 2px solid;
+  border-color: var(--cromo-sombra) var(--cromo-luz) var(--cromo-luz) var(--cromo-sombra);
+}
+.galeria-autor, .galeria-promedio { margin: 0; }
+.galeria-calificar { display: flex; align-items: center; gap: 8px; }
+
+/* Estrellas: dos filas de ★ una encima de la otra.
+   Abajo grises; arriba amarillas, cortadas con width + overflow:hidden.
+   Así una nota de 3.5 = 70% de ancho = tres estrellas y media. */
+.estrellas {
+  position: relative;
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+  user-select: none;
+}
+.estrellas-fondo { color: #888; }
+.estrellas-relleno {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  color: #ffcc00;
+  text-shadow: 1px 1px 0 #000;
+}
+
+/* Chat (libro de visitas) */
+.chat-intro { margin: 10px 12px 0; color: var(--acento-2); font-size: 13px; }
+#waline-chat { padding: 0 10px 10px; }
+
+
+/* ---------- 9. Reflexiones / ensayos ---------- */
+/* Fondo de cielo con nubes. "cover" lo estira para llenar la pantalla y
+   "fixed" lo deja quieto mientras el texto hace scroll por encima.
+   El color celeste se ve mientras la imagen carga. */
+.pagina-ensayo {
+  background: #7aaee0 url("../img/Clouds.png") center / cover fixed;
+}
+
 .pagina-ensayo .marco {
   max-width: 820px;
   margin: 30px auto;
@@ -591,8 +788,9 @@ a:hover { color: var(--acento); }
 .ensayo p { margin: 0 0 14px; }
 .visitas { color: var(--texto-suave); font-size: 13px; }
 
-/* Colores del widget de comentarios Waline */
-#waline {
+/* Colores del widget de comentarios Waline (reflexiones y chat del escritorio) */
+#waline,
+#waline-chat {
   --waline-theme-color: var(--acento);
   --waline-active-color: var(--acento-2);
   --waline-color: var(--texto);
@@ -606,6 +804,25 @@ a:hover { color: var(--acento); }
 }
 
 
+/* Panel de moderación de la galería (admin-galeria.html) */
+.admin { max-width: 900px; margin: 30px auto; background-color: var(--fondo-caja); }
+.admin h1 { color: var(--acento-2); margin-top: 0; }
+.admin-login { display: flex; gap: 6px; }
+.admin-login input { flex: 1; padding: 4px 8px; }
+.admin-lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 12px;
+  padding: 0;
+  list-style: none;
+}
+.admin-item { padding: 8px; border: 2px solid var(--borde); }
+.admin-item.pendiente { border-color: var(--acento); }   /* los pendientes resaltan en rojo */
+.admin-item img { width: 100%; background: #fff; }
+.admin-item p { margin: 6px 0; font-size: 12px; }
+.admin-item button { margin-right: 6px; padding: 3px 10px; }
+
+
 /* ---------- 10. Pantallas chicas (celular) ---------- */
 /* @media aplica estas reglas SOLO si la pantalla mide 700px o menos */
 @media (max-width: 700px) {
@@ -615,9 +832,13 @@ a:hover { color: var(--acento); }
   .esquina-der { width: 110px; }
   .entrada { padding-bottom: 110px; }   /* espacio para que las esquinas no tapen el pie */
 
-  /* Escritorio: solo la pistola, más chica */
-  .deco-pistola { width: 170px; right: 10px; bottom: 10px; }
-  .deco-albert, .deco-perro { display: none; }
+  .entrada-jojo { left: auto; right: 0; width: 60px; }   /* que no se salga de la pantalla */
+
+  /* Escritorio: solo las dos principales, más chicas, abajo */
+  .deco-pistola    { width: 160px; right: 10px; bottom: 10px; }
+  .deco-evangelion { width: 160px; right: auto; left: 10px; top: auto; bottom: 10px; }
+  .deco-albert, .deco-perro, .deco-neon, .deco-ikari,
+  .deco-dio, .deco-jojo-dio, .deco-perro-cyber { display: none; }
   #v-reproductor { left: 8px; right: 8px; }
 
   /* Íconos en filas arriba; ventanas a todo el ancho y sin arrastrar */
@@ -634,6 +855,7 @@ a:hover { color: var(--acento); }
     top: 8px;
     width: auto;
     max-width: none;
+    max-height: calc(100% - 16px);   /* aquí todas empiezan arriba (top: 8px) */
   }
   .ventana-barra { cursor: default; }
 

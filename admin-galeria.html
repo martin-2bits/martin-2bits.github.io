@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- noindex: le pide a Google que no muestre esta página en sus resultados -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>admin galería ~ martín</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<!--
+  PANEL DE MODERACIÓN DE LA GALERÍA DEL PAINT
+  - Esta página es pública, pero sin la contraseña (ADMIN_PASSWORD de Vercel)
+    el servidor no entrega nada: la seguridad está en el servidor, no aquí.
+  - La lógica está en js/admin-galeria.js
+-->
+<body class="pagina-admin fondo-estrellas">
+  <main class="marco admin">
+    <h1>Moderar galería</h1>
+
+    <form class="admin-login" id="admin-login">
+      <input id="admin-clave" type="password" placeholder="contraseña de administrador" autocomplete="current-password" required>
+      <button type="submit">Entrar</button>
+    </form>
+
+    <p class="admin-estado" id="admin-estado"></p>
+    <ul class="admin-lista" id="admin-lista"></ul>
+
+    <p><a href="escritorio.html">← volver al escritorio</a></p>
+  </main>
+
+  <script src="js/admin-galeria.js"></script>
+</body>
+</html>

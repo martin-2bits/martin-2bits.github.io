@@ -4,6 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>escritorio ~ martín</title>
+  <!-- Estilos del widget de comentarios (para el chat). Va ANTES de style.css
+       para que nuestros estilos ganen. -->
+  <link rel="stylesheet" href="https://unpkg.com/@waline/client@v3/dist/waline.css">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <!--
@@ -22,21 +25,30 @@
 
     <!-- ============ IMÁGENES DECORATIVAS DEL FONDO ============ -->
     <!-- Quedan detrás de íconos y ventanas. Su posición está en style.css (.deco-...) -->
+    <!-- Las dos principales (grandes) -->
     <img class="decoracion deco-pistola" src="img/rainbow-skeleton-gun.gif" alt="">
+    <img class="decoracion deco-evangelion" src="img/evangheleon.jpeg" alt="">
+    <!-- Las secundarias (más chicas) -->
     <img class="decoracion deco-albert" src="img/albert.jpeg" alt="">
     <img class="decoracion deco-perro" src="img/perro.jpeg" alt="">
+    <img class="decoracion deco-neon" src="img/neon-genesis-evangelion.gif" alt="">
+    <img class="decoracion deco-jojo-dio" src="img/jojo-dio.gif" alt="">
+    <img class="decoracion deco-ikari" src="img/ikari-shinji.jpeg" alt="">
+    <img class="decoracion deco-dio" src="img/dio.gif" alt="">
+    <img class="decoracion deco-perro-cyber" src="img/perro_cyber.jpeg" alt="">
 
     <!-- ============ ÍCONOS DEL ESCRITORIO ============ -->
-    <!-- Los íconos son emojis por ahora. Para usar una imagen, cambia
-         <span class="icono-img">🖥️</span> por <img class="icono-img" src="img/iconos/..." alt=""> -->
+    <!-- Cada ícono es una imagen de 32x32 px (pixel art) de la carpeta img/ -->
+
     <ul class="iconos">
-      <li><button class="icono" data-ventana="v-bienvenida"><span class="icono-img">🖥️</span><span class="icono-texto">Bienvenida</span></button></li>
-      <li><button class="icono" data-ventana="v-sobre-mi"><span class="icono-img">🙂</span><span class="icono-texto">Sobre mí</span></button></li>
-      <li><button class="icono" data-ventana="v-redes"><span class="icono-img">🌐</span><span class="icono-texto">Mis redes</span></button></li>
-      <li><button class="icono" data-ventana="v-pensamientos"><span class="icono-img">📝</span><span class="icono-texto">Pensamientos</span></button></li>
-      <li><button class="icono" data-ventana="v-reproductor"><span class="icono-img">💿</span><span class="icono-texto">Reproductor</span></button></li>
-      <li><button class="icono" data-ventana="v-paint"><span class="icono-img">🎨</span><span class="icono-texto">Paint</span></button></li>
-      <li><a class="icono" href="index.html"><span class="icono-img">🚪</span><span class="icono-texto">Salir</span></a></li>
+      <li><button class="icono" data-ventana="v-bienvenida"><img class="icono-img" src="img/bienvenida.png" alt=""><span class="icono-texto">Bienvenida</span></button></li>
+      <li><button class="icono" data-ventana="v-sobre-mi"><img class="icono-img" src="img/about_me.png" alt=""><span class="icono-texto">Sobre mí</span></button></li>
+      <li><button class="icono" data-ventana="v-redes"><img class="icono-img" src="img/mis_redes.png" alt=""><span class="icono-texto">Mis redes</span></button></li>
+      <li><button class="icono" data-ventana="v-reflexiones"><img class="icono-img" src="img/reflexiones.png" alt=""><span class="icono-texto">Reflexiones</span></button></li>
+      <li><button class="icono" data-ventana="v-reproductor"><img class="icono-img" src="img/reproductor.png" alt=""><span class="icono-texto">Reproductor</span></button></li>
+      <li><button class="icono" data-ventana="v-paint"><img class="icono-img" src="img/paint.png" alt=""><span class="icono-texto">Paint</span></button></li>
+      <li><button class="icono" data-ventana="v-chat"><img class="icono-img" src="img/chat.png" alt=""><span class="icono-texto">Chat</span></button></li>
+      <li><a class="icono" href="index.html"><img class="icono-img" src="img/salir.png" alt=""><span class="icono-texto">Salir</span></a></li>
     </ul>
 
 
@@ -56,7 +68,7 @@
           <!-- Cabecera: frase chica arriba + título grande en recuadro -->
           <div class="marco-cabecera">
             <p class="etiqueta">// cine • música • libros • ingeniería //</p>
-            <h1 class="titulo-neon">MARTÍN<span class="cursor">_</span></h1>
+            <h1 class="titulo-neon estilo-sticker">MARTÍN<span class="cursor">_</span></h1>
           </div>
 
           <!-- Cita -->
@@ -80,14 +92,14 @@
               <ul class="lista-nav">
                 <li><button data-ventana="v-sobre-mi">Sobre mí</button></li>
                 <li><button data-ventana="v-redes">Mis redes</button></li>
-                <li><button data-ventana="v-pensamientos">Pensamientos</button></li>
+                <li><button data-ventana="v-reflexiones">Reflexiones</button></li>
                 <li><button data-ventana="v-reproductor">Reproductor</button></li>
                 <li><button data-ventana="v-paint">Paint</button></li>
               </ul>
 
               <h2 class="caja-titulo">Últimas reflexiones</h2>
               <ul class="lista-estrella">
-                <li><a href="pensamientos/primer-ensayo.html">Primera reflexión</a></li>
+                <li><a href="reflexiones/primer-ensayo.html">Primera reflexión</a></li>
               </ul>
             </aside>
 
@@ -108,14 +120,23 @@
               <h2 class="caja-titulo-grande">Lo más reciente</h2>
               <div class="tarjetas">
                 <article class="tarjeta">
-                  <p class="tarjeta-categoria">// pensamientos</p>
+                  <p class="tarjeta-categoria">// reflexiones</p>
                   <h3>Primera reflexión</h3>
-                  <p>Una línea que resuma el ensayo.</p>
+                  <p>...</p>
                 </article>
+                <!-- ===== ÁLBUM DE LA SEMANA: EDITAR CADA SEMANA =====
+                     1. Guarda la carátula como img/album-semana.jpg (reemplaza la anterior).
+                     2. Cambia el nombre del álbum en el <h3>.
+                     3. Cambia artista y año en <p class="album-artista">. -->
                 <article class="tarjeta tarjeta-alt">
-                  <p class="tarjeta-categoria">// escuchando</p>
-                  <h3>Álbum de la semana</h3>
-                  <p>Artista — Álbum (año)</p>
+                  <p class="tarjeta-categoria">// álbum de la semana</p>
+                  <div class="album">
+                    <img class="album-portada" src="img/album-semana.webp" alt="carátula del álbum de la semana">
+                    <div>
+                      <h3>El hambre y las ganas de comer</h3>
+                      <p class="album-artista">La camara chilena / La estrategia del caracol (2026)</p>
+                    </div>
+                  </div>
                 </article>
               </div>
             </div>
@@ -140,19 +161,19 @@
           <div class="columnas">
             <aside class="caja caja-lateral">
               <h2 class="caja-titulo">My Status</h2>
-              <p class="estado">estudiando para</p>
+              <p class="estado">contemplando la existencia</p>
               <p class="estado-fecha">actualizado: 02/12/2026</p>
             </aside>
             <div class="caja caja-principal">
               <h2 class="caja-titulo-grande">Hola, soy Martín</h2>
-              <p>Estudiante de Ingeniería Eléctrica</p>
+              <p>Estudio de Ingeniería Eléctrica</p>
 
-              <h2 class="caja-titulo-grande">Intereses</h2>
+              <h2 class="caja-titulo-grande">Cosillas que me gustan...</h2>
               <div class="tarjetas">
-                <article class="tarjeta"><p class="tarjeta-categoria">// cine</p><h3>Película favorita</h3><p>Paris, texas (1984)</p></article>
-                <article class="tarjeta tarjeta-alt"><p class="tarjeta-categoria">// música</p><h3>Álbum favorito</h3><p>...</p></article>
-                <article class="tarjeta"><p class="tarjeta-categoria">// libros</p><h3>Libro favorito</h3><p>...</p></article>
-                <article class="tarjeta tarjeta-alt"><p class="tarjeta-categoria">// otros</p><h3>Otra cosa</h3><p>...</p></article>
+                <article class="tarjeta"><p class="tarjeta-categoria">// cine</p><h3>Película favorita</h3><p>Paris, Texas (1984)</p></article>
+                <article class="tarjeta tarjeta-alt"><p class="tarjeta-categoria">// música</p><h3>Álbum favorito</h3><p>Dark side of the moon (1973)</p></article>
+                <article class="tarjeta"><p class="tarjeta-categoria">// libros</p><h3>Libro favorito</h3><p>Dorayaki - Durian Sukegawa</p></article>
+                <article class="tarjeta tarjeta-alt"><p class="tarjeta-categoria">// otros</p><h3>Otra cosa</h3><p>Aguante teleco y la microelectrónica</p></article>
               </div>
             </div>
           </div>
@@ -194,10 +215,10 @@
     </section>
 
 
-    <!-- ============ VENTANA: PENSAMIENTOS ============ -->
-    <section class="ventana" id="v-pensamientos" hidden>
+    <!-- ============ VENTANA: REFLEXIONES ============ -->
+    <section class="ventana" id="v-reflexiones" hidden>
       <header class="ventana-barra">
-        <span class="ventana-titulo">pensamientos/</span>
+        <span class="ventana-titulo">Reflexiones/</span>
         <span class="ventana-botones">
           <button class="btn-min" title="Minimizar">_</button>
           <button class="btn-cerrar" title="Cerrar">X</button>
@@ -207,11 +228,11 @@
         <div class="marco">
           <div class="caja">
             <h2 class="caja-titulo">Ensayos</h2>
-            <!-- Cada ensayo nuevo: agrega un <li> aquí y en pensamientos/index.html -->
+            <!-- Cada ensayo nuevo: agrega un <li> aquí y en reflexiones/index.html -->
             <ul class="lista-estrella">
-              <li><a href="pensamientos/primer-ensayo.html">Título de mi primer ensayo</a> <span class="fecha">02/12/2026</span></li>
+              <li><a href="reflexiones/primer-ensayo.html">Primera reflexión</a> <span class="fecha">02/12/2026</span></li>
             </ul>
-            <p><a href="pensamientos/index.html">» ver todos los pensamientos</a></p>
+            <p><a href="reflexiones/index.html">» ver todas las reflexiones</a></p>
           </div>
         </div>
       </div>
@@ -261,6 +282,14 @@
         </span>
       </header>
       <div class="ventana-cuerpo">
+        <!-- Pestañas: cambian entre el panel de dibujo y la galería (js/galeria.js) -->
+        <div class="pestanas">
+          <button class="pestana activa" data-panel="panel-dibujar">✏️ Dibujar</button>
+          <button class="pestana" data-panel="panel-galeria">🖼️ Galería</button>
+        </div>
+
+        <!-- ===== Panel 1: dibujar ===== -->
+        <div class="panel-pestana" id="panel-dibujar">
         <div class="paint">
           <div class="paint-herramientas">
             <button class="paint-herr activa" data-herramienta="lapiz">✏️ Lápiz</button>
@@ -286,9 +315,58 @@
           <div class="paint-acciones">
             <button id="paint-deshacer">Deshacer</button>
             <button id="paint-limpiar">Limpiar</button>
-            <button id="paint-guardar">Guardar dibujo</button>
+            <button id="paint-guardar">Descargar PNG</button>
+          </div>
+          <!-- Publicar en la galería (se envía al servidor y queda esperando aprobación) -->
+          <div class="paint-publicar">
+            <input id="paint-autor" type="text" maxlength="30" placeholder="tu nombre (opcional)">
+            <button id="paint-publicar">📤 Publicar en la galería</button>
+          </div>
+          <p class="paint-mensaje" id="paint-mensaje"></p>
+        </div>
+        </div>
+
+        <!-- ===== Panel 2: galería ===== -->
+        <div class="panel-pestana" id="panel-galeria" hidden>
+          <!-- Lista de miniaturas (la llena js/galeria.js) -->
+          <div id="galeria-vista-lista">
+            <p class="galeria-estado" id="galeria-estado">Cargando dibujos...</p>
+            <ul class="galeria-lista" id="galeria-lista"></ul>
+          </div>
+          <!-- Un dibujo en grande, con estrellas para calificar -->
+          <div class="galeria-detalle" id="galeria-detalle" hidden>
+            <button id="galeria-volver">← volver</button>
+            <img id="galeria-imagen" src="" alt="dibujo de la galería">
+            <p class="galeria-autor" id="galeria-autor"></p>
+            <div class="galeria-calificar">
+              <span>Califica:</span>
+              <!-- Dos capas de estrellas: gris al fondo y amarilla encima, cortada según el % -->
+              <div class="estrellas" id="galeria-estrellas" title="toca para calificar">
+                <div class="estrellas-fondo">★★★★★</div>
+                <div class="estrellas-relleno" id="galeria-relleno">★★★★★</div>
+              </div>
+              <span id="galeria-tu-nota"></span>
+            </div>
+            <p class="galeria-promedio" id="galeria-promedio"></p>
           </div>
         </div>
+      </div>
+    </section>
+
+
+    <!-- ============ VENTANA: CHAT / LIBRO DE VISITAS (abierta al entrar) ============ -->
+    <!-- Usa Waline (el mismo servidor de comentarios de las reflexiones), en js/chat.js -->
+    <section class="ventana" id="v-chat" hidden>
+      <header class="ventana-barra">
+        <span class="ventana-titulo">chat.exe</span>
+        <span class="ventana-botones">
+          <button class="btn-min" title="Minimizar">_</button>
+          <button class="btn-cerrar" title="Cerrar">X</button>
+        </span>
+      </header>
+      <div class="ventana-cuerpo">
+        <p class="chat-intro">Deja un mensaje random ✦ (aparece cuando lo apruebo)</p>
+        <div id="waline-chat"></div>
       </div>
     </section>
 
@@ -304,17 +382,20 @@
 
   <!-- Menú Inicio (aparece al apretar "Inicio") -->
   <nav class="menu-inicio" hidden>
-    <button data-ventana="v-bienvenida">🖥️ Bienvenida</button>
-    <button data-ventana="v-sobre-mi">🙂 Sobre mí</button>
-    <button data-ventana="v-redes">🌐 Mis redes</button>
-    <button data-ventana="v-pensamientos">📝 Pensamientos</button>
-    <button data-ventana="v-reproductor">💿 Reproductor</button>
-    <button data-ventana="v-paint">🎨 Paint</button>
-    <a href="index.html">🚪 Salir</a>
+    <button data-ventana="v-bienvenida"><img class="menu-icono" src="img/bienvenida.png" alt=""> Bienvenida</button>
+    <button data-ventana="v-sobre-mi"><img class="menu-icono" src="img/about_me.png" alt=""> Sobre mí</button>
+    <button data-ventana="v-redes"><img class="menu-icono" src="img/mis_redes.png" alt=""> Mis redes</button>
+    <button data-ventana="v-reflexiones"><img class="menu-icono" src="img/reflexiones.png" alt=""> Reflexiones</button>
+    <button data-ventana="v-reproductor"><img class="menu-icono" src="img/reproductor.png" alt=""> Reproductor</button>
+    <button data-ventana="v-paint"><img class="menu-icono" src="img/paint.png" alt=""> Paint</button>
+    <button data-ventana="v-chat"><img class="menu-icono" src="img/chat.png" alt=""> Chat</button>
+    <a href="index.html"><img class="menu-icono" src="img/salir.png" alt=""> Salir</a>
   </nav>
 
   <script src="js/main.js"></script>
   <script src="js/reproductor.js"></script>
   <script src="js/paint.js"></script>
+  <script src="js/galeria.js"></script>   <!-- usa el lienzo de paint.js: va después -->
+  <script type="module" src="js/chat.js"></script>
 </body>
 </html>

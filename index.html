@@ -17,8 +17,13 @@
     <!-- Título: el <h1> contiene la imagen; el alt es lo que "lee" Google o un lector de pantalla -->
     <h1 class="entrada-titulo"><img src="img/welcome.gif" alt="Welcome"></h1>
 
-    <!-- Calavera grande -->
-    <img class="entrada-gif" src="img/skull.gif" alt="calavera">
+    <!-- Calavera grande + onomatopeyas de JoJo a su derecha.
+         El contenedor es "position: relative" y el GIF de JoJo "position: absolute",
+         así JoJo se ubica respecto a la calavera sin moverla del centro. -->
+    <div class="entrada-calavera">
+      <img class="entrada-gif" src="img/skull.gif" alt="calavera">
+      <img class="entrada-jojo" src="img/jojo-onomatopeya.gif" alt="">
+    </div>
 
     <!-- El botón para entrar. "?autoplay=1" le avisa al escritorio que debe
          abrir el reproductor y tocar la primera señal (ver final de js/reproductor.js) -->

@@ -157,9 +157,10 @@ setInterval(actualizarReloj, 10000);   // cada 10 segundos
 
 // ---------- Al cargar la página ----------
 // Si la dirección termina en #v-algo (ej. escritorio.html#v-redes), abre esa ventana.
-// Si no, abre la de bienvenida.
+// Si no, abre el chat y la bienvenida (la bienvenida al final, para que quede al frente).
 if (location.hash && document.getElementById(location.hash.slice(1))) {
   abrirVentana(location.hash.slice(1));
 } else {
+  abrirVentana('v-chat');
   abrirVentana('v-bienvenida');
 }
