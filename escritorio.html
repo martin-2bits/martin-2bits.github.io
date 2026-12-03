@@ -259,9 +259,10 @@
           </div>
           <input class="rep-progreso" id="rep-progreso" type="range" min="0" max="100" value="0" aria-label="progreso">
           <div class="rep-controles">
-            <button id="rep-anterior" title="Anterior">⏮</button>
-            <button id="rep-play" title="Reproducir">▶</button>
-            <button id="rep-siguiente" title="Siguiente">⏭</button>
+            <!-- Íconos pixel art de 32px. El de play/pausa lo cambia reproductor.js -->
+            <button id="rep-anterior" title="Anterior"><img class="rep-icono" src="img/anterior.png" alt="anterior"></button>
+            <button id="rep-play" title="Reproducir"><img class="rep-icono" id="rep-play-icono" src="img/play.png" alt="reproducir"></button>
+            <button id="rep-siguiente" title="Siguiente"><img class="rep-icono" src="img/siguiente.png" alt="siguiente"></button>
           </div>
           <!-- Aviso que aparece solo si el navegador bloquea la música automática -->
           <p class="rep-aviso" id="rep-aviso" hidden>🔇 haz clic en cualquier parte para el sonido</p>

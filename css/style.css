@@ -60,6 +60,12 @@
   --fuente-ventana: Tahoma, "MS Sans Serif", Verdana, "DotGothic16", sans-serif;
   --fuente-titulo: Impact, "Arial Black", "DotGothic16", sans-serif;
   --fuente-neon: "Share Tech Mono", "Courier New", "DotGothic16", monospace;  /* títulos en recuadro neón */
+
+  /* Cursores pixel art. Los números son el "punto caliente": el píxel de la
+     imagen que hace el clic (x y), medido desde la esquina superior izquierda.
+     Lo de después de la coma es el cursor de respaldo si la imagen no carga. */
+  --cursor-normal: url("../img/accwiz_244.png") 0 4, default;
+  --cursor-mano: url("../img/msndc_4112-0.png") 8 0, pointer;
 }
 
 
@@ -70,6 +76,11 @@
 [hidden] { display: none !important; }
 
 html, body { margin: 0; }
+
+/* Cursores: flecha en todo el sitio, manito en lo que se puede apretar.
+   (Los botones necesitan su propia regla: el navegador les pone otro cursor). */
+body { cursor: var(--cursor-normal); }
+a, button, label, select, summary, [data-ventana] { cursor: var(--cursor-mano); }
 
 body {
   background-color: var(--fondo);
@@ -260,7 +271,7 @@ a:hover { color: var(--acento); }
   font-size: 12px;
   text-decoration: none;
   text-shadow: 1px 1px 0 #000;
-  cursor: pointer;
+  cursor: var(--cursor-mano);
 }
 .icono:hover, .icono:focus { border: 1px dotted #fff; background: rgba(224, 17, 58, 0.35); }
 /* Imagen del ícono: 32px (su tamaño real, así no se deforma).
@@ -340,7 +351,7 @@ a:hover { color: var(--acento); }
   border: 2px solid;
   border-color: var(--cromo-luz) var(--cromo-oscuro) var(--cromo-oscuro) var(--cromo-luz);
   font-family: var(--fuente-ventana);
-  cursor: pointer;
+  cursor: var(--cursor-mano);
 }
 .ventana-botones button:active,
 .barra-tareas button:active,
@@ -423,7 +434,7 @@ a:hover { color: var(--acento); }
   text-decoration: none;
   font: inherit;
   font-size: 13px;
-  cursor: pointer;
+  cursor: var(--cursor-mano);
 }
 .menu-inicio button:hover,
 .menu-inicio a:hover { background: var(--barra-hasta); color: #fff; }
@@ -555,7 +566,7 @@ a:hover { color: var(--acento); }
   font: inherit;
   font-weight: bold;
   color: var(--acento-2);
-  cursor: pointer;
+  cursor: var(--cursor-mano);
   text-decoration: none;
 }
 .lista-nav a:hover,
@@ -645,7 +656,15 @@ a:hover { color: var(--acento); }
 .rep-contador { color: #555; font-size: 12px; }
 .rep-progreso { width: 100%; }
 .rep-controles { display: flex; gap: 6px; }
-.rep-controles button { width: 42px; height: 26px; }
+.rep-controles button {
+  width: 46px;
+  height: 40px;
+  padding: 0;
+  display: grid;
+  place-items: center;   /* centra el ícono dentro del botón */
+}
+/* 32px = su tamaño real: así los píxeles se ven nítidos, sin estirarse */
+.rep-icono { width: 32px; height: 32px; image-rendering: pixelated; pointer-events: none; }
 .rep-aviso { margin: 0; font-size: 12px; color: #b00018; text-align: center; }
 
 
@@ -729,7 +748,7 @@ a:hover { color: var(--acento); }
   padding: 4px;
   font: inherit;
   text-align: left;
-  cursor: pointer;
+  cursor: var(--cursor-mano);
 }
 .galeria-lista img {
   width: 100%;
@@ -758,7 +777,7 @@ a:hover { color: var(--acento); }
   position: relative;
   font-size: 26px;
   line-height: 1;
-  cursor: pointer;
+  cursor: var(--cursor-mano);
   user-select: none;
 }
 .estrellas-fondo { color: #888; }
@@ -866,7 +885,7 @@ a:hover { color: var(--acento); }
     max-height: calc(100% - 16px);   /* aquí todas empiezan arriba (top: 8px) */
     resize: none;                    /* en celular no se cambia el tamaño */
   }
-  .ventana-barra { cursor: default; }
+  .ventana-barra { cursor: var(--cursor-normal); }
 
   .columnas { grid-template-columns: 1fr; }   /* una sola columna */
   .marco { padding: 14px; }

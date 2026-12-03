@@ -54,9 +54,16 @@ botonPlay.addEventListener('click', function () {
 document.getElementById('rep-siguiente').addEventListener('click', siguiente);
 document.getElementById('rep-anterior').addEventListener('click', anterior);
 
-// El ícono del botón cambia según el audio esté sonando o no
-audio.addEventListener('play',  function () { botonPlay.textContent = '⏸'; });
-audio.addEventListener('pause', function () { botonPlay.textContent = '▶'; });
+// El ícono del botón cambia según el audio esté sonando o no:
+// se cambia la imagen (src), su texto alternativo (alt) y el globito (title)
+const iconoPlay = document.getElementById('rep-play-icono');
+function mostrarIcono(sonando) {
+  iconoPlay.src = sonando ? 'img/pausa.png' : 'img/play.png';
+  iconoPlay.alt = sonando ? 'pausar' : 'reproducir';
+  botonPlay.title = sonando ? 'Pausar' : 'Reproducir';
+}
+audio.addEventListener('play',  function () { mostrarIcono(true); });
+audio.addEventListener('pause', function () { mostrarIcono(false); });
 
 // Cuando termina una canción, pasa a la siguiente
 audio.addEventListener('ended', siguiente);
@@ -73,7 +80,7 @@ progreso.addEventListener('input', function () {
 // Si el archivo no existe, lo avisamos en vez de fallar en silencio
 audio.addEventListener('error', function () {
   titulo.textContent = '(no encontré ' + canciones[actual].archivo + ')';
-  botonPlay.textContent = '▶';
+  mostrarIcono(false);
 });
 
 cargarCancion(0);
