@@ -1,7 +1,7 @@
 # martin-2bits.github.io
 
-Personal website of Martín, an Electrical Engineering student, built for fun and as a way
-to learn. It imitates the look of the old web (GeoCities / Neocities): GIFs, neon borders,
+My personal website, built for fun and as a way to learn. 
+It imitates the look of the old web (GeoCities / Neocities): GIFs, neon borders,
 classic Windows-style windows, pixel fonts and plenty of visual chaos.
 
 🌐 **Live site:** https://martin-2bits.github.io
