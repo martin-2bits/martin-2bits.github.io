@@ -285,6 +285,13 @@ a:hover { color: var(--acento); }
   width: var(--ancho, 500px);
   max-width: calc(100vw - var(--x, 120px) - 10px);  /* nunca se sale por la derecha */
   max-height: calc(100% - var(--y, 30px) - 10px);    /* nunca se sale por abajo */
+  /* Manija en la esquina inferior derecha para cambiar el tamaño.
+     resize solo funciona si overflow NO es "visible", por eso el hidden
+     (el scroll lo sigue haciendo .ventana-cuerpo por dentro). */
+  resize: both;
+  overflow: hidden;
+  min-width: 220px;
+  min-height: 120px;
   display: flex;
   flex-direction: column;
   background: var(--cromo);
@@ -344,6 +351,7 @@ a:hover { color: var(--acento); }
 .ventana-botones button { width: 22px; height: 20px; padding: 0; font-size: 11px; font-weight: bold; }
 
 .ventana-cuerpo {
+  flex: 1;                 /* crece para llenar la ventana si la agrandas */
   overflow: auto;          /* barra de scroll si el contenido no cabe */
   margin: 3px;
   border: 2px solid;
@@ -856,6 +864,7 @@ a:hover { color: var(--acento); }
     width: auto;
     max-width: none;
     max-height: calc(100% - 16px);   /* aquí todas empiezan arriba (top: 8px) */
+    resize: none;                    /* en celular no se cambia el tamaño */
   }
   .ventana-barra { cursor: default; }
 
