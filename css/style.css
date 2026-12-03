@@ -181,7 +181,7 @@ a:hover { color: var(--acento); }
   height: auto;
   pointer-events: none;
 }
-.esquina-izq { left: 0; width: 420px; }
+.esquina-izq { left: 0; width: 550px; }
 .esquina-der { right: 0; width: 230px; }
 
 .entrada-pie {
