@@ -1,179 +1,181 @@
 # martin-2bits.github.io
 
-Página web personal de Martín, estudiante de Ingeniería Eléctrica, hecha por ocio y para
-aprender. Imita la estética de las páginas antiguas de internet (GeoCities / Neocities):
-GIFs, bordes neón, ventanas tipo Windows clásico, fuentes pixeladas y mucho caos visual.
+Personal website of Martín, an Electrical Engineering student, built for fun and as a way
+to learn. It imitates the look of the old web (GeoCities / Neocities): GIFs, neon borders,
+classic Windows-style windows, pixel fonts and plenty of visual chaos.
 
-🌐 **Sitio publicado:** https://martin-2bits.github.io
+🌐 **Live site:** https://martin-2bits.github.io
 
-Este README explica **cómo está construido el sitio y cómo replicarlo paso a paso**,
-incluyendo los servicios externos que usa (GitHub Pages, Vercel, Neon y Waline).
+This README explains **how the site is built and how to recreate it step by step**,
+including the external services it relies on (GitHub Pages, Vercel, Neon and Waline).
 
----
-
-## Índice
-
-1. [Qué tiene el sitio](#1-qué-tiene-el-sitio)
-2. [Cómo funciona por dentro (mapa general)](#2-cómo-funciona-por-dentro-mapa-general)
-3. [Herramientas usadas](#3-herramientas-usadas)
-4. [Estructura de archivos](#4-estructura-de-archivos)
-5. [Tutorial paso a paso](#5-tutorial-paso-a-paso)
-   - [5.1 Preparar el entorno](#51-preparar-el-entorno)
-   - [5.2 La pantalla de entrada](#52-la-pantalla-de-entrada)
-   - [5.3 El escritorio virtual y sus ventanas](#53-el-escritorio-virtual-y-sus-ventanas)
-   - [5.4 Estilos: variables, cajas y fuentes propias](#54-estilos-variables-cajas-y-fuentes-propias)
-   - [5.5 El reproductor de música](#55-el-reproductor-de-música)
-   - [5.6 El Paint](#56-el-paint)
-   - [5.7 Publicar el sitio en GitHub Pages](#57-publicar-el-sitio-en-github-pages)
-   - [5.8 Comentarios en las reflexiones con Waline (Vercel + Neon)](#58-comentarios-en-las-reflexiones-con-waline-vercel--neon)
-   - [5.9 El chat del escritorio](#59-el-chat-del-escritorio)
-   - [5.10 La galería del Paint (servidor propio en Vercel + Neon)](#510-la-galería-del-paint-servidor-propio-en-vercel--neon)
-6. [Mantenimiento del día a día](#6-mantenimiento-del-día-a-día)
-7. [Seguridad y privacidad](#7-seguridad-y-privacidad)
-8. [Problemas conocidos y soluciones](#8-problemas-conocidos-y-soluciones)
-9. [Créditos e inspiración](#9-créditos-e-inspiración)
+> The code itself (file names, ids, CSS classes and comments) is written in Spanish.
 
 ---
 
-## 1. Qué tiene el sitio
+## Table of contents
 
-| Parte | Archivo | Qué hace |
+1. [What the site includes](#1-what-the-site-includes)
+2. [How it works (big picture)](#2-how-it-works-big-picture)
+3. [Tools used](#3-tools-used)
+4. [File structure](#4-file-structure)
+5. [Step-by-step tutorial](#5-step-by-step-tutorial)
+   - [5.1 Setting up the environment](#51-setting-up-the-environment)
+   - [5.2 The entry screen](#52-the-entry-screen)
+   - [5.3 The virtual desktop and its windows](#53-the-virtual-desktop-and-its-windows)
+   - [5.4 Styles: variables, boxes and self-hosted fonts](#54-styles-variables-boxes-and-self-hosted-fonts)
+   - [5.5 The music player](#55-the-music-player)
+   - [5.6 The Paint app](#56-the-paint-app)
+   - [5.7 Publishing the site on GitHub Pages](#57-publishing-the-site-on-github-pages)
+   - [5.8 Comments on the essays with Waline (Vercel + Neon)](#58-comments-on-the-essays-with-waline-vercel--neon)
+   - [5.9 The desktop chat](#59-the-desktop-chat)
+   - [5.10 The Paint gallery (custom server on Vercel + Neon)](#510-the-paint-gallery-custom-server-on-vercel--neon)
+6. [Day-to-day maintenance](#6-day-to-day-maintenance)
+7. [Security and privacy](#7-security-and-privacy)
+8. [Known issues and fixes](#8-known-issues-and-fixes)
+9. [Credits and inspiration](#9-credits-and-inspiration)
+
+---
+
+## 1. What the site includes
+
+| Part | File | What it does |
 |---|---|---|
-| **Pantalla de entrada** | `index.html` | "WELCOME" animado, calavera gigante, GIFs en las esquinas y el botón `[ click here to enter ]`. |
-| **Escritorio virtual** | `escritorio.html` | Fondo animado, íconos pixel art, ventanas que se abren, arrastran, minimizan y cierran; barra de tareas con botón Inicio y reloj. |
-| **Bienvenida** | ventana `#v-bienvenida` | Título estilo "sticker", saludo en japonés, navegación, últimas reflexiones y el *álbum de la semana*. |
-| **Sobre mí / Mis redes** | ventanas `#v-sobre-mi`, `#v-redes` | Intereses, estado y enlaces a Letterboxd, AOTY, Last.fm, Goodreads, MyAnimeList y GitHub. |
-| **Reproductor** | ventana `#v-reproductor` | Música que empieza a sonar al entrar al escritorio. Las pistas son anónimas ("SEÑAL_01", "SEÑAL_02"…). |
-| **Paint** | ventana `#v-paint` | Dibujo con lápiz, goma, colores y deshacer; publicación en una **galería pública moderada** con calificación de **0.5 a 5 estrellas**. |
-| **Chat** | ventana `#v-chat` | Libro de visitas: los visitantes dejan mensajes (anónimos o con nombre), que se publican tras moderación. |
-| **Reflexiones** | carpeta `reflexiones/` | Ensayos de Martín, cada uno con comentarios y contador de visitas. |
-| **Panel de moderación** | `admin-galeria.html` | Página protegida con contraseña para aprobar o borrar dibujos. |
+| **Entry screen** | `index.html` | Animated "WELCOME", a giant skull, GIFs in the corners and the `[ click here to enter ]` button. |
+| **Virtual desktop** | `escritorio.html` | Animated wallpaper, pixel-art icons, windows that open, drag, minimize and close; a taskbar with a Start button and a clock. |
+| **Welcome** | window `#v-bienvenida` | "Sticker"-style title, a greeting in Japanese, navigation, latest essays and the *album of the week*. |
+| **About me / My socials** | windows `#v-sobre-mi`, `#v-redes` | Interests, status and links to Letterboxd, AOTY, Last.fm, Goodreads, MyAnimeList and GitHub. |
+| **Music player** | window `#v-reproductor` | Music that starts playing when entering the desktop. Tracks are anonymous ("SEÑAL_01", "SEÑAL_02"…). |
+| **Paint** | window `#v-paint` | Drawing with pencil, eraser, colors and undo; drawings can be published to a **moderated public gallery** and rated from **0.5 to 5 stars**. |
+| **Chat** | window `#v-chat` | Guestbook: visitors leave messages (anonymous or with a name), published after moderation. |
+| **Essays ("reflexiones")** | folder `reflexiones/` | Martín's essays, each with comments and a view counter. |
+| **Moderation panel** | `admin-galeria.html` | Password-protected page to approve or delete drawings. |
 
 ---
 
-## 2. Cómo funciona por dentro (mapa general)
+## 2. How it works (big picture)
 
-El sitio en sí es **estático**: solo archivos HTML, CSS y JavaScript que GitHub Pages
-entrega tal cual. Las partes que necesitan *guardar* cosas (comentarios, mensajes,
-dibujos, votos) hablan con dos pequeños servidores en Vercel, que a su vez guardan todo
-en una misma base de datos Postgres en Neon.
+The site itself is **static**: just HTML, CSS and JavaScript files that GitHub Pages serves
+as they are. The parts that need to *store* things (comments, messages, drawings, votes)
+talk to two small servers on Vercel, which in turn keep everything in a single Postgres
+database on Neon.
 
 ```
-         Navegador del visitante
+           Visitor's browser
                   │
                   ▼
   ┌───────────────────────────────────┐
-  │  GitHub Pages                     │   HTML + CSS + JS (sin build)
+  │  GitHub Pages                     │   HTML + CSS + JS (no build step)
   │  martin-2bits.github.io           │
   └───────────────────────────────────┘
           │                      │
-  comentarios y chat        dibujos y votos
+  comments and chat       drawings and votes
           ▼                      ▼
   ┌──────────────────┐   ┌──────────────────┐
   │ Vercel           │   │ Vercel           │
   │ martin-comments  │   │ martin-galeria   │
-  │ (servidor Waline)│   │ (servidor-galeria│
-  └──────────────────┘   │  de este repo)   │
+  │ (Waline server)  │   │ (servidor-galeria│
+  └──────────────────┘   │  in this repo)   │
           │              └──────────────────┘
           │                      │
           ▼                      ▼
   ┌───────────────────────────────────┐
   │  Neon (Postgres)                  │
-  │  tablas wl_*      tablas galeria_*│
+  │  wl_* tables      galeria_* tables│
   └───────────────────────────────────┘
 ```
 
 ---
 
-## 3. Herramientas usadas
+## 3. Tools used
 
-| Herramienta | Para qué | Costo |
+| Tool | Purpose | Cost |
 |---|---|---|
-| **HTML + CSS + JavaScript puro** | Todo el sitio. Sin frameworks, sin librerías, sin paso de compilación. | — |
-| **VS Code** + extensión **Live Server** | Editar y ver los cambios al instante en `http://127.0.0.1:5500`. | Gratis |
-| **Git + GitHub** | Guardar versiones del código y alojarlo. | Gratis |
-| **GitHub Pages** | Publicar el sitio en `https://<usuario>.github.io`. | Gratis |
-| **Vercel** (plan Hobby) | Ejecutar los dos mini servidores (Waline y la galería) como *funciones serverless*. | Gratis |
-| **Neon** | Base de datos Postgres en la nube donde se guarda todo. | Gratis (0.5 GB) |
-| **Waline** | Sistema de comentarios open source (cliente + servidor). | Gratis |
-| **unpkg** | CDN desde donde se carga el cliente de Waline (`@waline/client@v3`). | Gratis |
-| **Google Fonts** | De ahí se *descargaron* las fuentes Share Tech Mono y DotGothic16 (se sirven desde el propio repo). | Gratis (licencia OFL) |
-| **Node.js** (opcional) | Solo para revisar la sintaxis de los `.js` con `node --check`. | Gratis |
+| **Plain HTML + CSS + JavaScript** | The whole site. No frameworks, no libraries, no build step. | — |
+| **VS Code** + **Live Server** extension | Editing and seeing changes instantly at `http://127.0.0.1:5500`. | Free |
+| **Git + GitHub** | Version control and code hosting. | Free |
+| **GitHub Pages** | Publishing the site at `https://<username>.github.io`. | Free |
+| **Vercel** (Hobby plan) | Running the two small servers (Waline and the gallery) as *serverless functions*. | Free |
+| **Neon** | Cloud Postgres database where everything is stored. | Free (0.5 GB) |
+| **Waline** | Open-source comment system (client + server). | Free |
+| **unpkg** | CDN that serves the Waline client (`@waline/client@v3`). | Free |
+| **Google Fonts** | Source from which Share Tech Mono and DotGothic16 were *downloaded* (they are served from this repo). | Free (OFL license) |
+| **Node.js** (optional) | Only used to syntax-check the `.js` files with `node --check`. | Free |
 
 ---
 
-## 4. Estructura de archivos
+## 4. File structure
 
 ```
 martin-2bits.github.io/
-├── .nojekyll              ← archivo vacío: GitHub Pages no procesa el sitio con Jekyll
-├── index.html             ← pantalla de entrada
-├── escritorio.html        ← escritorio virtual: íconos + todas las ventanas
-├── admin-galeria.html     ← panel de moderación de dibujos
+├── .nojekyll              ← empty file: tells GitHub Pages not to run Jekyll
+├── index.html             ← entry screen
+├── escritorio.html        ← virtual desktop: icons + every window
+├── admin-galeria.html     ← drawing moderation panel
 ├── css/
-│   └── style.css          ← TODOS los estilos, en secciones numeradas
+│   └── style.css          ← ALL styles, in numbered sections
 ├── js/
-│   ├── main.js            ← ventanas: abrir, cerrar, minimizar, arrastrar; barra de tareas; reloj
-│   ├── reproductor.js     ← reproductor de música (lista de canciones al inicio)
-│   ├── paint.js           ← dibujo con <canvas>
-│   ├── galeria.js         ← pestañas del Paint, publicar dibujos, galería y estrellas
-│   ├── admin-galeria.js   ← lógica del panel de moderación
-│   ├── comments.js        ← comentarios (Waline) en las reflexiones
-│   └── chat.js            ← chat / libro de visitas (Waline) del escritorio
-├── servidor-galeria/      ← servidor de la galería (se publica APARTE, en Vercel)
+│   ├── main.js            ← windows: open, close, minimize, drag; taskbar; clock
+│   ├── reproductor.js     ← music player (track list at the top)
+│   ├── paint.js           ← drawing on a <canvas>
+│   ├── galeria.js         ← Paint tabs, publishing drawings, gallery and stars
+│   ├── admin-galeria.js   ← moderation panel logic
+│   ├── comments.js        ← comments (Waline) on the essays
+│   └── chat.js            ← chat / guestbook (Waline) on the desktop
+├── servidor-galeria/      ← gallery server (deployed SEPARATELY, on Vercel)
 │   ├── package.json
 │   ├── tablas.sql
-│   ├── LEEME.md           ← guía detallada de configuración del servidor
-│   └── api/               ← cada archivo = una dirección /api/...
+│   ├── LEEME.md           ← detailed server setup guide (in Spanish)
+│   └── api/               ← each file = one /api/... endpoint
 ├── reflexiones/
-│   ├── index.html         ← lista de ensayos
-│   └── primer-ensayo.html ← un ensayo (plantilla para los siguientes)
-├── fonts/                 ← fuentes .ttf + sus licencias OFL
-├── img/                   ← GIFs, fondos, íconos y portadas
-├── mp3/                   ← audios del reproductor (track1.mp3, track2.mp3…)
-└── referencias/           ← capturas de las páginas que inspiraron el diseño
+│   ├── index.html         ← list of essays
+│   └── primer-ensayo.html ← one essay (template for the next ones)
+├── fonts/                 ← .ttf fonts + their OFL licenses
+├── img/                   ← GIFs, backgrounds, icons and covers
+├── mp3/                   ← player audio (track1.mp3, track2.mp3…)
+└── referencias/           ← screenshots of the sites that inspired the design
 ```
 
 ---
 
-## 5. Tutorial paso a paso
+## 5. Step-by-step tutorial
 
-### 5.1 Preparar el entorno
+### 5.1 Setting up the environment
 
-1. **Instalar VS Code** y, dentro de él, la extensión **Live Server** (pestaña Extensiones → buscar "Live Server" → Install).
-2. **Crear una cuenta en GitHub** y un repositorio público llamado exactamente
-   `<usuario>.github.io` (en este caso, `martin-2bits.github.io`). Ese nombre especial es
-   lo que hace que GitHub Pages lo publique en la dirección principal del usuario.
-3. **Clonar el repositorio** en el computador (con GitHub Desktop o con `git clone`) y abrir
-   la carpeta en VS Code.
-4. Crear un archivo vacío llamado **`.nojekyll`** en la raíz. Sin él, GitHub Pages intenta
-   procesar el sitio con Jekyll y puede ignorar carpetas o archivos que empiezan con `_`.
-5. Para previsualizar: clic derecho sobre un `.html` → **Open with Live Server**. Cada vez
-   que se guarda un archivo, la página se recarga sola.
+1. **Install VS Code** and, inside it, the **Live Server** extension (Extensions tab → search "Live Server" → Install).
+2. **Create a GitHub account** and a public repository named exactly
+   `<username>.github.io` (here, `martin-2bits.github.io`). That special name is what makes
+   GitHub Pages publish it at the user's main address.
+3. **Clone the repository** to the computer (with GitHub Desktop or `git clone`) and open
+   the folder in VS Code.
+4. Create an empty file called **`.nojekyll`** at the root. Without it, GitHub Pages tries
+   to process the site with Jekyll and may ignore folders or files starting with `_`.
+5. To preview: right-click an `.html` file → **Open with Live Server**. Every time a file is
+   saved, the page reloads on its own.
 
-> **Regla de nombres de archivo:** solo letras, números, `-` y `_`. Los espacios y los
-> apóstrofes rompen las direcciones web. Además, GitHub Pages distingue mayúsculas:
-> `Clouds.png` y `clouds.png` son archivos distintos.
+> **File naming rule:** only letters, numbers, `-` and `_`. Spaces and apostrophes break
+> URLs. Also, GitHub Pages is case-sensitive: `Clouds.png` and `clouds.png` are different
+> files.
 
-### 5.2 La pantalla de entrada
+### 5.2 The entry screen
 
-`index.html` es una página centrada con:
+`index.html` is a centered page with:
 
-- El título `welcome.gif`, una calavera grande (`skull.gif`) con una onomatopeya al lado y
-  un GIF de sangre bajo el botón.
-- Dos GIFs **fijos** en las esquinas inferiores, con `position: fixed` (se quedan en su
-  lugar aunque la página haga scroll).
-- El botón `[ click here to enter ]`, que en realidad es un enlace a
-  `escritorio.html?autoplay=1`. Ese `?autoplay=1` es un **parámetro de la dirección** que el
-  reproductor lee después para saber que debe empezar a sonar (ver 5.5).
+- The `welcome.gif` title, a big skull (`skull.gif`) with an onomatopoeia GIF next to it,
+  and a dripping blood GIF under the button.
+- Two GIFs **fixed** to the bottom corners with `position: fixed` (they stay in place even
+  when the page scrolls).
+- The `[ click here to enter ]` button, which is actually a link to
+  `escritorio.html?autoplay=1`. That `?autoplay=1` is a **URL parameter** the music player
+  reads later to know it should start playing (see 5.5).
 
-Truco usado para poner un GIF "pegado" a la derecha de otro: el contenedor lleva
-`position: relative` y el GIF secundario `position: absolute; left: 100%`, así se ubica
-justo donde termina el primero.
+Trick used to "stick" one GIF to the right of another: the container gets
+`position: relative` and the secondary GIF `position: absolute; left: 100%`, so it sits
+exactly where the first one ends.
 
-### 5.3 El escritorio virtual y sus ventanas
+### 5.3 The virtual desktop and its windows
 
-**HTML.** Cada ventana sigue siempre la misma forma:
+**HTML.** Every window follows the same structure:
 
 ```html
 <section class="ventana" id="v-redes" hidden>
@@ -184,58 +186,58 @@ justo donde termina el primero.
       <button class="btn-cerrar">X</button>
     </span>
   </header>
-  <div class="ventana-cuerpo"> …contenido… </div>
+  <div class="ventana-cuerpo"> …content… </div>
 </section>
 ```
 
-- El atributo `hidden` hace que empiece cerrada.
-- Cualquier elemento con `data-ventana="v-redes"` (un ícono, una opción del menú Inicio, un
-  enlace dentro de otra ventana) la abre.
+- The `hidden` attribute makes it start closed.
+- Any element with `data-ventana="v-redes"` (an icon, a Start menu entry, a link inside
+  another window) opens it.
 
-**CSS.** La posición y el ancho inicial de cada ventana se definen con **variables CSS**:
+**CSS.** Each window's initial position and width are set with **CSS variables**:
 
 ```css
 .ventana   { position: absolute; left: var(--x); top: var(--y); width: var(--ancho); }
 #v-redes   { --x: 320px; --y: 100px; --ancho: 420px; }
 ```
 
-Así, para mover una ventana basta cambiar tres números en una línea.
+So moving a window only takes changing three numbers on one line.
 
 **JavaScript (`js/main.js`).**
 
-- **Delegación de eventos:** en vez de poner un "escuchador" en cada botón, hay uno solo en
-  todo el documento que revisa si el clic fue sobre algo con `data-ventana`. Eso permite
-  agregar ventanas nuevas sin tocar el JavaScript.
-- **Traer al frente:** al tocar una ventana se le sube el `z-index`.
-- **Arrastrar:** con *pointer events* (`pointerdown`, `pointermove`, `pointerup`), que
-  funcionan igual con mouse y con dedo. Se desactiva en celular.
-- **Barra de tareas:** por cada ventana abierta se crea un botón; al minimizar, la ventana
-  se oculta pero su botón queda.
-- **Reloj:** `setInterval` actualiza la hora cada 10 segundos.
-- **Al cargar:** si la dirección termina en `#v-algo` (por ejemplo `escritorio.html#v-redes`)
-  se abre esa ventana; si no, se abren el chat y la bienvenida.
+- **Event delegation:** instead of attaching a listener to every button, a single listener
+  on the whole document checks whether the click landed on something with `data-ventana`.
+  New windows can be added without touching the JavaScript.
+- **Bring to front:** touching a window raises its `z-index`.
+- **Dragging:** done with *pointer events* (`pointerdown`, `pointermove`, `pointerup`), which
+  work the same with a mouse or a finger. Disabled on phones.
+- **Taskbar:** a button is created for each open window; minimizing hides the window but
+  keeps its button.
+- **Clock:** `setInterval` updates the time every 10 seconds.
+- **On load:** if the URL ends in `#v-something` (e.g. `escritorio.html#v-redes`) that
+  window opens; otherwise the chat and the welcome window open.
 
-**Fondo y decoraciones.** El fondo es un GIF animado; encima van imágenes con la clase
-`.decoracion`, posicionadas con `position: absolute` y medidas desde la derecha (`right`)
-para que no tapen los íconos. En pantallas chicas (`@media (max-width: 700px)`) se esconden
-casi todas, las ventanas pasan a ocupar todo el ancho y los íconos se ordenan en filas.
+**Wallpaper and decorations.** The background is an animated GIF; on top of it sit images
+with the `.decoracion` class, placed with `position: absolute` and measured from the right
+(`right`) so they don't cover the icons. On small screens (`@media (max-width: 700px)`) most
+of them are hidden, windows take the full width and icons are laid out in rows.
 
-### 5.4 Estilos: variables, cajas y fuentes propias
+### 5.4 Styles: variables, boxes and self-hosted fonts
 
-`css/style.css` está dividido en secciones numeradas (variables, base, entrada, escritorio,
-cajas, reproductor, paint, reflexiones, celular).
+`css/style.css` is split into numbered sections (variables, base, entry screen, desktop,
+boxes, player, paint, essays, mobile).
 
-- **Colores en variables** dentro de `:root` (`--acento` rojo, `--acento-2` celeste,
-  `--acento-3` verde, etc.). Cambiar un color en un solo lugar cambia todo el sitio.
-- **"Cromo" de Windows clásico:** bordes de dos colores (claro arriba-izquierda, oscuro
-  abajo-derecha) que dan efecto de relieve.
-- **Cajas reutilizables** inspiradas en midnightarcade.net: `.marco`, `.caja`, `.tarjeta`,
+- **Colors as variables** inside `:root` (`--acento` red, `--acento-2` light blue,
+  `--acento-3` green, etc.). Changing a color in one place changes the whole site.
+- **Classic Windows "chrome":** two-tone borders (light on top-left, dark on bottom-right)
+  that create a raised 3D effect.
+- **Reusable boxes** inspired by midnightarcade.net: `.marco`, `.caja`, `.tarjeta`,
   `.cita`, `.ticker`, `.divisor`, `.terminal`…
-- **Título "sticker":** borde blanco, `box-shadow: 8px 8px 0 rojo` (sombra sólida desplazada)
-  y `text-shadow` negro.
+- **"Sticker" title:** white border, `box-shadow: 8px 8px 0 red` (solid offset shadow) and
+  a black `text-shadow`.
 
-**Fuentes propias con `@font-face`.** En vez de enlazar Google Fonts (que es un servicio
-externo), las fuentes se descargaron y se guardaron en `fonts/`:
+**Self-hosted fonts with `@font-face`.** Instead of linking to Google Fonts (an external
+service), the fonts were downloaded and stored in `fonts/`:
 
 ```css
 @font-face {
@@ -245,18 +247,18 @@ externo), las fuentes se descargaron y se guardaron en `fonts/`:
 @font-face {
   font-family: "DotGothic16";
   src: url("../fonts/DotGothic16-Regular.ttf");
-  unicode-range: U+3000-30FF, U+4E00-9FFF, U+FF00-FFEF;   /* solo caracteres japoneses */
+  unicode-range: U+3000-30FF, U+4E00-9FFF, U+FF00-FFEF;   /* Japanese characters only */
 }
 ```
 
-`unicode-range` hace que DotGothic16 se use **solo** para caracteres japoneses (como
-`ようこそ！`) y el resto del texto siga con la fuente normal. Ambas fuentes tienen licencia
-**SIL Open Font License**, que exige incluir el texto de la licencia junto a la fuente
-(los archivos `OFL-*.txt`).
+`unicode-range` makes DotGothic16 apply **only** to Japanese characters (like `ようこそ！`)
+while the rest of the text keeps the normal font. Both fonts are licensed under the
+**SIL Open Font License**, which requires shipping the license text alongside the font
+(the `OFL-*.txt` files).
 
-### 5.5 El reproductor de música
+### 5.5 The music player
 
-`js/reproductor.js` empieza con una lista editable:
+`js/reproductor.js` starts with an editable list:
 
 ```js
 const canciones = [
@@ -265,107 +267,107 @@ const canciones = [
 ];
 ```
 
-Usa un elemento `<audio>` y sus eventos (`timeupdate` para la barra de progreso, `ended`
-para pasar a la siguiente).
+It uses an `<audio>` element and its events (`timeupdate` for the progress bar, `ended` to
+move to the next track).
 
-**Autoplay al entrar.** Al final del archivo se lee el parámetro de la dirección:
+**Autoplay on entry.** At the end of the file the URL parameter is read:
 
 ```js
 if (new URLSearchParams(location.search).get('autoplay') === '1') { … audio.play() … }
 ```
 
-Los navegadores **bloquean el sonido automático** si la persona no ha interactuado con la
-página. Por eso `audio.play()` devuelve una *promesa*: si falla, se muestra un aviso y la
-música empieza con el primer clic en cualquier parte.
+Browsers **block automatic sound** if the visitor hasn't interacted with the page yet.
+That's why `audio.play()` returns a *promise*: if it fails, a notice is shown and the music
+starts on the first click anywhere.
 
-> **Derechos de autor:** el sitio no muestra nombres de canciones ni artistas, y los archivos
-> tienen nombres genéricos. Aun así, subir música con copyright a un sitio público tiene
-> riesgo; lo más seguro es usar fragmentos cortos o música con licencia libre.
+> **Copyright:** the site doesn't show song titles or artists, and the files have generic
+> names. Even so, uploading copyrighted music to a public site carries some risk; the
+> safest options are short clips or freely licensed music.
 
-### 5.6 El Paint
+### 5.6 The Paint app
 
-`js/paint.js` dibuja sobre un `<canvas>` de 560×340 usando su **contexto 2D**:
+`js/paint.js` draws on a 560×340 `<canvas>` using its **2D context**:
 
-- En `pointerdown` empieza un trazo (`beginPath` + `moveTo`); en `pointermove` lo continúa
+- On `pointerdown` a stroke begins (`beginPath` + `moveTo`); on `pointermove` it continues
   (`lineTo` + `stroke`).
-- Como el canvas puede verse más chico en pantalla que su tamaño interno, la posición del
-  mouse se convierte con una regla de tres usando `getBoundingClientRect()`.
-- La **goma** es simplemente un lápiz blanco.
-- **Deshacer:** antes de cada trazo se guarda una "foto" del lienzo (`getImageData`) en un
-  arreglo de hasta 20 pasos; deshacer la restaura con `putImageData`.
-- **Descargar PNG:** `canvas.toDataURL('image/png')` convierte el dibujo en texto y se
-  descarga con un enlace invisible.
+- Since the canvas may look smaller on screen than its internal size, the mouse position is
+  scaled with a simple proportion using `getBoundingClientRect()`.
+- The **eraser** is just a white pencil.
+- **Undo:** before each stroke a "snapshot" of the canvas (`getImageData`) is saved in an
+  array of up to 20 steps; undo restores it with `putImageData`.
+- **Download PNG:** `canvas.toDataURL('image/png')` turns the drawing into text, which is
+  downloaded through an invisible link.
 
-La parte de **publicar** los dibujos en una galería está en la sección 5.10.
+**Publishing** drawings to a gallery is covered in section 5.10.
 
-### 5.7 Publicar el sitio en GitHub Pages
+### 5.7 Publishing the site on GitHub Pages
 
-1. Hacer *commit* y *push* de los archivos a la rama `main`.
-2. En GitHub: repositorio → **Settings → Pages**.
-3. En **Source** elegir **Deploy from a branch**, rama **`main`**, carpeta **`/ (root)`** → Save.
-4. Esperar 1–2 minutos y abrir `https://<usuario>.github.io`.
+1. *Commit* and *push* the files to the `main` branch.
+2. On GitHub: repository → **Settings → Pages**.
+3. Under **Source** choose **Deploy from a branch**, branch **`main`**, folder **`/ (root)`** → Save.
+4. Wait 1–2 minutes and open `https://<username>.github.io`.
 
-Desde ahí, **cada push actualiza el sitio** automáticamente.
+From then on, **every push updates the site** automatically.
 
-### 5.8 Comentarios en las reflexiones con Waline (Vercel + Neon)
+### 5.8 Comments on the essays with Waline (Vercel + Neon)
 
-[Waline](https://waline.js.org) es un sistema de comentarios con dos partes: un **cliente**
-(el cuadro de comentarios que se ve en la página) y un **servidor** (que recibe, guarda y
-entrega los comentarios). GitHub Pages no puede ejecutar servidores, así que el servidor
-vive en Vercel y los datos en Neon.
+[Waline](https://waline.js.org) is a comment system with two parts: a **client** (the
+comment box shown on the page) and a **server** (which receives, stores and serves the
+comments). GitHub Pages can't run servers, so the server lives on Vercel and the data on
+Neon.
 
-**a) Crear el servidor en Vercel**
+**a) Create the server on Vercel**
 
-1. Crear una cuenta en [vercel.com](https://vercel.com) iniciando sesión con GitHub.
-2. Seguir la guía oficial de Waline para Vercel
-   ([waline.js.org → Get Started](https://waline.js.org/en/guide/get-started/)): el botón
-   **Deploy** de la guía crea un repositorio nuevo en GitHub con el servidor de Waline
-   (aquí se llamó `martin-comments`) y lo publica en Vercel.
-3. Resultado: un servidor en `https://martin-comments.vercel.app`.
+1. Create an account at [vercel.com](https://vercel.com) by signing in with GitHub.
+2. Follow Waline's official Vercel guide
+   ([waline.js.org → Get Started](https://waline.js.org/en/guide/get-started/)): the
+   guide's **Deploy** button creates a new GitHub repository containing the Waline server
+   (here it was named `martin-comments`) and deploys it to Vercel.
+3. Result: a server at `https://martin-comments.vercel.app`.
 
-**b) Crear la base de datos en Neon**
+**b) Create the database on Neon**
 
-1. En Vercel, dentro del proyecto → pestaña **Storage** → crear una base **Neon** (Postgres).
-   Vercel crea la cuenta en [neon.tech](https://neon.tech) y conecta la base al proyecto,
-   agregando solo las variables `POSTGRES_*`.
-2. Entrar a la consola de Neon → **SQL Editor**, pegar el archivo
-   [`waline.pgsql`](https://github.com/walinejs/waline/blob/main/assets/waline.pgsql) del
-   repositorio oficial de Waline y apretar **Run**. Eso crea las tablas `wl_comment`,
-   `wl_counter` y `wl_users`.
+1. In Vercel, inside the project → **Storage** tab → create a **Neon** (Postgres) database.
+   Vercel creates the [neon.tech](https://neon.tech) account and connects the database to
+   the project, adding the `POSTGRES_*` variables automatically.
+2. Open the Neon console → **SQL Editor**, paste the
+   [`waline.pgsql`](https://github.com/walinejs/waline/blob/main/assets/waline.pgsql) file
+   from Waline's official repository and press **Run**. This creates the `wl_comment`,
+   `wl_counter` and `wl_users` tables.
 
-**c) Variables de entorno en Vercel** (proyecto → Settings → Environment Variables)
+**c) Environment variables on Vercel** (project → Settings → Environment Variables)
 
-| Variable | Valor | Para qué |
+| Variable | Value | Purpose |
 |---|---|---|
-| `PG_SSL` | `true` | Neon exige conexión cifrada. |
-| `SECURE_DOMAINS` | `martin-2bits.github.io,martin-comments.vercel.app` | Solo esos dominios pueden usar el servidor. |
-| `COMMENT_AUDIT` | `true` | Cada comentario debe aprobarse antes de publicarse. |
-| `DISABLE_REGION`, `DISABLE_USERAGENT` | `true` | No mostrar ubicación ni navegador de quien comenta. |
+| `PG_SSL` | `true` | Neon requires an encrypted connection. |
+| `SECURE_DOMAINS` | `martin-2bits.github.io,martin-comments.vercel.app` | Only these domains may use the server. |
+| `COMMENT_AUDIT` | `true` | Every comment must be approved before it's published. |
+| `DISABLE_REGION`, `DISABLE_USERAGENT` | `true` | Don't show the commenter's location or browser. |
 
-Después de cambiar variables hay que hacer **Deployments → ⋯ → Redeploy**.
+After changing variables, a **Deployments → ⋯ → Redeploy** is required.
 
-**d) Cuenta de administrador**
+**d) Admin account**
 
-Entrar a `https://martin-comments.vercel.app/ui` y registrarse: **el primer usuario
-registrado queda como administrador**. Desde ese panel se aprueban o borran comentarios.
+Go to `https://martin-comments.vercel.app/ui` and sign up: **the first registered user
+becomes the administrator**. Comments are approved or deleted from that panel.
 
-**e) Agregar los comentarios a una página**
+**e) Adding comments to a page**
 
 ```html
 <head>
-  <!-- primero el estilo de Waline, después el propio, para que el propio gane -->
+  <!-- Waline's stylesheet first, then our own, so ours wins -->
   <link rel="stylesheet" href="https://unpkg.com/@waline/client@v3/dist/waline.css">
   <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
   …
-  <span class="waline-pageview-count"></span> visitas
+  <span class="waline-pageview-count"></span> views
   <div id="waline"></div>
   <script type="module" src="../js/comments.js"></script>
 </body>
 ```
 
-Y en `js/comments.js`:
+And in `js/comments.js`:
 
 ```js
 import { init } from 'https://unpkg.com/@waline/client@v3/dist/waline.js';
@@ -374,26 +376,26 @@ init({
   el: '#waline',
   serverURL: 'https://martin-comments.vercel.app',
   lang: 'es',
-  login: 'enable',      // se puede comentar con o sin cuenta
-  meta: ['nick'],       // solo se pide un nombre…
-  requiredMeta: [],     // …y es opcional (anónimo permitido)
-  pageview: true,       // contador de visitas
+  login: 'enable',      // comment with or without an account
+  meta: ['nick'],       // only ask for a name…
+  requiredMeta: [],     // …and make it optional (anonymous allowed)
+  pageview: true,       // view counter
 });
 ```
 
-Los colores del widget se adaptan al tema con variables CSS sobre `#waline`
+The widget's colors are adapted to the theme with CSS variables on `#waline`
 (`--waline-theme-color`, `--waline-bg-color`, etc.).
 
-> **Importante:** Waline identifica cada página por su dirección. Si una página se renombra
-> o se mueve, sus comentarios dejan de mostrarse (siguen en la base de datos).
-> Además, en Live Server (`127.0.0.1`) los comentarios no se pueden enviar porque ese
-> dominio no está en `SECURE_DOMAINS`: se prueban en el sitio publicado.
+> **Important:** Waline identifies each page by its URL. If a page is renamed or moved, its
+> comments stop showing (they remain in the database).
+> Also, on Live Server (`127.0.0.1`) comments can't be posted because that domain isn't in
+> `SECURE_DOMAINS`: test them on the published site.
 
-### 5.9 El chat del escritorio
+### 5.9 The desktop chat
 
-El chat reutiliza **el mismo servidor de Waline**, sin configurar nada nuevo. El truco es
-darle una dirección inventada con la opción `path`, para que sus mensajes no se mezclen con
-los de ninguna página real:
+The chat reuses **the same Waline server**, with no new setup. The trick is giving it a
+made-up address through the `path` option, so its messages don't mix with those of any real
+page:
 
 ```js
 init({
@@ -405,145 +407,144 @@ init({
 });
 ```
 
-Los mensajes se moderan en el mismo panel `/ui`, donde aparecen bajo `/libro-de-visitas`.
-La ventana `#v-chat` se abre automáticamente al entrar al escritorio.
+Messages are moderated in the same `/ui` panel, where they appear under `/libro-de-visitas`.
+The `#v-chat` window opens automatically when entering the desktop.
 
-### 5.10 La galería del Paint (servidor propio en Vercel + Neon)
+### 5.10 The Paint gallery (custom server on Vercel + Neon)
 
-Waline sirve para texto, pero no para guardar imágenes ni calificaciones con estrellas.
-Para eso se escribió un **servidor propio muy pequeño** en la carpeta
-[`servidor-galeria/`](servidor-galeria/) de este mismo repositorio, publicado en Vercel
-como un proyecto aparte (`martin-galeria`).
+Waline is meant for text, not for storing images or star ratings. For that, a **very small
+custom server** was written in the [`servidor-galeria/`](servidor-galeria/) folder of this
+same repository, deployed on Vercel as a separate project (`martin-galeria`).
 
-**Cómo funciona**
+**How it works**
 
 ```
-Visitante dibuja → "Publicar"
-     │  (fetch POST con el dibujo convertido en texto PNG)
+Visitor draws → "Publish"
+     │  (fetch POST with the drawing encoded as PNG text)
      ▼
-/api/dibujos  → revisa que sea un PNG de verdad, de menos de ~400 KB,
-                y que esa persona no haya enviado más de 5 en una hora
+/api/dibujos  → checks it's a real PNG, under ~400 KB,
+                and that this person hasn't sent more than 5 in the last hour
      │
      ▼
-Neon: tabla galeria_dibujos, estado = 'pendiente'
+Neon: galeria_dibujos table, estado = 'pendiente' (pending)
      │
      ▼
-Martín entra a admin-galeria.html con su contraseña → ✔ Aprobar / ✖ Borrar
+Martín opens admin-galeria.html with his password → ✔ Approve / ✖ Delete
      │
      ▼
-La pestaña "Galería" del Paint muestra los aprobados (/api/dibujos + /api/imagen?id=N)
+The Paint's "Gallery" tab shows approved drawings (/api/dibujos + /api/imagen?id=N)
      │
      ▼
-Visitante abre un dibujo → clic en las estrellas → /api/votar (0.5 a 5)
-     → Neon: tabla galeria_votos (un voto por persona por dibujo)
+Visitor opens a drawing → clicks the stars → /api/votar (0.5 to 5)
+     → Neon: galeria_votos table (one vote per person per drawing)
 ```
 
-| Dirección | Método | Qué hace |
+| Endpoint | Method | What it does |
 |---|---|---|
-| `/api/dibujos` | GET | Lista de dibujos aprobados con promedio y nº de votos. |
-| `/api/dibujos` | POST | Recibe un dibujo nuevo (`autor` opcional + `imagen`). Queda pendiente. |
-| `/api/imagen?id=N` | GET | Devuelve la imagen PNG del dibujo N (solo si está aprobado). |
-| `/api/votar` | POST | Guarda una nota de 0.5 a 5; si la persona ya votó, la reemplaza. |
-| `/api/admin` | GET / POST | Lista todo y aprueba/borra. Exige la contraseña de administrador. |
+| `/api/dibujos` | GET | List of approved drawings with average rating and vote count. |
+| `/api/dibujos` | POST | Receives a new drawing (optional `autor` + `imagen`). It stays pending. |
+| `/api/imagen?id=N` | GET | Returns the PNG image of drawing N (only if approved). |
+| `/api/votar` | POST | Stores a rating from 0.5 to 5; if the person already voted, it's replaced. |
+| `/api/admin` | GET / POST | Lists everything and approves/deletes. Requires the admin password. |
 
-Cada archivo dentro de `api/` se convierte automáticamente en una dirección: eso es una
-**función serverless** (Vercel la ejecuta solo cuando alguien la visita). Se conectan a Neon
-con la librería `@neondatabase/serverless`, que Vercel instala sola gracias a
-`package.json`. Es la única dependencia del proyecto y solo la usa el servidor; el sitio
-sigue sin compilación.
+Each file inside `api/` automatically becomes an endpoint: that's a **serverless
+function** (Vercel runs it only when someone requests it). They connect to Neon with the
+`@neondatabase/serverless` library, which Vercel installs on its own thanks to
+`package.json`. It's the project's only dependency and only the server uses it; the site
+still has no build step.
 
-**Configuración (resumen)** — la guía detallada, con capturas de qué apretar, está en
-[`servidor-galeria/LEEME.md`](servidor-galeria/LEEME.md):
+**Setup (summary)** — the detailed guide, explaining exactly what to click, is in
+[`servidor-galeria/LEEME.md`](servidor-galeria/LEEME.md) (in Spanish):
 
-1. **Neon → SQL Editor:** pegar `servidor-galeria/tablas.sql` y apretar **Run**. Crea
-   `galeria_dibujos` y `galeria_votos` en la misma base de Waline (el prefijo `galeria_`
-   evita mezclarlas con las tablas `wl_`). Borrar el texto viejo del editor **no** borra
-   tablas: solo se ejecuta lo que está escrito al apretar Run.
-2. **Push** del código a GitHub.
-3. **Vercel → Create New → Project →** importar el repositorio `martin-2bits.github.io`:
+1. **Neon → SQL Editor:** paste `servidor-galeria/tablas.sql` and press **Run**. It creates
+   `galeria_dibujos` and `galeria_votos` in the same database as Waline (the `galeria_`
+   prefix keeps them apart from the `wl_` tables). Clearing old text from the editor does
+   **not** delete any tables: only what's written when pressing Run gets executed.
+2. **Push** the code to GitHub.
+3. **Vercel → Create New → Project →** import the `martin-2bits.github.io` repository:
    - Project Name: `martin-galeria`
-   - Root Directory: `servidor-galeria` (así Vercel ignora el resto del sitio)
+   - Root Directory: `servidor-galeria` (so Vercel ignores the rest of the site)
    - Application Preset: **Other**
    - **Deploy**
-4. **Storage →** conectar la base Neon existente al nuevo proyecto (crea `DATABASE_URL` /
-   `POSTGRES_URL`). Basta con el entorno **Production** (Preview es opcional;
-   Development solo sirve para correr el servidor en el computador con `vercel dev`).
-5. **Settings → Environment Variables**, tipo *Secret*:
-   - `ADMIN_PASSWORD`: contraseña larga inventada para el panel de moderación.
-   - `IP_SALT`: texto aleatorio largo (no cambiarlo después).
+4. **Storage →** connect the existing Neon database to the new project (this creates
+   `DATABASE_URL` / `POSTGRES_URL`). The **Production** environment is enough (Preview is
+   optional; Development is only for running the server locally with `vercel dev`).
+5. **Settings → Environment Variables**, type *Secret*:
+   - `ADMIN_PASSWORD`: a long, made-up password for the moderation panel.
+   - `IP_SALT`: a long random string (never change it afterwards).
 6. **Deployments → ⋯ → Redeploy.**
-7. Probar `https://martin-galeria.vercel.app/api/dibujos`: si responde `[]`, funciona.
+7. Test `https://martin-galeria.vercel.app/api/dibujos`: if it returns `[]`, it works.
 
-**Las estrellas de media en media.** El widget son dos filas de `★★★★★` superpuestas: una
-gris abajo y una amarilla arriba con `overflow: hidden`. La amarilla se recorta con
-`width`: una nota de 3.5 equivale a `width: 70%`. La nota se calcula según dónde está el
-mouse: `Math.ceil(fracción × 10) / 2`, lo que da 0.5, 1, 1.5… hasta 5.
+**Half-star ratings.** The widget is two rows of `★★★★★` stacked on top of each other: a
+gray one underneath and a yellow one on top with `overflow: hidden`. The yellow row is
+clipped with `width`: a rating of 3.5 equals `width: 70%`. The rating is computed from the
+mouse position: `Math.ceil(fraction × 10) / 2`, which yields 0.5, 1, 1.5… up to 5.
 
 ---
 
-## 6. Mantenimiento del día a día
+## 6. Day-to-day maintenance
 
-| Tarea | Cómo |
+| Task | How |
 |---|---|
-| **Nuevo ensayo** | Copiar `reflexiones/primer-ensayo.html`, cambiar título y texto, y agregar un `<li>` con el enlace en `reflexiones/index.html` **y** en la ventana `#v-reflexiones` de `escritorio.html`. |
-| **Álbum de la semana** | Reemplazar `img/album-semana.jpg` y cambiar el `<h3>` y el `<p class="album-artista">` en la ventana Bienvenida. (Se hace a mano: la API de Last.fm hoy exige cuenta Pro.) |
-| **Agregar una canción** | Subir `mp3/trackN.mp3` y su portada, y agregar un objeto a la lista `canciones` de `js/reproductor.js`. |
-| **Nueva ventana** | Copiar una `<section class="ventana">`, darle un `id="v-…"` nuevo, agregar su regla `#v-… { --x; --y; --ancho }` en el CSS y un ícono con `data-ventana="v-…"`. Si se renombra una ventana, cambiar también todos los `data-ventana` que la abren. |
-| **Moderar comentarios y chat** | https://martin-comments.vercel.app/ui |
-| **Moderar dibujos** | https://martin-2bits.github.io/admin-galeria.html |
-| **Ver errores del servidor** | Vercel → proyecto → **Logs**. |
+| **New essay** | Copy `reflexiones/primer-ensayo.html`, change the title and text, and add an `<li>` with the link in `reflexiones/index.html` **and** in the `#v-reflexiones` window of `escritorio.html`. |
+| **Album of the week** | Replace `img/album-semana.jpg` and update the `<h3>` and `<p class="album-artista">` in the Welcome window. (Done by hand: Last.fm's API now requires a Pro account.) |
+| **Add a song** | Upload `mp3/trackN.mp3` and its cover, and add an object to the `canciones` list in `js/reproductor.js`. |
+| **New window** | Copy a `<section class="ventana">`, give it a new `id="v-…"`, add its `#v-… { --x; --y; --ancho }` rule to the CSS and an icon with `data-ventana="v-…"`. If a window is renamed, also update every `data-ventana` that opens it. |
+| **Moderate comments and chat** | https://martin-comments.vercel.app/ui |
+| **Moderate drawings** | https://martin-2bits.github.io/admin-galeria.html |
+| **See server errors** | Vercel → project → **Logs**. |
 
 ---
 
-## 7. Seguridad y privacidad
+## 7. Security and privacy
 
-- **Ningún secreto vive en el repositorio** (es público). Las contraseñas y la conexión a la
-  base de datos están solo en las variables de entorno de Vercel.
-- **Todo se modera antes de publicarse:** comentarios, mensajes del chat y dibujos.
-- **No se guardan IPs.** La galería guarda una *huella*: un hash SHA-256 de la IP mezclada
-  con una "sal" secreta (`IP_SALT`). Sirve para limitar el spam y los votos repetidos, pero
-  no permite recuperar la IP original.
-- **CORS:** el servidor de la galería solo acepta peticiones desde
-  `martin-2bits.github.io` y desde Live Server.
-- **Contra inyección de código:** los nombres que escriben los visitantes se insertan con
-  `textContent` (nunca con `innerHTML`), y las consultas a la base usan parámetros
-  (*tagged templates*), nunca texto concatenado.
-- La contraseña de administrador se compara con `timingSafeEqual`, que no da pistas por el
-  tiempo que tarda la comparación.
-- `admin-galeria.html` lleva `<meta name="robots" content="noindex">` para que los
-  buscadores no la muestren. Aunque alguien la encuentre, sin la contraseña el servidor no
-  entrega nada.
+- **No secrets live in the repository** (it's public). Passwords and the database
+  connection string exist only in Vercel's environment variables.
+- **Everything is moderated before publishing:** comments, chat messages and drawings.
+- **IP addresses are not stored.** The gallery stores a *fingerprint*: a SHA-256 hash of the
+  IP mixed with a secret salt (`IP_SALT`). It's used to limit spam and repeated votes, but
+  the original IP can't be recovered from it.
+- **CORS:** the gallery server only accepts requests from `martin-2bits.github.io` and from
+  Live Server.
+- **Against code injection:** visitor-provided names are inserted with `textContent`
+  (never `innerHTML`), and database queries use parameters (*tagged templates*), never
+  concatenated strings.
+- The admin password is compared with `timingSafeEqual`, which leaks no hints through how
+  long the comparison takes.
+- `admin-galeria.html` includes `<meta name="robots" content="noindex">` so search engines
+  don't list it. Even if someone finds it, the server returns nothing without the password.
 
 ---
 
-## 8. Problemas conocidos y soluciones
+## 8. Known issues and fixes
 
-| Síntoma | Causa / solución |
+| Symptom | Cause / fix |
 |---|---|
-| La música no suena al entrar | El navegador bloqueó el autoplay. Suena con el primer clic. |
-| Los comentarios o el chat no permiten enviar en Live Server | Normal: `127.0.0.1` no está en `SECURE_DOMAINS`. Probar en el sitio publicado. |
-| Una imagen se ve en el computador pero no en el sitio publicado | Mayúsculas distintas en el nombre (`Clouds.png` ≠ `clouds.png`) o espacios en el nombre. |
-| `/api/dibujos` responde `{"error":"Error del servidor."}` | Falta conectar la base Neon al proyecto o no se corrió `tablas.sql`. Revisar Vercel → Logs. |
-| `/api/dibujos` responde 404 | El Root Directory del proyecto en Vercel no es `servidor-galeria`. |
-| El panel admin dice "Contraseña incorrecta." | Revisar espacios al copiar. Si se perdió, crear un `ADMIN_PASSWORD` nuevo en Vercel y hacer Redeploy. |
-| Un cambio en Vercel no tiene efecto | Las variables de entorno solo se aplican tras un **Redeploy**. |
+| Music doesn't play on entry | The browser blocked autoplay. It starts on the first click. |
+| Comments or chat can't be posted on Live Server | Expected: `127.0.0.1` isn't in `SECURE_DOMAINS`. Test on the published site. |
+| An image shows locally but not on the published site | Different capitalization in the file name (`Clouds.png` ≠ `clouds.png`) or spaces in the name. |
+| `/api/dibujos` returns `{"error":"Error del servidor."}` | The Neon database isn't connected to the project or `tablas.sql` wasn't run. Check Vercel → Logs. |
+| `/api/dibujos` returns 404 | The project's Root Directory on Vercel isn't `servidor-galeria`. |
+| The admin panel says "Contraseña incorrecta." (wrong password) | Check for stray spaces when pasting. If it was lost, set a new `ADMIN_PASSWORD` on Vercel and Redeploy. |
+| A change on Vercel has no effect | Environment variables only apply after a **Redeploy**. |
+| Your own star rating shows empty although your vote counted | Each address (`127.0.0.1`, `localhost`, the published site) keeps its own `localStorage`; the vote itself is stored on the server. |
 
 ---
 
-## 9. Créditos e inspiración
+## 9. Credits and inspiration
 
-**Páginas que inspiraron el diseño** (se tomaron ideas, no código):
+**Sites that inspired the design** (ideas were taken, not code):
 
-- [trickortreatsimulator.neocities.org](https://trickortreatsimulator.neocities.org) — pantalla de entrada.
-- [whoishohokam.neocities.org](https://whoishohokam.neocities.org) — escritorio con íconos, ventanas y barra de tareas.
-- [fungi-genesis.neocities.org](https://fungi-genesis.neocities.org/Main) — reproductor de música y paint.
-- [midnightarcade.net](https://midnightarcade.net) — estructura de cajas dentro de las ventanas.
+- [trickortreatsimulator.neocities.org](https://trickortreatsimulator.neocities.org) — entry screen.
+- [whoishohokam.neocities.org](https://whoishohokam.neocities.org) — desktop with icons, windows and taskbar.
+- [fungi-genesis.neocities.org](https://fungi-genesis.neocities.org/Main) — music player and paint.
+- [midnightarcade.net](https://midnightarcade.net) — box layout inside the windows.
 
-**Recursos:**
+**Resources:**
 
-- Fondo animado del escritorio (`fondo.gif`): arte de **©DiZama**.
-- Fuentes **Share Tech Mono** y **DotGothic16**, de Google Fonts, bajo la
-  [SIL Open Font License](https://openfontlicense.org) (licencias incluidas en `fonts/`).
-- [Waline](https://waline.js.org) — sistema de comentarios open source (licencia GPL-2.0).
-- Los GIFs e imágenes decorativas son material encontrado en internet; pertenecen a sus
-  respectivos autores.
+- Animated desktop wallpaper (`fondo.gif`): artwork by **©DiZama**.
+- **Share Tech Mono** and **DotGothic16** fonts, from Google Fonts, under the
+  [SIL Open Font License](https://openfontlicense.org) (licenses included in `fonts/`).
+- [Waline](https://waline.js.org) — open-source comment system (GPL-2.0 license).
+- Decorative GIFs and images are material found online and belong to their respective
+  authors.
