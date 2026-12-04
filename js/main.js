@@ -164,3 +164,24 @@ if (location.hash && document.getElementById(location.hash.slice(1))) {
   abrirVentana('v-chat');
   abrirVentana('v-bienvenida');
 }
+
+
+// ---------- Aviso para celulares ----------
+// DOMContentLoaded = cuando ya corrieron TODOS los scripts de la página.
+// Así la advertencia se abre después del reproductor y queda encima de todo.
+// sessionStorage es como localStorage, pero se borra al cerrar la pestaña:
+// el aviso sale una vez por visita, no cada vez que recargan.
+document.addEventListener('DOMContentLoaded', function () {
+  let yaSeMostro = false;
+  try { yaSeMostro = sessionStorage.getItem('aviso-celular') === 'visto'; } catch (e) { /* modo privado */ }
+  if (!pantallaChica.matches || yaSeMostro) return;
+
+  abrirVentana('v-advertencia');
+  try { sessionStorage.setItem('aviso-celular', 'visto'); } catch (e) { /* nada */ }
+
+  // "Continuar igual" cierra el aviso. Ese toque además cuenta como interacción,
+  // así que si el celular había bloqueado la música, empieza a sonar (reproductor.js).
+  document.getElementById('adv-continuar').addEventListener('click', function () {
+    cerrarVentana(document.getElementById('v-advertencia'));
+  });
+});

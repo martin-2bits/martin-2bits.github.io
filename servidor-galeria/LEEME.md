@@ -123,10 +123,10 @@ Abre en el navegador: **https://martin-galeria.vercel.app/api/dibujos**
 
 1. Abre `escritorio.html` con Live Server (`127.0.0.1:5500`).
 2. Paint → dibuja algo → nombre opcional → **Publicar en la galería**.
-   Debe decir *"¡Enviado! Aparecerá en la galería cuando Martín lo apruebe"*.
-3. Abre `http://127.0.0.1:5500/admin-galeria.html`, escribe tu `ADMIN_PASSWORD` →
-   **Entrar**. Verás el dibujo con borde rojo (pendiente) → **✔ Aprobar**.
-4. Vuelve al escritorio → Paint → pestaña **Galería** → aparece. Ábrelo y califícalo.
+   Debe decir *"¡Publicado! Míralo en la pestaña Galería"*.
+3. Pestaña **Galería** → aparece al tiro. Ábrelo y califícalo.
+4. Abre `http://127.0.0.1:5500/admin-galeria.html`, escribe tu `ADMIN_PASSWORD` →
+   **Entrar**. Ahí ves todos los dibujos y puedes **✖ Borrar** el que quieras.
 
 > El **chat** NO carga en Live Server (igual que los comentarios de las reflexiones:
 > `127.0.0.1` no está en `SECURE_DOMAINS`). Se prueba en la página publicada.
@@ -134,7 +134,9 @@ Abre en el navegador: **https://martin-galeria.vercel.app/api/dibujos**
 ## Paso 9 — Moderar (el día a día)
 
 - **Dibujos**: https://martin-2bits.github.io/admin-galeria.html → contraseña →
-  Aprobar o Borrar. Borrar es definitivo (también borra sus votos).
+  Borrar. Borrar es definitivo (también borra sus votos). Desde dic. 2026 los dibujos se
+  publican sin esperar aprobación; los que quedaron "pendientes" de antes siguen
+  teniendo el botón Aprobar.
 - **Mensajes del chat**: https://martin-comments.vercel.app/ui (el mismo panel de
   los comentarios). Aparecen con la dirección `/libro-de-visitas`.
 
@@ -142,8 +144,8 @@ Abre en el navegador: **https://martin-galeria.vercel.app/api/dibujos**
 
 ## Límites y seguridad (ya incluidos)
 
-- Cada dibujo queda **pendiente** hasta que lo apruebes; los pendientes no se pueden ver
-  ni votar.
+- Cada dibujo se publica **al tiro** (estado `aprobado`). Para volver a moderar antes de
+  publicar, cambiar `'aprobado'` por `'pendiente'` en el INSERT de `api/dibujos.js`.
 - Máximo **5 dibujos por hora** por persona y ~400 KB por dibujo.
 - El servidor revisa que lo enviado sea de verdad un PNG.
 - **Un voto por persona por dibujo** (si vuelve a votar, se cambia su nota). Se

@@ -6,6 +6,9 @@
 // =====================================================================
 
 import { init } from 'https://unpkg.com/@waline/client@v3/dist/waline.js';
+import { nombreEnBlanco } from './nombre-en-blanco.js';
+
+nombreEnBlanco();   // la casilla de nombre parte vacía (sin "Anónimo")
 
 init({
   el: '#waline-chat',
@@ -19,5 +22,6 @@ init({
   reaction: false,
   emoji: false,
   pageSize: 10,
-  locale: { placeholder: 'escribe algo random...' },
+  // locale: reemplaza textos del widget (nick = la etiqueta de la casilla de nombre)
+  locale: { placeholder: 'escribe algo random...', nick: 'Nombre de usuario:' },
 });

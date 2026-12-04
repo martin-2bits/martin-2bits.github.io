@@ -46,8 +46,8 @@ including the external services it relies on (GitHub Pages, Vercel, Neon and Wal
 | **Welcome** | window `#v-bienvenida` | "Sticker"-style title, a greeting in Japanese, navigation, latest essays and the *album of the week*. |
 | **About me / My socials** | windows `#v-sobre-mi`, `#v-redes` | Interests, status and links to Letterboxd, AOTY, Last.fm, Goodreads, MyAnimeList and GitHub. |
 | **Music player** | window `#v-reproductor` | Music that starts playing when entering the desktop. Tracks are anonymous ("SEÑAL_01", "SEÑAL_02"…). |
-| **Paint** | window `#v-paint` | Drawing with pencil, eraser, colors and undo; drawings can be published to a **moderated public gallery** and rated from **0.5 to 5 stars**. |
-| **Chat** | window `#v-chat` | Guestbook: visitors leave messages (anonymous or with a name), published after moderation. |
+| **Paint** | window `#v-paint` | Drawing with pencil, eraser, colors and undo; drawings can be published to a **public gallery** and rated from **0.5 to 5 stars**. |
+| **Chat** | window `#v-chat` | Guestbook: visitors leave messages (anonymous or with a name), published instantly. |
 | **Essays ("reflexiones")** | folder `reflexiones/` | Martín's essays, each with comments and a view counter. |
 | **Moderation panel** | `admin-galeria.html` | Password-protected page to approve or delete drawings. |
 
@@ -341,7 +341,7 @@ Neon.
 |---|---|---|
 | `PG_SSL` | `true` | Neon requires an encrypted connection. |
 | `SECURE_DOMAINS` | `martin-2bits.github.io,martin-comments.vercel.app` | Only these domains may use the server. |
-| `COMMENT_AUDIT` | `true` | Every comment must be approved before it's published. |
+| `COMMENT_AUDIT` | `false` (or not set) | `true` would hold every comment until approved; this site publishes them instantly and deletes unwanted ones afterwards. |
 | `DISABLE_REGION`, `DISABLE_USERAGENT` | `true` | Don't show the commenter's location or browser. |
 
 After changing variables, a **Deployments → ⋯ → Redeploy** is required.
@@ -426,13 +426,13 @@ Visitor draws → "Publish"
                 and that this person hasn't sent more than 5 in the last hour
      │
      ▼
-Neon: galeria_dibujos table, estado = 'pendiente' (pending)
+Neon: galeria_dibujos table, estado = 'aprobado' (published right away)
      │
      ▼
-Martín opens admin-galeria.html with his password → ✔ Approve / ✖ Delete
+The Paint's "Gallery" tab shows it (/api/dibujos + /api/imagen?id=N)
      │
      ▼
-The Paint's "Gallery" tab shows approved drawings (/api/dibujos + /api/imagen?id=N)
+Martín can delete any drawing later from admin-galeria.html (password-protected)
      │
      ▼
 Visitor opens a drawing → clicks the stars → /api/votar (0.5 to 5)
@@ -442,7 +442,7 @@ Visitor opens a drawing → clicks the stars → /api/votar (0.5 to 5)
 | Endpoint | Method | What it does |
 |---|---|---|
 | `/api/dibujos` | GET | List of approved drawings with average rating and vote count. |
-| `/api/dibujos` | POST | Receives a new drawing (optional `autor` + `imagen`). It stays pending. |
+| `/api/dibujos` | POST | Receives a new drawing (optional `autor` + `imagen`) and publishes it immediately. |
 | `/api/imagen?id=N` | GET | Returns the PNG image of drawing N (only if approved). |
 | `/api/votar` | POST | Stores a rating from 0.5 to 5; if the person already voted, it's replaced. |
 | `/api/admin` | GET / POST | Lists everything and approves/deletes. Requires the admin password. |
@@ -500,7 +500,9 @@ mouse position: `Math.ceil(fraction × 10) / 2`, which yields 0.5, 1, 1.5… up 
 
 - **No secrets live in the repository** (it's public). Passwords and the database
   connection string exist only in Vercel's environment variables.
-- **Everything is moderated before publishing:** comments, chat messages and drawings.
+- **Publish first, moderate after:** comments, chat messages and drawings appear instantly;
+  the admin panels (`/ui` for Waline, `admin-galeria.html` for drawings) can delete any of
+  them at any time. Waline's built-in spam filter and the gallery's 5-per-hour limit stay on.
 - **IP addresses are not stored.** The gallery stores a *fingerprint*: a SHA-256 hash of the
   IP mixed with a secret salt (`IP_SALT`). It's used to limit spam and repeated votes, but
   the original IP can't be recovered from it.

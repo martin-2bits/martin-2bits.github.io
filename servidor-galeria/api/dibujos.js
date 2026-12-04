@@ -1,7 +1,8 @@
 // =====================================================================
 // /api/dibujos
 //   GET  → lista de dibujos APROBADOS, con promedio de estrellas y nº de votos
-//   POST → recibe un dibujo nuevo { autor, imagen }; queda "pendiente"
+//   POST → recibe un dibujo nuevo { autor, imagen }; se publica al tiro ("aprobado").
+//          Martín puede borrarlo después desde admin-galeria.html.
 // =====================================================================
 
 import { sql, prepararCors, huellaIP } from './_comun.js';
@@ -56,9 +57,11 @@ export default async function handler(req, res) {
         return res.status(429).json({ error: 'Muchos dibujos seguidos. Intenta en una hora.' });
       }
 
+      // estado 'aprobado' = se ve en la galería de inmediato, sin moderación previa.
+      // (Para volver a moderar antes de publicar, cambiar a 'pendiente'.)
       await sql`
-        INSERT INTO galeria_dibujos (autor, imagen, ip_hash)
-        VALUES (${nombre || null}, ${imagen}, ${huella})`;
+        INSERT INTO galeria_dibujos (autor, imagen, ip_hash, estado)
+        VALUES (${nombre || null}, ${imagen}, ${huella}, 'aprobado')`;
       return res.status(201).json({ ok: true });
     }
 

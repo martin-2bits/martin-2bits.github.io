@@ -325,6 +325,31 @@ a:hover { color: var(--acento); }
 #v-reproductor  { left: auto; right: 12px; --y: 12px; --ancho: 300px; }
 #v-paint        { --x: 240px; --y: 40px;  --ancho: 620px; }
 #v-chat         { --x: 975px; --y: 380px; --ancho: 400px; }
+#v-advertencia  { --x: 300px; --y: 200px; --ancho: 360px; }   /* solo se usa en celular */
+
+/* Advertencia: cuadro de diálogo gris tipo Windows 98.
+   Dos clases juntas (.ventana-cuerpo.advertencia) pesan más que una sola, así
+   esta regla gana a la de .ventana-cuerpo (que está más abajo en el archivo). */
+.ventana-cuerpo.advertencia {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  background: var(--cromo);
+  color: #000;
+  font-family: var(--fuente-ventana);
+  font-size: 13px;
+}
+.adv-mensaje { display: flex; align-items: flex-start; gap: 12px; }
+.adv-mensaje p { margin: 0; }
+.adv-icono {
+  font-size: 38px;
+  line-height: 1;
+  color: #ffcc00;
+  text-shadow: 1px 1px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000;  /* contorno negro */
+}
+.adv-boton { min-width: 140px; padding: 4px 14px; font-family: inherit; }
 
 .ventana-barra {
   display: flex;
@@ -875,6 +900,7 @@ a:hover { color: var(--acento); }
   .deco-albert, .deco-perro, .deco-neon, .deco-ikari,
   .deco-dio, .deco-jojo-dio, .deco-perro-cyber, .deco-l { display: none; }
   #v-reproductor { left: 8px; right: 8px; }
+  #v-advertencia { top: 22%; }   /* más al centro de la pantalla que las otras */
 
   /* Íconos en filas arriba; ventanas a todo el ancho y sin arrastrar */
   .iconos {

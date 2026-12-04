@@ -368,8 +368,33 @@
         </span>
       </header>
       <div class="ventana-cuerpo">
-        <p class="chat-intro">Deja un mensaje random ✦ (aparece cuando lo apruebo)</p>
+        <p class="chat-intro">Deja un mensaje!</p>
         <div id="waline-chat"></div>
+      </div>
+    </section>
+
+
+    <!-- ============ VENTANA: ADVERTENCIA PARA CELULARES ============ -->
+    <!-- Solo aparece en pantallas chicas, una vez por visita (ver "Aviso para celulares"
+         al final de js/main.js). Imita un cuadro de diálogo de Windows 98. -->
+    <section class="ventana" id="v-advertencia" hidden>
+      <header class="ventana-barra">
+        <span class="ventana-titulo">advertencia.exe</span>
+        <span class="ventana-botones">
+          <button class="btn-cerrar" title="Cerrar">X</button>
+        </span>
+      </header>
+      <div class="ventana-cuerpo advertencia">
+        <div class="adv-mensaje">
+          <span class="adv-icono" aria-hidden="true">⚠</span>
+          <p>
+            Este escritorio fue diseñado para <strong>PC</strong>
+            (best viewed at 1024x768).<br>
+            En celular algunas cosas pueden verse raras.
+            Para la experiencia completa, entra desde un computador.
+          </p>
+        </div>
+        <button class="adv-boton" id="adv-continuar">Continuar igual</button>
       </div>
     </section>
 

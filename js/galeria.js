@@ -49,7 +49,7 @@ botonPublicar.addEventListener('click', async function () {
     });
     const datos = await respuesta.json();
     mensajePaint.textContent = respuesta.ok
-      ? '¡Enviado! Aparecerá en la galería cuando Martín lo apruebe ✦'
+      ? '¡Publicado! Míralo en la pestaña Galería ✦'
       : (datos.error || 'No se pudo enviar.');
   } catch (error) {
     mensajePaint.textContent = 'No hay conexión con el servidor de la galería.';
