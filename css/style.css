@@ -349,7 +349,19 @@ a:hover { color: var(--acento); }
   color: #ffcc00;
   text-shadow: 1px 1px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000;  /* contorno negro */
 }
-.adv-boton { min-width: 140px; padding: 4px 14px; font-family: inherit; }
+/* Botón del aviso: usa el "Botón clásico" (más abajo) + estos detalles.
+   outline = marco negro fino POR FUERA del borde: en Windows 98 así se
+   marcaba el botón principal de un cuadro de diálogo. */
+.adv-boton {
+  min-width: 150px;
+  height: 40px;              /* mismo alto que los botones del reproductor */
+  padding: 0 16px;
+  color: #000;
+  font-size: 13px;
+  font-weight: bold;
+  outline: 1px solid #000;
+}
+.adv-boton:active { padding-top: 2px; }   /* el texto "baja" un poco al apretar */
 
 .ventana-barra {
   display: flex;
@@ -374,7 +386,8 @@ a:hover { color: var(--acento); }
 .ventana-botones button,
 .barra-tareas button,
 .paint button,
-.rep-controles button {
+.rep-controles button,
+.adv-boton {
   background: var(--cromo);
   border: 2px solid;
   border-color: var(--cromo-luz) var(--cromo-oscuro) var(--cromo-oscuro) var(--cromo-luz);
@@ -384,7 +397,8 @@ a:hover { color: var(--acento); }
 .ventana-botones button:active,
 .barra-tareas button:active,
 .paint button:active,
-.rep-controles button:active {
+.rep-controles button:active,
+.adv-boton:active {
   border-color: var(--cromo-oscuro) var(--cromo-luz) var(--cromo-luz) var(--cromo-oscuro);
 }
 .ventana-botones button { width: 22px; height: 20px; padding: 0; font-size: 11px; font-weight: bold; }
