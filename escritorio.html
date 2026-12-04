@@ -40,6 +40,14 @@
     <!-- Las secundarias (más chicas) -->
     <img class="decoracion deco-albert" src="img/escritorio/albert.jpeg" alt="">
     <img class="decoracion deco-perro" src="img/escritorio/perro.jpeg" alt="">
+
+    <!-- Contador de visitas retro (sobre perro.jpeg). El número lo trae js/contador.js
+         desde Waline y lo dibuja con las imágenes de img/contador/ -->
+    <div class="decoracion contador">
+      <span class="contador-titulo">VISITAS</span>
+      <span class="contador-digitos" id="contador-digitos"></span>
+      <span id="contador-numero" data-path="/escritorio" hidden>0</span>
+    </div>
     <img class="decoracion deco-neon" src="img/escritorio/neon-genesis-evangelion.webp" alt="">
     <img class="decoracion deco-jojo-dio" src="img/escritorio/jojo-dio.gif" alt="">
     <img class="decoracion deco-ikari" src="img/escritorio/ikari-shinji.jpeg" alt="">
@@ -59,6 +67,7 @@
       <li><button class="icono" data-ventana="v-reproductor"><img class="icono-img" src="img/iconos/reproductor.png" alt=""><span class="icono-texto">Reproductor</span></button></li>
       <li><button class="icono" data-ventana="v-paint"><img class="icono-img" src="img/iconos/paint.png" alt=""><span class="icono-texto">Paint</span></button></li>
       <li><button class="icono" data-ventana="v-chat"><img class="icono-img" src="img/iconos/chat.png" alt=""><span class="icono-texto">Chat</span></button></li>
+      <li><button class="icono" data-ventana="v-novedades"><img class="icono-img" src="img/iconos/novedades.png" alt=""><span class="icono-texto">Novedades</span></button></li>
       <li><button class="icono" data-ventana="v-creditos"><img class="icono-img" src="img/iconos/creditos.png" alt=""><span class="icono-texto">Créditos</span></button></li>
       <li><a class="icono" href="index.html"><img class="icono-img" src="img/iconos/salir.png" alt=""><span class="icono-texto">Salir</span></a></li>
     </ul>
@@ -390,6 +399,51 @@
     </section>
 
 
+    <!-- ============ VENTANA: NOVEDADES (últimas actualizaciones) ============ -->
+    <!-- Bitácora de cambios del sitio, la más nueva ARRIBA.
+         Para agregar una: copia un <li> y pégalo al principio de la lista.
+         Hora de Chile. -->
+    <section class="ventana" id="v-novedades" hidden>
+      <header class="ventana-barra">
+        <span class="ventana-titulo">novedades.log</span>
+        <span class="ventana-botones">
+          <button class="btn-min" title="Minimizar">_</button>
+          <button class="btn-cerrar" title="Cerrar">X</button>
+        </span>
+      </header>
+      <div class="ventana-cuerpo">
+        <div class="marco">
+          <p class="ticker">C:\MARTIN&gt; type novedades.log</p>
+          <ul class="novedades">
+            <li><time>04/12/2026 18:53</time> contador de visitas retro y esta ventana de novedades</li>
+            <li><time>04/12/2026 18:38</time> los comentarios ahora tienen magos pixel art como avatar</li>
+            <li><time>04/12/2026 18:19</time> chat renovado: mensajes arriba, ventana más alta y cuadro que crece al escribir</li>
+            <li><time>04/12/2026 17:46</time> la fuente japonesa pasó de 2 MB a 2 KB</li>
+            <li><time>04/12/2026 17:44</time> GIFs convertidos a WebP: el escritorio pesa ~2,4 MB menos</li>
+            <li><time>04/12/2026 17:21</time> imágenes ordenadas en carpetas</li>
+            <li><time>04/12/2026 17:15</time> ícono en la pestaña y vista previa al compartir el link</li>
+            <li><time>04/12/2026 15:45</time> créditos, control de volumen, barras estilo Windows 98 y página 404 propia</li>
+            <li><time>04/12/2026 14:50</time> aviso para quienes entran desde el celular</li>
+            <li><time>04/12/2026 14:41</time> la casilla de nombre del chat parte en blanco</li>
+            <li><time>04/12/2026 14:32</time> mensajes y dibujos se publican al tiro, sin esperar aprobación</li>
+            <li><time>03/12/2026 16:39</time> algo escondido detrás de bienvenida.exe... e íconos nuevos en el Paint</li>
+            <li><time>03/12/2026 02:00</time> cursores retro y botones nuevos en el reproductor</li>
+            <li><time>03/12/2026 01:50</time> las ventanas se pueden agrandar desde la esquina</li>
+            <li><time>03/12/2026 01:36</time> chat / libro de visitas en el escritorio</li>
+            <li><time>03/12/2026 01:24</time> galería del Paint: publica tus dibujos y califícalos con estrellas</li>
+            <li><time>03/12/2026 00:18</time> álbum de la semana en bienvenida.exe</li>
+            <li><time>03/12/2026 00:04</time> íconos pixel art en el escritorio</li>
+            <li><time>02/12/2026 23:12</time> fuentes nuevas y títulos estilo sticker</li>
+            <li><time>02/12/2026 22:55</time> más GIFs en la pantalla de entrada</li>
+            <li><time>02/12/2026 19:25</time> links a mis redes</li>
+            <li><time>02/12/2026 19:14</time> música al entrar al escritorio</li>
+            <li><time>02/12/2026 15:26</time> nace la página: entrada, escritorio, reflexiones y comentarios</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+
     <!-- ============ VENTANA: CRÉDITOS Y REFERENCIAS ============ -->
     <!-- Gracias a quienes hicieron lo que esta página usa o en lo que se inspira.
          Si agregas un GIF, fuente o herramienta nueva, anótala aquí. -->
@@ -423,7 +477,7 @@
               <li>Fondo animado del escritorio: firmado <strong>©DiZama</strong></li>
               <li>El resto de los GIFs e imágenes los encontré dando vueltas por internet; sus derechos son de sus autores. Si alguno es tuyo y quieres crédito (o que lo saque), déjame un mensaje en el chat.</li>
               <li>Cursores: íconos clásicos de Windows (© Microsoft)</li>
-              <li>Íconos del reproductor, del paint, de la galería, del volumen y de esta ventana, y los magos de los comentarios: hechos píxel a píxel para esta página</li>
+              <li>Íconos del reproductor, del paint, de la galería, del volumen y de esta ventana, los magos de los comentarios y los dígitos del contador de visitas: hechos píxel a píxel para esta página</li>
             </ul>
 
             <hr class="divisor">
@@ -497,6 +551,7 @@
     <button data-ventana="v-reproductor"><img class="menu-icono" src="img/iconos/reproductor.png" alt=""> Reproductor</button>
     <button data-ventana="v-paint"><img class="menu-icono" src="img/iconos/paint.png" alt=""> Paint</button>
     <button data-ventana="v-chat"><img class="menu-icono" src="img/iconos/chat.png" alt=""> Chat</button>
+    <button data-ventana="v-novedades"><img class="menu-icono" src="img/iconos/novedades.png" alt=""> Novedades</button>
     <button data-ventana="v-creditos"><img class="menu-icono" src="img/iconos/creditos.png" alt=""> Créditos</button>
     <a href="index.html"><img class="menu-icono" src="img/iconos/salir.png" alt=""> Salir</a>
   </nav>
@@ -506,5 +561,6 @@
   <script src="js/paint.js"></script>
   <script src="js/galeria.js"></script>   <!-- usa el lienzo de paint.js: va después -->
   <script type="module" src="js/chat.js"></script>
+  <script type="module" src="js/contador.js"></script>
 </body>
 </html>

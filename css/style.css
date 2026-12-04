@@ -239,6 +239,38 @@ a:hover { color: var(--acento); }
 .deco-jojo-dio   { right: 640px; top: 445px;   width: 300px; }
 .deco-perro-cyber{ right: 760px; top: 640px;   width: 160px; border: 4px ridge #fff; }
 .deco-perro      { right: 400px; bottom: 30px; width: 170px; border: 4px ridge #fff; }
+
+/* Contador de visitas: cajita gris tipo Windows con los rodillos del odómetro,
+   centrada justo encima de perro.jpeg: bottom = 30px del perro + ~174px de su alto + 10px.
+   right: casi centrada sobre el perro (centrada sería 419px), corrida un poco a la
+   derecha para que el chat.exe (que termina en x = 1375px) no la tape. */
+.contador {
+  right: 408px;
+  bottom: 214px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 4px 6px 6px;
+  background: var(--cromo);
+  border: 2px solid;
+  border-color: var(--cromo-luz) var(--cromo-oscuro) var(--cromo-oscuro) var(--cromo-luz);
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.5);
+}
+.contador-titulo {
+  font-family: var(--fuente-ventana);
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  color: #000;
+}
+/* Los dígitos miden 8x12 y se muestran al doble (16x24), nítidos */
+.contador-digitos {
+  display: flex;
+  border: 2px solid;
+  border-color: var(--cromo-oscuro) var(--cromo-luz) var(--cromo-luz) var(--cromo-oscuro);   /* hundido */
+}
+.contador-digitos img { width: 16px; height: 24px; image-rendering: pixelated; }
 /* L (Death Note): detrás de bienvenida.exe (que va de left 200px a 960px).
    Se mide con left, como esa ventana, para que siempre quede tapada por ella. */
 .deco-l          { left: 420px; top: 170px;   width: 300px; border: 4px ridge #fff; }
@@ -337,6 +369,16 @@ a:hover { color: var(--acento); }
 #v-chat         { --x: 975px; --y: 380px; --ancho: 400px; height: calc(100% - 390px); }
 #v-advertencia  { --x: 300px; --y: 200px; --ancho: 360px; }   /* solo se usa en celular */
 #v-creditos     { --x: 300px; --y: 70px;  --ancho: 520px; }
+#v-novedades    { --x: 340px; --y: 90px;  --ancho: 520px; height: 520px; }
+
+/* Novedades: lista tipo bitácora (log). <time> = la fecha, en verde terminal */
+.novedades { list-style: none; margin: 12px 0 0; padding: 0; font-size: 13px; }
+.novedades li {
+  padding: 6px 0;
+  border-bottom: 1px dotted var(--borde);
+}
+.novedades li::before { content: "> "; color: var(--acento); }
+.novedades time { color: var(--acento-3); margin-right: 8px; white-space: nowrap; }
 
 /* Créditos: texto chico y suave para las notas bajo cada título */
 .creditos-nota { margin: 0 0 8px; font-size: 12px; color: var(--texto-suave); }
@@ -1025,7 +1067,7 @@ a:hover { color: var(--acento); }
   .deco-pistola    { width: 160px; right: 10px; bottom: 10px; }
   .deco-evangelion { width: 160px; right: auto; left: 10px; top: auto; bottom: 10px; }
   .deco-albert, .deco-perro, .deco-neon, .deco-ikari,
-  .deco-dio, .deco-jojo-dio, .deco-perro-cyber, .deco-l { display: none; }
+  .deco-dio, .deco-jojo-dio, .deco-perro-cyber, .deco-l, .contador { display: none; }
   #v-reproductor { left: 8px; right: 8px; }
   #v-advertencia { top: 22%; }   /* más al centro de la pantalla que las otras */
 

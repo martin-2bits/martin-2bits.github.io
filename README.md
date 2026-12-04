@@ -122,7 +122,8 @@ martin-2bits.github.io/
 │   ├── admin-galeria.js   ← moderation panel logic
 │   ├── comments.js        ← comments (Waline) on the essays
 │   ├── chat.js            ← chat / guestbook (Waline) on the desktop
-│   └── avatares-magos.js  ← swaps comment avatars for pixel-art wizards
+│   ├── avatares-magos.js  ← swaps comment avatars for pixel-art wizards
+│   └── contador.js        ← retro hit counter (Waline page views)
 ├── servidor-galeria/      ← gallery server (deployed SEPARATELY, on Vercel)
 │   ├── package.json
 │   ├── tablas.sql
@@ -443,6 +444,15 @@ swaps each avatar's `src`. The wizard is picked from a simple hash of the commen
 the same name always gets the same wizard; anonymous comments are spread out by comment id.
 On the server side, the `GRAVATAR_STR` environment variable of the Waline project points to
 one of the wizards, so no avatar is requested from an external service.
+
+**Retro hit counter.** Waline also counts page views. `js/contador.js` calls Waline's
+`pageviewCount()` with a fixed path (`/escritorio`) and draws the number with ten pixel-art
+digit images (`img/contador/0.png` … `9.png`), padded to seven "odometer" rollers. It only adds
+a visit on the published domain (`update: location.hostname === 'martin-2bits.github.io'`),
+so local testing doesn't inflate the count.
+
+**Changelog window.** `#v-novedades` ("novedades.log") is a hand-written list of dated
+updates, newest first: each change gets a new `<li><time>…</time> …</li>` at the top.
 
 ### 5.10 The Paint gallery (custom server on Vercel + Neon)
 
