@@ -241,12 +241,11 @@ a:hover { color: var(--acento); }
 .deco-perro      { right: 400px; bottom: 30px; width: 170px; border: 4px ridge #fff; }
 
 /* Contador de visitas: cajita gris tipo Windows con los rodillos del odómetro,
-   centrada justo encima de perro.jpeg: bottom = 30px del perro + ~174px de su alto + 10px.
-   right: casi centrada sobre el perro (centrada sería 419px), corrida un poco a la
-   derecha para que el chat.exe (que termina en x = 1375px) no la tape. */
+   justo encima de rainbow-skeleton-gun (.deco-pistola), alineada a su derecha:
+   right = el mismo 30px; bottom = 20px de la pistola + 340px de su alto + 10px. */
 .contador {
-  right: 408px;
-  bottom: 214px;
+  right: 30px;
+  bottom: 370px;
   display: flex;
   flex-direction: column;
   align-items: center;
