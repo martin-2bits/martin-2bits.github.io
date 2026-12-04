@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 ~ martín</title>
+  <!-- Que Google no guarde esta página en sus resultados -->
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/img/favicon.png">
+  <!-- OJO: aquí las rutas empiezan con "/" (rutas absolutas). GitHub Pages muestra
+       este archivo en CUALQUIER dirección que no exista, por ejemplo
+       /reflexiones/algo/raro. Con "css/style.css" el navegador buscaría
+       /reflexiones/algo/css/style.css y la página se vería sin estilo.
+       Con "/css/style.css" siempre parte desde la raíz del sitio. -->
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<!-- PÁGINA DE ERROR 404: GitHub Pages la usa sola (no hay que configurar nada),
+     siempre que el archivo se llame exactamente 404.html y esté en la raíz. -->
+<body class="pagina-404 fondo-estrellas">
+
+  <section class="ventana activa">
+    <header class="ventana-barra">
+      <span class="ventana-titulo">error_404.exe</span>
+      <span class="ventana-botones">
+        <!-- La X también te devuelve al escritorio -->
+        <button title="Cerrar" onclick="location.href = '/escritorio.html'">X</button>
+      </span>
+    </header>
+    <div class="ventana-cuerpo">
+      <div class="marco error-404">
+        <img class="error-gif" src="/img/skeleton-mad-skeleton.gif" alt="esqueleto enojado">
+        <p class="error-codigo">404</p>
+        <p>Esta página no existe (o se la llevó el esqueleto).</p>
+        <p>Buscabas: <span class="error-ruta" id="error-ruta">...</span></p>
+        <div class="error-botones">
+          <a class="adv-boton" href="/escritorio.html">Ir al escritorio</a>
+          <a class="adv-boton" href="/">Volver a la entrada</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // location.pathname = la dirección que la persona escribió (ej: /hola).
+    // Se pone con textContent (no innerHTML) para que, si alguien escribe código
+    // raro en la dirección, se muestre como texto y no se ejecute.
+    // decodeURIComponent convierte "%20" en espacio, "%C3%B1" en ñ, etc.
+    // (try/catch: si la dirección trae un % mal escrito, se muestra tal cual)
+    let ruta = location.pathname;
+    try { ruta = decodeURIComponent(ruta); } catch (e) {}
+    document.getElementById('error-ruta').textContent = ruta;
+  </script>
+</body>
+</html>

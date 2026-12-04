@@ -1,0 +1,9 @@
+# Archivos y carpetas que git NO debe subir a GitHub.
+# (Ojo: si alguno ya se había subido antes, esto no lo borra de GitHub;
+#  hay que sacarlo con: git rm -r --cached <ruta>)
+
+# Capturas y links de las páginas que inspiran el diseño (solo para uso local)
+referencias/
+
+# Notas para Claude (solo locales)
+CLAUDE.md

@@ -1,4 +1,5 @@
-import { init } from 'https://unpkg.com/@waline/client@v3/dist/waline.js';
+// Versión FIJA (3.16.3): ver nota en js/chat.js
+import { init } from 'https://unpkg.com/@waline/client@3.16.3/dist/waline.js';
 import { nombreEnBlanco } from './nombre-en-blanco.js';
 
 nombreEnBlanco();   // la casilla de nombre parte vacía (sin "Anónimo")

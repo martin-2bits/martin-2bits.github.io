@@ -4,9 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>escritorio ~ martín</title>
+  <meta name="description" content="Página personal de Martín: escritorio retro, reflexiones, paint y chat.">
+  <link rel="icon" href="img/favicon.png">
+  <!-- Vista previa al compartir (Open Graph): ver explicación en index.html -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="escritorio ~ martín">
+  <meta property="og:description" content="Escritorio retro, reflexiones, paint y chat. Best viewed at 1024x768.">
+  <meta property="og:url" content="https://martin-2bits.github.io/escritorio.html">
+  <meta property="og:image" content="https://martin-2bits.github.io/img/vista-previa.png">
+  <meta name="twitter:card" content="summary_large_image">
   <!-- Estilos del widget de comentarios (para el chat). Va ANTES de style.css
        para que nuestros estilos ganen. -->
-  <link rel="stylesheet" href="https://unpkg.com/@waline/client@v3/dist/waline.css">
+  <link rel="stylesheet" href="https://unpkg.com/@waline/client@3.16.3/dist/waline.css">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <!--
@@ -50,6 +59,7 @@
       <li><button class="icono" data-ventana="v-reproductor"><img class="icono-img" src="img/reproductor.png" alt=""><span class="icono-texto">Reproductor</span></button></li>
       <li><button class="icono" data-ventana="v-paint"><img class="icono-img" src="img/paint.png" alt=""><span class="icono-texto">Paint</span></button></li>
       <li><button class="icono" data-ventana="v-chat"><img class="icono-img" src="img/chat.png" alt=""><span class="icono-texto">Chat</span></button></li>
+      <li><button class="icono" data-ventana="v-creditos"><img class="icono-img" src="img/creditos.png" alt=""><span class="icono-texto">Créditos</span></button></li>
       <li><a class="icono" href="index.html"><img class="icono-img" src="img/salir.png" alt=""><span class="icono-texto">Salir</span></a></li>
     </ul>
 
@@ -259,12 +269,17 @@
             <p class="rep-titulo" id="rep-titulo">—</p>
             <p class="rep-contador" id="rep-contador">—</p>
           </div>
-          <input class="rep-progreso" id="rep-progreso" type="range" min="0" max="100" value="0" aria-label="progreso">
+          <input class="rep-progreso barra-retro" id="rep-progreso" type="range" min="0" max="100" value="0" aria-label="progreso">
           <div class="rep-controles">
             <!-- Íconos pixel art de 32px. El de play/pausa lo cambia reproductor.js -->
             <button id="rep-anterior" title="Anterior"><img class="rep-icono" src="img/anterior.png" alt="anterior"></button>
             <button id="rep-play" title="Reproducir"><img class="rep-icono" id="rep-play-icono" src="img/play.png" alt="reproducir"></button>
             <button id="rep-siguiente" title="Siguiente"><img class="rep-icono" src="img/siguiente.png" alt="siguiente"></button>
+          </div>
+          <!-- Volumen: botón de silencio (parlante) + barrita. Lo maneja reproductor.js -->
+          <div class="rep-volumen">
+            <button id="rep-mudo" title="Silenciar"><img class="rep-icono-chico" id="rep-mudo-icono" src="img/volumen.png" alt="silenciar"></button>
+            <input class="barra-retro" id="rep-volumen" type="range" min="0" max="1" step="0.05" value="0.6" aria-label="volumen">
           </div>
           <!-- Aviso que aparece solo si el navegador bloquea la música automática -->
           <p class="rep-aviso" id="rep-aviso" hidden>🔇 haz clic en cualquier parte para el sonido</p>
@@ -374,6 +389,70 @@
     </section>
 
 
+    <!-- ============ VENTANA: CRÉDITOS Y REFERENCIAS ============ -->
+    <!-- Gracias a quienes hicieron lo que esta página usa o en lo que se inspira.
+         Si agregas un GIF, fuente o herramienta nueva, anótala aquí. -->
+    <section class="ventana" id="v-creditos" hidden>
+      <header class="ventana-barra">
+        <span class="ventana-titulo">creditos.txt</span>
+        <span class="ventana-botones">
+          <button class="btn-min" title="Minimizar">_</button>
+          <button class="btn-cerrar" title="Cerrar">X</button>
+        </span>
+      </header>
+      <div class="ventana-cuerpo">
+        <div class="marco">
+          <p class="cita">"Nada se crea, todo se remixea." ♥</p>
+
+          <div class="caja">
+            <h2 class="caja-titulo">Inspiración (referencias)</h2>
+            <p class="creditos-nota">Páginas que me dieron ideas. Lo de aquí es una versión propia, no una copia.</p>
+            <ul class="lista-nav">
+              <li><a href="https://trickortreatsimulator.neocities.org" target="_blank" rel="noopener">trickortreatsimulator</a> — la pantalla de entrada</li>
+              <li><a href="https://whoishohokam.neocities.org" target="_blank" rel="noopener">whoishohokam</a> — el escritorio, las ventanas y la barra de tareas</li>
+              <li><a href="https://fungi-genesis.neocities.org/Main" target="_blank" rel="noopener">fungi-genesis</a> — el reproductor y el paint</li>
+              <li><a href="https://midnightarcade.net" target="_blank" rel="noopener">midnightarcade</a> — la estructura de cajas dentro de las ventanas</li>
+              <li>Y en general, la vieja web de GeoCities y la comunidad de <a href="https://neocities.org" target="_blank" rel="noopener">Neocities</a></li>
+            </ul>
+
+            <hr class="divisor">
+
+            <h2 class="caja-titulo">Imágenes y GIFs</h2>
+            <ul class="lista-estrella">
+              <li>Fondo del escritorio: GIF animado firmado <strong>©DiZama</strong></li>
+              <li>El resto de los GIFs e imágenes los encontré dando vueltas por internet; sus derechos son de sus autores. Si alguno es tuyo y quieres crédito (o que lo saque), déjame un mensaje en el chat.</li>
+              <li>Cursores: íconos clásicos de Windows (© Microsoft)</li>
+              <li>Íconos del reproductor, del paint, de la galería, del volumen y de esta ventana: hechos píxel a píxel para esta página</li>
+            </ul>
+
+            <hr class="divisor">
+
+            <h2 class="caja-titulo">Fuentes</h2>
+            <ul class="lista-estrella">
+              <li><strong>Share Tech Mono</strong> — Carrois Apostrophe (SIL Open Font License)</li>
+              <li><strong>DotGothic16</strong> — Fontworks (SIL Open Font License), para el japonés</li>
+            </ul>
+
+            <hr class="divisor">
+
+            <h2 class="caja-titulo">Herramientas</h2>
+            <ul class="lista-estrella">
+              <li><a href="https://waline.js.org" target="_blank" rel="noopener">Waline</a> — comentarios y chat (software libre, GPL-2.0)</li>
+              <li><a href="https://pages.github.com" target="_blank" rel="noopener">GitHub Pages</a> — donde vive la página</li>
+              <li><a href="https://vercel.com" target="_blank" rel="noopener">Vercel</a> y <a href="https://neon.tech" target="_blank" rel="noopener">Neon</a> — servidores y base de datos de los comentarios y la galería</li>
+              <li>HTML, CSS y JavaScript escritos a mano, sin frameworks</li>
+            </ul>
+
+            <hr class="divisor">
+
+            <h2 class="caja-titulo">Música</h2>
+            <p class="creditos-nota">Las señales del reproductor son anónimas a propósito: la gracia es descubrirlas. Sus derechos son de sus autores.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
     <!-- ============ VENTANA: ADVERTENCIA PARA CELULARES ============ -->
     <!-- Solo aparece en pantallas chicas, una vez por visita (ver "Aviso para celulares"
          al final de js/main.js). Imita un cuadro de diálogo de Windows 98. -->
@@ -417,6 +496,7 @@
     <button data-ventana="v-reproductor"><img class="menu-icono" src="img/reproductor.png" alt=""> Reproductor</button>
     <button data-ventana="v-paint"><img class="menu-icono" src="img/paint.png" alt=""> Paint</button>
     <button data-ventana="v-chat"><img class="menu-icono" src="img/chat.png" alt=""> Chat</button>
+    <button data-ventana="v-creditos"><img class="menu-icono" src="img/creditos.png" alt=""> Créditos</button>
     <a href="index.html"><img class="menu-icono" src="img/salir.png" alt=""> Salir</a>
   </nav>
 

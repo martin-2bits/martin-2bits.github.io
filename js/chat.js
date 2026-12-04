@@ -5,7 +5,10 @@
 // Los mensajes se moderan igual: en https://martin-comments.vercel.app/ui
 // =====================================================================
 
-import { init } from 'https://unpkg.com/@waline/client@v3/dist/waline.js';
+// Versión FIJA (3.16.3): así una actualización de Waline no rompe el chat sin aviso.
+// Si algún día quieres actualizar, cambia el número aquí, en comments.js y en los
+// <link> de waline.css (escritorio.html y reflexiones/*.html).
+import { init } from 'https://unpkg.com/@waline/client@3.16.3/dist/waline.js';
 import { nombreEnBlanco } from './nombre-en-blanco.js';
 
 nombreEnBlanco();   // la casilla de nombre parte vacía (sin "Anónimo")

@@ -11,6 +11,7 @@
      8. Paint
      9. Reflexiones / ensayos + colores de Waline
     10. Pantallas chicas (celular)
+   11. Página de error 404
    ===================================================================== */
 
 
@@ -326,6 +327,10 @@ a:hover { color: var(--acento); }
 #v-paint        { --x: 240px; --y: 40px;  --ancho: 620px; }
 #v-chat         { --x: 975px; --y: 380px; --ancho: 400px; }
 #v-advertencia  { --x: 300px; --y: 200px; --ancho: 360px; }   /* solo se usa en celular */
+#v-creditos     { --x: 300px; --y: 70px;  --ancho: 520px; }
+
+/* Créditos: texto chico y suave para las notas bajo cada título */
+.creditos-nota { margin: 0 0 8px; font-size: 12px; color: var(--texto-suave); }
 
 /* Advertencia: cuadro de diálogo gris tipo Windows 98.
    Dos clases juntas (.ventana-cuerpo.advertencia) pesan más que una sola, así
@@ -387,6 +392,7 @@ a:hover { color: var(--acento); }
 .barra-tareas button,
 .paint button,
 .rep-controles button,
+.rep-volumen button,
 .adv-boton {
   background: var(--cromo);
   border: 2px solid;
@@ -398,6 +404,7 @@ a:hover { color: var(--acento); }
 .barra-tareas button:active,
 .paint button:active,
 .rep-controles button:active,
+.rep-volumen button:active,
 .adv-boton:active {
   border-color: var(--cromo-oscuro) var(--cromo-luz) var(--cromo-luz) var(--cromo-oscuro);
 }
@@ -698,6 +705,73 @@ a:hover { color: var(--acento); }
 .rep-contador { color: #555; font-size: 12px; }
 .rep-progreso { width: 100%; }
 .rep-controles { display: flex; gap: 6px; }
+
+/* Volumen: botón con parlante (16px) + barrita a su derecha */
+.rep-volumen { display: flex; align-items: center; gap: 8px; width: 100%; max-width: 180px; }
+.rep-volumen .barra-retro { flex: 1; }
+.rep-volumen button {
+  width: 30px;
+  height: 26px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+}
+.rep-icono-chico { width: 16px; height: 16px; image-rendering: pixelated; pointer-events: none; }
+
+/* ---- Barras deslizantes estilo Windows 98 (canción y volumen) ----
+   Un <input type="range"> tiene dos partes: el "riel" (track) y la
+   "perilla" (thumb). appearance: none borra el estilo del navegador
+   para poder dibujarlas nosotros. Chrome/Edge usan ::-webkit-...,
+   Firefox usa ::-moz-... (por eso cada regla aparece dos veces). */
+.barra-retro {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 22px;
+  margin: 0;
+  background: transparent;
+  cursor: var(--cursor-mano);
+}
+/* Riel: una ranura hundida (oscuro arriba-izquierda, claro abajo-derecha) */
+.barra-retro::-webkit-slider-runnable-track {
+  height: 4px;
+  background: #fff;
+  border: 1px solid;
+  border-color: var(--cromo-oscuro) var(--cromo-luz) var(--cromo-luz) var(--cromo-oscuro);
+  box-shadow: inset 1px 1px 0 #404040;
+}
+.barra-retro::-moz-range-track {
+  height: 4px;
+  background: #fff;
+  border: 1px solid;
+  border-color: var(--cromo-oscuro) var(--cromo-luz) var(--cromo-luz) var(--cromo-oscuro);
+  box-shadow: inset 1px 1px 0 #404040;
+}
+/* Perilla: un rectángulo gris "en relieve", igual que los botones clásicos */
+.barra-retro::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  box-sizing: border-box;
+  width: 11px;
+  height: 21px;
+  margin-top: -9px;          /* la sube para que quede centrada sobre el riel */
+  background: var(--cromo);
+  border: 2px solid;
+  border-color: var(--cromo-luz) var(--cromo-oscuro) var(--cromo-oscuro) var(--cromo-luz);
+  border-radius: 0;
+  box-shadow: 1px 1px 0 #000;
+}
+.barra-retro::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 11px;
+  height: 21px;
+  background: var(--cromo);
+  border: 2px solid;
+  border-color: var(--cromo-luz) var(--cromo-oscuro) var(--cromo-oscuro) var(--cromo-luz);
+  border-radius: 0;
+  box-shadow: 1px 1px 0 #000;
+}
+/* Al hacer foco con el teclado (Tab), un borde punteado como en Windows */
+.barra-retro:focus { outline: none; }
+.barra-retro:focus-visible { outline: 1px dotted #000; outline-offset: 2px; }
 .rep-controles button {
   width: 46px;
   height: 40px;
@@ -940,3 +1014,41 @@ a:hover { color: var(--acento); }
   .titulo-neon { font-size: 34px; padding: 10px 16px; }
   .tarea { max-width: 90px; }
 }
+
+
+/* ---------- 11. Página de error 404 (404.html) ----------
+   Va al final para ganarle a las reglas de .ventana (también a las de celular).
+   Aquí la ventana NO flota ni se arrastra: queda quieta y centrada. */
+.pagina-404 .ventana {
+  position: relative;
+  left: auto;
+  right: auto;
+  top: auto;
+  width: min(480px, calc(100% - 24px));
+  max-width: none;
+  max-height: none;
+  margin: 10vh auto 0;
+  resize: none;
+}
+.pagina-404 .ventana-barra { cursor: default; }
+.error-404 { text-align: center; }
+.error-404 .error-gif { width: 140px; max-width: 100%; }
+.error-codigo {
+  margin: 6px 0;
+  font-family: var(--fuente-neon);
+  font-size: 56px;
+  color: var(--acento);
+  text-shadow: 0 0 8px var(--acento);
+}
+.error-ruta {
+  display: inline-block;
+  max-width: 100%;
+  overflow-wrap: anywhere;   /* si la dirección es larguísima, que corte en vez de desbordar */
+  padding: 2px 6px;
+  background: #000;
+  color: var(--acento-3);
+  font-family: var(--fuente-texto);
+}
+.error-botones { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+/* Los botones son links (<a>) con el look del "Botón clásico" (.adv-boton) */
+.error-botones a { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }

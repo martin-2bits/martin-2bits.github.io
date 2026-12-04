@@ -86,6 +86,57 @@ audio.addEventListener('error', function () {
 cargarCancion(0);
 
 
+// ---------- Volumen y silencio ----------
+// audio.volume va de 0 (nada) a 1 (máximo); audio.muted = true lo silencia
+// sin perder el volumen elegido. Ambos se guardan en localStorage para que
+// la próxima visita recuerde cómo lo dejaste.
+const barraVolumen = document.getElementById('rep-volumen');
+const botonMudo    = document.getElementById('rep-mudo');
+const iconoMudo    = document.getElementById('rep-mudo-icono');
+
+function mostrarVolumen() {
+  const callado = audio.muted || audio.volume === 0;
+  iconoMudo.src = callado ? 'img/mudo.png' : 'img/volumen.png';
+  iconoMudo.alt = callado ? 'activar sonido' : 'silenciar';
+  botonMudo.title = callado ? 'Activar sonido' : 'Silenciar';
+}
+
+function guardarVolumen() {
+  // try/catch: algunos navegadores (modo privado) no dejan usar localStorage
+  try {
+    localStorage.setItem('rep-volumen', audio.volume);
+    localStorage.setItem('rep-mudo', audio.muted ? '1' : '0');
+  } catch (e) {}
+}
+
+// Al cargar: usa lo guardado, o 0.6 si es la primera visita
+try {
+  const guardado = localStorage.getItem('rep-volumen');
+  if (guardado !== null) audio.volume = Number(guardado);
+  else audio.volume = 0.6;
+  audio.muted = localStorage.getItem('rep-mudo') === '1';
+} catch (e) {
+  audio.volume = 0.6;
+}
+barraVolumen.value = audio.volume;
+mostrarVolumen();
+
+barraVolumen.addEventListener('input', function () {
+  audio.volume = Number(barraVolumen.value);
+  audio.muted = false;          // si mueves la barra, se entiende que quieres oír
+  mostrarVolumen();
+  guardarVolumen();
+});
+
+botonMudo.addEventListener('click', function () {
+  // Si estaba en 0, "activar sonido" lo sube a la mitad para que se oiga algo
+  if (audio.volume === 0) { audio.volume = 0.5; barraVolumen.value = 0.5; audio.muted = false; }
+  else audio.muted = !audio.muted;
+  mostrarVolumen();
+  guardarVolumen();
+});
+
+
 // ---------- Música al entrar ----------
 // Si llegamos desde la portada, la dirección es escritorio.html?autoplay=1.
 // URLSearchParams lee lo que viene después del "?".
