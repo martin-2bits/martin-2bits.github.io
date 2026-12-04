@@ -27,10 +27,15 @@
 }
 
 /* unicode-range: esta fuente SOLO se usa (y solo se descarga) para caracteres
-   japoneses: hiragana, katakana, kanji y signos como ！。 */
+   japoneses: hiragana, katakana, kanji y signos como ！。
+   Es una versión ACHICADA (subset): trae solo los caracteres que usa el sitio
+   (うこそよアニメ！), por eso pesa 2 KB en vez de 2 MB. Si escribes japonés nuevo,
+   hay que volver a generarla desde fonts/original/ (ver CLAUDE.md); si no, esas
+   letras nuevas se verán con la fuente japonesa del sistema.
+   woff2 = formato de fuente comprimido, hecho para la web. */
 @font-face {
   font-family: "DotGothic16";
-  src: url("../fonts/DotGothic16-Regular.ttf") format("truetype");
+  src: url("../fonts/DotGothic16-subset.woff2") format("woff2");
   font-display: swap;
   unicode-range: U+3000-30FF, U+4E00-9FFF, U+FF00-FFEF;
 }
@@ -65,8 +70,8 @@
   /* Cursores pixel art. Los números son el "punto caliente": el píxel de la
      imagen que hace el clic (x y), medido desde la esquina superior izquierda.
      Lo de después de la coma es el cursor de respaldo si la imagen no carga. */
-  --cursor-normal: url("../img/accwiz_244.png") 0 4, default;
-  --cursor-mano: url("../img/msndc_4112-0.png") 8 0, pointer;
+  --cursor-normal: url("../img/cursores/accwiz_244.png") 0 4, default;
+  --cursor-mano: url("../img/cursores/msndc_4112-0.png") 8 0, pointer;
 }
 
 
@@ -171,7 +176,7 @@ a:hover { color: var(--acento); }
   50% { text-shadow: 0 0 2px #ff0022; opacity: 0.6; }
 }
 
-/* Línea de sangre (blood.gif mide 532px de ancho) */
+/* Línea de sangre (blood.webp mide 532px de ancho) */
 .entrada-sangre { width: 532px; max-width: 100%; margin: 12px 0 30px; }
 
 /* Meme: texto de fuego arriba, esqueleto abajo, centrados en columna */
@@ -208,7 +213,7 @@ a:hover { color: var(--acento); }
 /* Fondo de pantalla: el GIF estirado para cubrir toda la ventana (cover).
    El color de atrás se ve mientras el GIF (7 MB) carga. */
 .pagina-escritorio {
-  background: #3a6ea5 url("../img/fondo.gif") center / cover no-repeat fixed;
+  background: #3a6ea5 url("../img/escritorio/fondo.webp") center / cover no-repeat fixed;
 }
 
 /* Imágenes decorativas sobre el fondo, detrás de íconos y ventanas */
@@ -289,7 +294,7 @@ a:hover { color: var(--acento); }
 
 /* La ventana Reflexiones del escritorio también lleva el cielo de nubes */
 #v-reflexiones .ventana-cuerpo {
-  background: #7aaee0 url("../img/Clouds.png") center / cover;
+  background: #7aaee0 url("../img/reflexiones/Clouds.png") center / cover;
 }
 
 /* Ventanas. Cada una define su posición y ancho con variables (ver más abajo) */
@@ -923,7 +928,7 @@ a:hover { color: var(--acento); }
    "fixed" lo deja quieto mientras el texto hace scroll por encima.
    El color celeste se ve mientras la imagen carga. */
 .pagina-ensayo {
-  background: #7aaee0 url("../img/Clouds.png") center / cover fixed;
+  background: #7aaee0 url("../img/reflexiones/Clouds.png") center / cover fixed;
 }
 
 .pagina-ensayo .marco {

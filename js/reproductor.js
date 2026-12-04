@@ -7,8 +7,8 @@
 
 // Los nombres son genéricos a propósito (no revelamos canción ni autor).
 const canciones = [
-  { titulo: 'SEÑAL_01', archivo: 'mp3/track1.mp3', portada: 'img/portada1.jpg' },
-  { titulo: 'SEÑAL_02', archivo: 'mp3/track2.mp3', portada: 'img/portada2.png' },
+  { titulo: 'SEÑAL_01', archivo: 'mp3/track1.mp3', portada: 'img/portadas/portada1.jpg' },
+  { titulo: 'SEÑAL_02', archivo: 'mp3/track2.mp3', portada: 'img/portadas/portada2.png' },
 ];
 
 const audio      = document.getElementById('rep-audio');
@@ -58,7 +58,7 @@ document.getElementById('rep-anterior').addEventListener('click', anterior);
 // se cambia la imagen (src), su texto alternativo (alt) y el globito (title)
 const iconoPlay = document.getElementById('rep-play-icono');
 function mostrarIcono(sonando) {
-  iconoPlay.src = sonando ? 'img/pausa.png' : 'img/play.png';
+  iconoPlay.src = sonando ? 'img/reproductor/pausa.png' : 'img/reproductor/play.png';
   iconoPlay.alt = sonando ? 'pausar' : 'reproducir';
   botonPlay.title = sonando ? 'Pausar' : 'Reproducir';
 }
@@ -96,7 +96,7 @@ const iconoMudo    = document.getElementById('rep-mudo-icono');
 
 function mostrarVolumen() {
   const callado = audio.muted || audio.volume === 0;
-  iconoMudo.src = callado ? 'img/mudo.png' : 'img/volumen.png';
+  iconoMudo.src = callado ? 'img/reproductor/mudo.png' : 'img/reproductor/volumen.png';
   iconoMudo.alt = callado ? 'activar sonido' : 'silenciar';
   botonMudo.title = callado ? 'Activar sonido' : 'Silenciar';
 }

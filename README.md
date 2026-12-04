@@ -131,9 +131,20 @@ martin-2bits.github.io/
 │   ├── index.html         ← list of essays
 │   └── primer-ensayo.html ← one essay (template for the next ones)
 ├── fonts/                 ← .ttf fonts + their OFL licenses
-├── img/                   ← GIFs, backgrounds, icons and covers
+├── img/                   ← images, one subfolder per part of the site:
+│   ├── entrada/           ←   entry screen GIFs
+│   ├── escritorio/        ←   desktop background and decorations
+│   ├── iconos/            ←   desktop / Start menu icons
+│   ├── reproductor/       ←   player buttons
+│   ├── portadas/          ←   track covers
+│   ├── paint/             ←   Paint icons
+│   ├── cursores/          ←   custom cursors
+│   ├── bienvenida/        ←   album of the week cover
+│   ├── reflexiones/       ←   essay background
+│   ├── sitio/             ←   favicon and link preview image
+│   └── sin-usar/          ←   spare images, not used right now
 ├── mp3/                   ← player audio (track1.mp3, track2.mp3…)
-└── referencias/           ← screenshots of the sites that inspired the design
+└── referencias/           ← (local only, ignored by git) screenshots of the sites that inspired the design
 ```
 
 ---
@@ -246,10 +257,23 @@ service), the fonts were downloaded and stored in `fonts/`:
 }
 @font-face {
   font-family: "DotGothic16";
-  src: url("../fonts/DotGothic16-Regular.ttf");
+  src: url("../fonts/DotGothic16-subset.woff2") format("woff2");
   unicode-range: U+3000-30FF, U+4E00-9FFF, U+FF00-FFEF;   /* Japanese characters only */
 }
 ```
+
+The full DotGothic16 file weighs about 2 MB, but the site only shows a handful of Japanese
+characters. So it was **subset** with [fontTools](https://github.com/fonttools/fonttools)
+(a free Python tool, used only on the author's computer, not by the site), keeping just
+those characters and saving them as compressed WOFF2 (about 2 KB):
+
+```powershell
+python -m pip install --user fonttools brotli
+python -m fontTools.subset fonts\original\DotGothic16-Regular.ttf --text="うこそよアニメ！" --flavor=woff2 --layout-features="*" --output-file=fonts\DotGothic16-subset.woff2
+```
+
+When new Japanese text is added to the site, the command is run again with the new
+characters included in `--text`.
 
 `unicode-range` makes DotGothic16 apply **only** to Japanese characters (like `ようこそ！`)
 while the rest of the text keeps the normal font. Both fonts are licensed under the
@@ -262,8 +286,8 @@ while the rest of the text keeps the normal font. Both fonts are licensed under 
 
 ```js
 const canciones = [
-  { titulo: 'SEÑAL_01', archivo: 'mp3/track1.mp3', portada: 'img/portada1.jpg' },
-  { titulo: 'SEÑAL_02', archivo: 'mp3/track2.mp3', portada: 'img/portada2.png' },
+  { titulo: 'SEÑAL_01', archivo: 'mp3/track1.mp3', portada: 'img/portadas/portada1.jpg' },
+  { titulo: 'SEÑAL_02', archivo: 'mp3/track2.mp3', portada: 'img/portadas/portada2.png' },
 ];
 ```
 
@@ -487,7 +511,7 @@ mouse position: `Math.ceil(fraction × 10) / 2`, which yields 0.5, 1, 1.5… up 
 | Task | How |
 |---|---|
 | **New essay** | Copy `reflexiones/primer-ensayo.html`, change the title and text, and add an `<li>` with the link in `reflexiones/index.html` **and** in the `#v-reflexiones` window of `escritorio.html`. |
-| **Album of the week** | Replace `img/album-semana.jpg` and update the `<h3>` and `<p class="album-artista">` in the Welcome window. (Done by hand: Last.fm's API now requires a Pro account.) |
+| **Album of the week** | Replace `img/bienvenida/album-semana.webp` and update the `<h3>` and `<p class="album-artista">` in the Welcome window. (Done by hand: Last.fm's API now requires a Pro account.) |
 | **Add a song** | Upload `mp3/trackN.mp3` and its cover, and add an object to the `canciones` list in `js/reproductor.js`. |
 | **New window** | Copy a `<section class="ventana">`, give it a new `id="v-…"`, add its `#v-… { --x; --y; --ancho }` rule to the CSS and an icon with `data-ventana="v-…"`. If a window is renamed, also update every `data-ventana` that opens it. |
 | **Moderate comments and chat** | https://martin-comments.vercel.app/ui |
@@ -544,7 +568,7 @@ mouse position: `Math.ceil(fraction × 10) / 2`, which yields 0.5, 1, 1.5… up 
 
 **Resources:**
 
-- Animated desktop wallpaper (`fondo.gif`): artwork by **©DiZama**.
+- Animated desktop wallpaper (`fondo.webp`): artwork by **©DiZama**.
 - **Share Tech Mono** and **DotGothic16** fonts, from Google Fonts, under the
   [SIL Open Font License](https://openfontlicense.org) (licenses included in `fonts/`).
 - [Waline](https://waline.js.org) — open-source comment system (GPL-2.0 license).
