@@ -133,8 +133,12 @@ document.querySelectorAll('.ventana-barra').forEach(function (barra) {
     barra.setPointerCapture(e.pointerId);
 
     function mover(ev) {
+      const arriba = Math.max(0, ev.clientY - desfaseY) + 'px';
       ventana.style.left = Math.max(0, ev.clientX - desfaseX) + 'px';
-      ventana.style.top = Math.max(0, ev.clientY - desfaseY) + 'px';
+      ventana.style.top = arriba;
+      // También actualizamos la variable --y: el CSS la usa para calcular el alto
+      // máximo (max-height). Así, si subes la ventana, puedes alargarla más.
+      ventana.style.setProperty('--y', arriba);
     }
     function soltar() {
       barra.removeEventListener('pointermove', mover);

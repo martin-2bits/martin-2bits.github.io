@@ -330,7 +330,11 @@ a:hover { color: var(--acento); }
 /* El reproductor se ancla a la esquina superior DERECHA (right en vez de left) */
 #v-reproductor  { left: auto; right: 12px; --y: 12px; --ancho: 300px; }
 #v-paint        { --x: 240px; --y: 40px;  --ancho: 620px; }
-#v-chat         { --x: 975px; --y: 380px; --ancho: 400px; }
+/* El chat llega hasta abajo, a la misma altura que bienvenida.exe:
+   100% del escritorio - 380px (su --y) - 10px de margen = el mismo borde
+   inferior que bienvenida (que también deja 10px). Va con número fijo y no con
+   var(--y) para que no cambie de alto mientras la arrastras. */
+#v-chat         { --x: 975px; --y: 380px; --ancho: 400px; height: calc(100% - 390px); }
 #v-advertencia  { --x: 300px; --y: 200px; --ancho: 360px; }   /* solo se usa en celular */
 #v-creditos     { --x: 300px; --y: 70px;  --ancho: 520px; }
 
@@ -919,8 +923,24 @@ a:hover { color: var(--acento); }
 }
 
 /* Chat (libro de visitas) */
-.chat-intro { margin: 10px 12px 0; color: var(--acento-2); font-size: 13px; }
+.chat-intro { margin: 10px 12px 0; color: var(--acento-2); font-size: 20px; font-weight: bold; }
 #waline-chat { padding: 0 10px 10px; }
+
+/* Orden del chat: primero los mensajes y al final el formulario para escribir.
+   Waline pone el formulario (.wl-comment) arriba; con flex + "order" lo
+   dibujamos al final sin tocar su HTML (order 0 = normal, 1 = después). */
+#waline-chat [data-waline] { display: flex; flex-direction: column; }
+#waline-chat [data-waline] > .wl-comment { order: 1; margin-top: 12px; }
+
+/* Cuadro de texto: parte chico (~2 líneas) y crece a medida que escribes.
+   field-sizing: content = "mide lo que mide tu contenido" (Chrome/Edge).
+   En Firefox lo hace un respaldo en js/chat.js. max-height: tope, después scroll. */
+#waline-chat .wl-editor {
+  min-height: 3em;
+  max-height: 12em;
+  field-sizing: content;
+  resize: none;
+}
 
 
 /* ---------- 9. Reflexiones / ensayos ---------- */
