@@ -974,6 +974,20 @@ a:hover { color: var(--acento); }
   --waline-dark-grey: var(--texto-suave);
   --waline-light-grey: var(--texto-suave);
   --waline-white: #000;
+  /* Tamaño de la foto de cada comentario: 48px = los magos de 24px al doble
+     (número entero, así los píxeles se ven nítidos). También en celular. */
+  --waline-avatar-size: 48px;
+  --waline-m-avatar-size: 48px;
+}
+
+/* Fotos de los comentarios (magos de js/avatares-magos.js): cuadradas,
+   pixeladas y con un borde "en relieve" como los botones clásicos. */
+#waline .wl-card-item .wl-user-avatar,
+#waline-chat .wl-card-item .wl-user-avatar {
+  border-radius: 0;
+  image-rendering: pixelated;
+  border: 2px solid;
+  border-color: var(--cromo-luz) var(--cromo-oscuro) var(--cromo-oscuro) var(--cromo-luz);
 }
 
 

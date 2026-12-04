@@ -121,7 +121,8 @@ martin-2bits.github.io/
 │   ├── galeria.js         ← Paint tabs, publishing drawings, gallery and stars
 │   ├── admin-galeria.js   ← moderation panel logic
 │   ├── comments.js        ← comments (Waline) on the essays
-│   └── chat.js            ← chat / guestbook (Waline) on the desktop
+│   ├── chat.js            ← chat / guestbook (Waline) on the desktop
+│   └── avatares-magos.js  ← swaps comment avatars for pixel-art wizards
 ├── servidor-galeria/      ← gallery server (deployed SEPARATELY, on Vercel)
 │   ├── package.json
 │   ├── tablas.sql
@@ -433,6 +434,15 @@ init({
 
 Messages are moderated in the same `/ui` panel, where they appear under `/libro-de-visitas`.
 The `#v-chat` window opens automatically when entering the desktop.
+
+**Wizard avatars.** Instead of Waline's default profile picture, every commenter (in the chat
+and on the essays) gets one of six original pixel-art wizards (`img/comentarios/mago1.png` …
+`mago6.png`, 24×24, shown at 48px with `image-rendering: pixelated`). The small module
+`js/avatares-magos.js` uses a `MutationObserver` to notice when Waline draws comments and
+swaps each avatar's `src`. The wizard is picked from a simple hash of the commenter's name, so
+the same name always gets the same wizard; anonymous comments are spread out by comment id.
+On the server side, the `GRAVATAR_STR` environment variable of the Waline project points to
+one of the wizards, so no avatar is requested from an external service.
 
 ### 5.10 The Paint gallery (custom server on Vercel + Neon)
 
