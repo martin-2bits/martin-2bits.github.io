@@ -44,7 +44,7 @@ including the external services it relies on (GitHub Pages, Vercel, Neon and Wal
 | **Entry screen** | `index.html` | Animated "WELCOME", a giant skull, GIFs in the corners and the `[ click here to enter ]` button. |
 | **Virtual desktop** | `escritorio.html` | Animated wallpaper, pixel-art icons, windows that open, drag, minimize and close; a taskbar with a Start button and a clock. |
 | **Welcome** | window `#v-bienvenida` | "Sticker"-style title, a greeting in Japanese, navigation, latest essays and the *album of the week*. |
-| **About me / My socials** | windows `#v-sobre-mi`, `#v-redes` | Interests, status and links to Letterboxd, AOTY, Last.fm, Goodreads, MyAnimeList and GitHub. |
+| **About me / My socials** | windows `#v-sobre-mi`, `#v-redes` | Interests, status and links to Letterboxd, AOTY, Last.fm, Goodreads, MyAnimeList, Instagram and GitHub. |
 | **Music player** | window `#v-reproductor` | Music that starts playing when entering the desktop. Tracks are anonymous ("SEÑAL_01", "SEÑAL_02"…). |
 | **Paint** | window `#v-paint` | Drawing with pencil, eraser, colors and undo; drawings can be published to a **public gallery** and rated from **0.5 to 5 stars**. |
 | **Chat** | window `#v-chat` | Guestbook: visitors leave messages (anonymous or with a name), published instantly. |

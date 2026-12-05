@@ -541,7 +541,6 @@ a:hover { color: var(--acento); }
 /* Íconos del menú Inicio: la mitad del tamaño de los del escritorio */
 .menu-icono { width: 16px; height: 16px; image-rendering: pixelated; }
 
-
 /* ---------- 6. Estructura de cajas (inspirada en midnightarcade) ---------- */
 .marco {
   padding: 22px;
