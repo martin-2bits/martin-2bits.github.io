@@ -69,7 +69,7 @@
       <li><button class="icono" data-ventana="v-chat"><img class="icono-img" src="img/iconos/chat.png" alt=""><span class="icono-texto">Chat</span></button></li>
       <li><button class="icono" data-ventana="v-novedades"><img class="icono-img" src="img/iconos/novedades.png" alt=""><span class="icono-texto">Novedades</span></button></li>
       <li><button class="icono" data-ventana="v-creditos"><img class="icono-img" src="img/iconos/creditos.png" alt=""><span class="icono-texto">Créditos</span></button></li>
-      <li><button class="icono" data-ventana="v-links"><img class="icono-img" src="img/iconos/links.png" alt=""><span class="icono-texto">Amigos</span></button></li>
+      <li><button class="icono" data-ventana="v-amigos"><img class="icono-img" src="img/iconos/amigos.png" alt=""><span class="icono-texto">Amigos</span></button></li>
       <li><a class="icono" href="index.html"><img class="icono-img" src="img/iconos/salir.png" alt=""><span class="icono-texto">Salir</span></a></li>
     </ul>
 
@@ -417,7 +417,8 @@
         <div class="marco">
           <p class="ticker">C:\MARTIN&gt; type novedades.log</p>
           <ul class="novedades">
-            <li><time>06/12/2026 19:40</time> ventana nueva links.html con botones 88x31 de amigos (el primero: Ro)</li>
+            <li><time>06/12/2026 20:28</time> ¡ya tengo mi propio botón 88x31! está en la ventana Amigos para que me linkees</li>
+            <li><time>06/12/2026 19:40</time> ventana nueva de Amigos con botones 88x31 de amigos (el primero: Ro)</li>
             <li><time>05/12/2026 03:24</time> ahora también estoy en Instagram (ventana Mis redes)</li>
             <li><time>04/12/2026 18:53</time> contador de visitas retro y esta ventana de novedades</li>
             <li><time>04/12/2026 18:38</time> los comentarios ahora tienen magos pixel art como avatar</li>
@@ -480,9 +481,9 @@
             <ul class="lista-estrella">
               <li>Fondo animado del escritorio: firmado <strong>©DiZama</strong></li>
               <li>El resto de los GIFs e imágenes los encontré dando vueltas por internet; sus derechos son de sus autores. Si alguno es tuyo y quieres crédito (o que lo saque), déjame un mensaje en el chat.</li>
-              <li>Cursores, logo del botón Inicio e ícono de Links: íconos clásicos de Windows (© Microsoft)</li>
-              <li>Botones 88x31 de links.html: cada uno es de su autor y de su página</li>
-              <li>Íconos del reproductor, del paint, de la galería, del volumen y de esta ventana, los magos de los comentarios y los dígitos del contador de visitas: hechos píxel a píxel para esta página</li>
+              <li>Cursores, logo del botón Inicio e ícono de Amigos: íconos clásicos de Windows (© Microsoft)</li>
+              <li>Botones 88x31 de la ventana Amigos: cada uno es de su autor y de su página</li>
+              <li>Íconos del reproductor, del paint, de la galería, del volumen y de esta ventana, los magos de los comentarios y los dígitos del contador de visitas y mi botón 88x31: hechos píxel a píxel para esta página</li>
             </ul>
 
             <hr class="divisor">
@@ -513,11 +514,11 @@
     </section>
 
 
-    <!-- ============ VENTANA: LINKS (botones 88x31) ============ -->
+    <!-- ============ VENTANA: AMIGOS (botones 88x31) ============ -->
     <!-- Los "website buttons" de 88x31 píxeles: cada amigo tiene una imagen chiquita
          que enlaza a su página, como en la vieja web y en Neocities.
          Las imágenes van en img/botones/ (ej: img/botones/nombre-amigo.gif). -->
-    <section class="ventana" id="v-links" hidden>
+    <section class="ventana" id="v-amigos" hidden>
       <header class="ventana-barra">
         <span class="ventana-titulo">website_buttons.html</span>
         <span class="ventana-botones">
@@ -542,11 +543,10 @@
             <hr class="divisor">
 
             <h2 class="caja-titulo">Link me!</h2>
-            <p class="creditos-nota">¿Quieres linkearme? Mi botón está en diseño; cuando esté listo, copia este código en tu página.</p>
-            <!-- Mientras no exista img/botones/martin.gif, se muestra el recuadro "en diseño...".
-                 Cuando lo tengas: cambia el <span> por
-                 <img class="boton-88" src="img/botones/martin.gif" width="88" height="31" alt="martin-2bits"> -->
-            <span class="boton-88 boton-pronto">en diseño...</span>
+            <p class="creditos-nota">¿Quieres linkearme? Copia este código en tu página.</p>
+            <!-- Mi botón: las 4 ecuaciones de Maxwell, Martín en katakana y martin_bits.
+                 Se muestra al doble con .mi-boton (igual que los de amigos). -->
+            <img class="boton-88 mi-boton" src="img/botones/martin.gif" width="88" height="31" alt="martin-2bits" title="martin-2bits">
             <!-- readonly = se puede seleccionar y copiar, pero no escribir -->
             <textarea class="mi-boton-codigo" readonly rows="4">&lt;a href="https://martin-2bits.github.io" target="_blank"&gt;&lt;img src="https://martin-2bits.github.io/img/botones/martin.gif" width="88" height="31" alt="martin-2bits"&gt;&lt;/a&gt;</textarea>
           </div>
@@ -600,7 +600,7 @@
     <button data-ventana="v-chat"><img class="menu-icono" src="img/iconos/chat.png" alt=""> Chat</button>
     <button data-ventana="v-novedades"><img class="menu-icono" src="img/iconos/novedades.png" alt=""> Novedades</button>
     <button data-ventana="v-creditos"><img class="menu-icono" src="img/iconos/creditos.png" alt=""> Créditos</button>
-    <button data-ventana="v-links"><img class="menu-icono" src="img/iconos/links.png" alt=""> Links</button>
+    <button data-ventana="v-amigos"><img class="menu-icono" src="img/iconos/amigos.png" alt=""> Amigos</button>
     <a href="index.html"><img class="menu-icono" src="img/iconos/salir.png" alt=""> Salir</a>
   </nav>
 

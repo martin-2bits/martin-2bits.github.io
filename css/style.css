@@ -369,9 +369,9 @@ a:hover { color: var(--acento); }
 #v-advertencia  { --x: 300px; --y: 200px; --ancho: 360px; }   /* solo se usa en celular */
 #v-creditos     { --x: 300px; --y: 70px;  --ancho: 520px; }
 #v-novedades    { --x: 340px; --y: 90px;  --ancho: 520px; height: 520px; }
-#v-links        { --x: 360px; --y: 110px; --ancho: 560px; }
+#v-amigos       { --x: 360px; --y: 110px; --ancho: 560px; }
 
-/* Links: grilla de botones 88x31 (el tamaño clásico de la vieja web).
+/* Amigos: grilla de botones 88x31 (el tamaño clásico de la vieja web).
    flex-wrap: wrap = los botones se ponen en fila y bajan a la siguiente cuando no caben. */
 .botones-amigos {
   list-style: none;
@@ -391,18 +391,9 @@ a:hover { color: var(--acento); }
 /* Los botones de amigos se muestran al DOBLE (176x62). Exactamente x2 para que
    pixelated repita cada píxel 2 veces y se vea parejo. El HTML sigue diciendo 88x31
    (su tamaño real); esta regla gana porque es más específica. */
-.botones-amigos .boton-88 { width: 176px; height: 62px; }
+.botones-amigos .boton-88,
+.mi-boton { width: 176px; height: 62px; }   /* mi botón (caja "Link me!") también al doble */
 .botones-amigos a:hover .boton-88 { outline: 1px solid var(--acento-2); }
-/* Recuadro "en diseño..." mientras no hay imagen: mismo tamaño que un botón real */
-.boton-pronto {
-  box-sizing: border-box;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px dashed var(--texto-suave);
-  color: var(--texto-suave);
-  font-size: 11px;
-}
 /* Código "Link me!" para copiar: se ve como terminal */
 .mi-boton-codigo {
   box-sizing: border-box;
