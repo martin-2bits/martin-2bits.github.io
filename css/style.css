@@ -369,6 +369,53 @@ a:hover { color: var(--acento); }
 #v-advertencia  { --x: 300px; --y: 200px; --ancho: 360px; }   /* solo se usa en celular */
 #v-creditos     { --x: 300px; --y: 70px;  --ancho: 520px; }
 #v-novedades    { --x: 340px; --y: 90px;  --ancho: 520px; height: 520px; }
+#v-links        { --x: 360px; --y: 110px; --ancho: 560px; }
+
+/* Links: grilla de botones 88x31 (el tamaño clásico de la vieja web).
+   flex-wrap: wrap = los botones se ponen en fila y bajan a la siguiente cuando no caben. */
+.botones-amigos {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 12px;
+  padding: 0;
+}
+.botones-amigos a { display: block; line-height: 0; }   /* line-height 0: sin espacio extra bajo la imagen */
+.boton-88 {
+  display: block;
+  width: 88px;
+  height: 31px;
+  image-rendering: pixelated;   /* si alguien hace zoom, los píxeles siguen nítidos */
+}
+/* Los botones de amigos se muestran al DOBLE (176x62). Exactamente x2 para que
+   pixelated repita cada píxel 2 veces y se vea parejo. El HTML sigue diciendo 88x31
+   (su tamaño real); esta regla gana porque es más específica. */
+.botones-amigos .boton-88 { width: 176px; height: 62px; }
+.botones-amigos a:hover .boton-88 { outline: 1px solid var(--acento-2); }
+/* Recuadro "en diseño..." mientras no hay imagen: mismo tamaño que un botón real */
+.boton-pronto {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px dashed var(--texto-suave);
+  color: var(--texto-suave);
+  font-size: 11px;
+}
+/* Código "Link me!" para copiar: se ve como terminal */
+.mi-boton-codigo {
+  box-sizing: border-box;
+  width: 100%;
+  margin-top: 8px;
+  padding: 6px;
+  background: #000;
+  color: var(--acento-3);
+  border: 1px solid var(--borde);
+  font-family: "Courier New", monospace;
+  font-size: 11px;
+  resize: none;
+}
 
 /* Novedades: lista tipo bitácora (log). <time> = la fecha, en verde terminal */
 .novedades { list-style: none; margin: 12px 0 0; padding: 0; font-size: 13px; }
@@ -484,7 +531,18 @@ a:hover { color: var(--acento); }
   font-family: var(--fuente-ventana);
   font-size: 12px;
 }
-.boton-inicio { height: 28px; padding: 0 10px; font-weight: bold; }
+/* inline-flex + align-items: center = el logo y la palabra "Inicio" quedan en la misma línea,
+   centrados en altura; gap = espacio entre los dos */
+.boton-inicio {
+  height: 28px;
+  padding: 0 10px;
+  font-weight: bold;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+/* Logo de Windows del botón Inicio: la imagen es de 32px, se muestra a 16px sin borronearse */
+.inicio-icono { width: 16px; height: 16px; image-rendering: pixelated; }
 .tareas { flex: 1; display: flex; gap: 3px; overflow: hidden; }
 .tarea {
   height: 28px;
@@ -540,7 +598,6 @@ a:hover { color: var(--acento); }
 
 /* Íconos del menú Inicio: la mitad del tamaño de los del escritorio */
 .menu-icono { width: 16px; height: 16px; image-rendering: pixelated; }
-
 /* ---------- 6. Estructura de cajas (inspirada en midnightarcade) ---------- */
 .marco {
   padding: 22px;

@@ -48,6 +48,7 @@ including the external services it relies on (GitHub Pages, Vercel, Neon and Wal
 | **Music player** | window `#v-reproductor` | Music that starts playing when entering the desktop. Tracks are anonymous ("SEÑAL_01", "SEÑAL_02"…). |
 | **Paint** | window `#v-paint` | Drawing with pencil, eraser, colors and undo; drawings can be published to a **public gallery** and rated from **0.5 to 5 stars**. |
 | **Chat** | window `#v-chat` | Guestbook: visitors leave messages (anonymous or with a name), published instantly. |
+| **Links** | window `#v-links` | Classic 88x31 "website buttons" linking to friends' sites, plus a "Link me!" box with the code for others to link back to Martín. |
 | **Essays ("reflexiones")** | folder `reflexiones/` | Martín's essays, each with comments and a view counter. |
 | **Moderation panel** | `admin-galeria.html` | Password-protected page to approve or delete drawings. |
 
@@ -144,6 +145,7 @@ martin-2bits.github.io/
 │   ├── bienvenida/        ←   album of the week cover
 │   ├── reflexiones/       ←   essay background
 │   ├── sitio/             ←   favicon and link preview image
+│   ├── botones/           ←   88x31 "website buttons" of friends (Links window)
 │   └── sin-usar/          ←   spare images, not used right now
 ├── mp3/                   ← player audio (track1.mp3, track2.mp3…)
 └── referencias/           ← (local only, ignored by git) screenshots of the sites that inspired the design
@@ -534,6 +536,7 @@ mouse position: `Math.ceil(fraction × 10) / 2`, which yields 0.5, 1, 1.5… up 
 | **Album of the week** | Replace `img/bienvenida/album-semana.webp` and update the `<h3>` and `<p class="album-artista">` in the Welcome window. (Done by hand: Last.fm's API now requires a Pro account.) |
 | **Add a song** | Upload `mp3/trackN.mp3` and its cover, and add an object to the `canciones` list in `js/reproductor.js`. |
 | **New window** | Copy a `<section class="ventana">`, give it a new `id="v-…"`, add its `#v-… { --x; --y; --ancho }` rule to the CSS and an icon with `data-ventana="v-…"`. If a window is renamed, also update every `data-ventana` that opens it. |
+| **Add a friend's button** | Save the 88x31 image in `img/botones/`, then copy the template comment inside the `#v-links` window of `escritorio.html` into the `<ul class="botones-amigos">` list, changing the link, image and name. |
 | **Moderate comments and chat** | https://martin-comments.vercel.app/ui |
 | **Moderate drawings** | https://martin-2bits.github.io/admin-galeria.html |
 | **See server errors** | Vercel → project → **Logs**. |
