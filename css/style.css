@@ -782,6 +782,16 @@ a:hover { color: var(--acento); }
 .estado { font-size: 14px; }
 .estado-fecha { font-size: 11px; color: var(--texto-suave); }
 
+/* Perfil ideológico (ventana Sobre mí): cabecera tipo tarjeta + link al resultado */
+.ideologia {
+  padding: 12px 14px;
+  border-left: 4px solid var(--acento);
+  background: rgba(255, 255, 255, 0.04);
+}
+.ideologia .tarjeta-categoria { margin: 0; color: var(--acento); text-transform: uppercase; font-size: 12px; }
+.ideologia h3 { margin: 4px 0; font-size: 18px; }
+.ideologia-link { margin: 4px 0 0; font-size: 13px; }
+
 
 /* ---------- 7. Reproductor ---------- */
 .reproductor {
