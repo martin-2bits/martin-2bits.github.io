@@ -483,6 +483,7 @@ a:hover { color: var(--acento); }
 .rep-volumen button,
 .adv-boton {
   background: var(--cromo);
+  color: #000;               /* sin esto, el iPhone pinta el texto de los botones azul */
   border: 2px solid;
   border-color: var(--cromo-luz) var(--cromo-oscuro) var(--cromo-oscuro) var(--cromo-luz);
   font-family: var(--fuente-ventana);
@@ -1146,7 +1147,43 @@ a:hover { color: var(--acento); }
   }
   .ventana-barra { cursor: var(--cursor-normal); }
 
-  .columnas { grid-template-columns: 1fr; }   /* una sola columna */
+  /* Una sola columna. minmax(0, 1fr) y no solo 1fr: "1fr" nunca se achica más que su
+     contenido, así que el buscador ensanchaba la columna y se salía del marco rojo.
+     Con mínimo 0, la columna siempre mide lo mismo que la pantalla. */
+  .columnas { grid-template-columns: minmax(0, 1fr); }
+
+  /* Chat: ocupa toda la pantalla (menos 8px arriba y abajo). Hay que repetir el id
+     porque la regla de PC (#v-chat, sección 5) pesa más que .ventana. */
+  #v-chat { height: calc(100% - 16px); }
+
+  /* El formulario para escribir queda SIEMPRE visible abajo, como en una app de chat:
+     sticky + bottom: 0 = se pega al borde inferior mientras los mensajes pasan por detrás. */
+  #waline-chat { padding-bottom: 0; }
+  #waline-chat [data-waline] > .wl-comment {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+    margin-bottom: 0;
+    padding: 8px 0;
+    background: var(--fondo-caja);
+    border-top: 2px dashed var(--acento-2);
+  }
+
+  /* Formulario y encabezado más compactos, para que quepan más mensajes */
+  #waline-chat [data-waline] > .wl-comment .wl-panel { margin: 0; }
+  #waline-chat [data-waline] > .wl-comment .wl-editor { margin: 6px 8px 0; }
+  #waline-chat [data-waline] > .wl-comment .wl-footer { margin: 4px 8px; }
+  #waline-chat .wl-text-number { display: none; }   /* contador de palabras */
+  #waline-chat .wl-meta-head { display: block; }    /* "N Comentarios" arriba, orden abajo */
+  #waline-chat .wl-sort { margin: 4px 0 0; }
+
+  /* El iPhone hace zoom solo al tocar una casilla con letra menor a 16px */
+  input, textarea,
+  #waline .wl-input, #waline .wl-editor,
+  #waline-chat .wl-input, #waline-chat .wl-editor,
+  .paint-publicar input { font-size: 16px; }
+  .paint-publicar input { flex-basis: 100%; }   /* el nombre en su propia fila, el botón debajo */
+
   .marco { padding: 14px; }
   .titulo-neon { font-size: 34px; padding: 10px 16px; }
   .tarea { max-width: 90px; }
