@@ -1,22 +1,24 @@
 // =====================================================================
 // avatares-magos.js — cambia la foto de cada comentario de Waline por uno
-// de los magos pixel art de img/comentarios/ (mago1.png ... mago16.png).
+// de los magos pixel art de img/comentarios/ (mago1.png ... mago24.png).
 // Lo importan chat.js y comments.js (igual que nombre-en-blanco.js).
 //
 // REGLA (por orden de llegada, contando el chat y las reflexiones juntos):
 //   - Con nombre: el primer nombre nuevo recibe el mago 1, el segundo el 2...
-//     hasta el 16, y vuelve al 1. El mismo nombre conserva siempre su mago.
+//     hasta el 24, y vuelve al 1. El mismo nombre conserva siempre su mago.
 //   - Anónimos: cada comentario recibe el siguiente mago, pero al revés:
-//     16, 15, 14... hasta el 1, y vuelve al 16.
+//     24, 23, 22... hasta el 1, y vuelve al 24.
+//   - Si alguien usó "escoger avatar" (escoger-mago.js), se respeta su mago y
+//     no gasta turno. Con nombre, ese pasa a ser su mago desde ahí en adelante.
 //   - Los 6 comentarios que existían antes de esta regla tienen su mago
 //     anotado a mano (FIJOS_...) y no gastan turno.
 // Ojo: si borras un comentario, los turnos que venían después se corren.
-// Para agregar magos: crea mago17.png... y sube CANTIDAD (eso también
+// Para agregar magos: crea mago25.png... y sube CANTIDAD (eso también
 // cambia el reparto a partir de la primera vuelta).
 // =====================================================================
 
-const CANTIDAD = 16;
-const SERVIDOR = 'https://martin-comments.vercel.app';
+export const CANTIDAD = 24;
+export const SERVIDOR = 'https://martin-comments.vercel.app';
 
 // Todas las páginas con comentarios. Al crear un ensayo, agrega su dirección.
 const PAGINAS = [
@@ -31,11 +33,18 @@ const FIJOS_ANONIMO = new Map([[2, 6], [3, 1], [6, 4], [8, 6]]);   // número de
 // import.meta.url = la dirección de ESTE archivo (js/avatares-magos.js).
 // Así la ruta a las imágenes sirve igual desde escritorio.html y desde
 // reflexiones/*.html (que están en carpetas distintas).
-function rutaMago(numero) {
+export function rutaMago(numero) {
   return new URL('../img/comentarios/mago' + numero + '.png', import.meta.url).href;
 }
 
-// Recibe todos los comentarios ({ id, nombre }) y devuelve un Map: id → mago.
+// Saca el mago elegido del campo "link" (termina en #mago7 → 7). 0 = no eligió.
+function magoElegido(link) {
+  const encontrado = /#mago(\d+)$/.exec(link || '');
+  const numero = encontrado ? Number(encontrado[1]) : 0;
+  return numero >= 1 && numero <= CANTIDAD ? numero : 0;
+}
+
+// Recibe todos los comentarios ({ id, nombre, elegido }) y devuelve un Map: id → mago.
 // % es el resto de la división: hace que la cuenta vuelva a empezar (loop).
 export function repartirMagos(comentarios) {
   const magos = new Map();
@@ -46,17 +55,21 @@ export function repartirMagos(comentarios) {
   // Waline numera los comentarios en orden: id más chico = más antiguo.
   const enOrden = [...comentarios].sort(function (a, b) { return a.id - b.id; });
 
-  for (const { id, nombre } of enOrden) {
+  for (const { id, nombre, elegido } of enOrden) {
     if (nombre && nombre !== 'Anónimo') {
-      if (!porNombre.has(nombre)) {
+      if (elegido) {
+        porNombre.set(nombre, elegido);
+      } else if (!porNombre.has(nombre)) {
         porNombre.set(nombre, (turnoNombre % CANTIDAD) + 1);          // 1, 2, 3...
         turnoNombre++;
       }
       magos.set(id, porNombre.get(nombre));
+    } else if (elegido) {
+      magos.set(id, elegido);
     } else if (FIJOS_ANONIMO.has(id)) {
       magos.set(id, FIJOS_ANONIMO.get(id));
     } else {
-      magos.set(id, CANTIDAD - (turnoAnonimo % CANTIDAD));            // 16, 15, 14...
+      magos.set(id, CANTIDAD - (turnoAnonimo % CANTIDAD));            // 24, 23, 22...
       turnoAnonimo++;
     }
   }
@@ -76,7 +89,7 @@ async function leerPagina(path) {
     const { data } = await respuesta.json();
     for (const c of data.data) {
       for (const uno of [c, ...(c.children || [])]) {
-        lista.push({ id: Number(uno.objectId), nombre: (uno.nick || '').trim() });
+        lista.push({ id: Number(uno.objectId), nombre: (uno.nick || '').trim(), elegido: magoElegido(uno.link) });
       }
     }
     total = data.totalPages;
@@ -124,6 +137,8 @@ function ponerMagos(contenedor) {
       img.alt = 'mago';
     }
   });
+  // El link #magoN es solo un dato nuestro: que el nombre no se pueda "clickear".
+  contenedor.querySelectorAll('a.wl-nick[href*="#mago"]').forEach(function (a) { a.removeAttribute('href'); });
   if (faltan.length > 0) buscarMagos(contenedor, faltan);
 }
 

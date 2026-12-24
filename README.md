@@ -124,6 +124,7 @@ martin-2bits.github.io/
 │   ├── comments.js        ← comments (Waline) on the essays
 │   ├── chat.js            ← chat / guestbook (Waline) on the desktop
 │   ├── avatares-magos.js  ← swaps comment avatars for pixel-art wizards
+│   ├── escoger-mago.js    ← "choose avatar" picker in the comment form
 │   └── contador.js        ← retro hit counter (Waline page views)
 ├── servidor-galeria/      ← gallery server (deployed SEPARATELY, on Vercel)
 │   ├── package.json
@@ -439,14 +440,18 @@ Messages are moderated in the same `/ui` panel, where they appear under `/libro-
 The `#v-chat` window opens automatically when entering the desktop.
 
 **Wizard avatars.** Instead of Waline's default profile picture, every commenter (in the chat
-and on the essays) gets one of sixteen original pixel-art wizards (`img/comentarios/mago1.png` …
-`mago16.png`, 24×24, shown at 48px with `image-rendering: pixelated`). The small module
+and on the essays) gets one of twenty-four original pixel-art wizards (`img/comentarios/mago1.png` …
+`mago24.png`, 24×24, shown at 48px with `image-rendering: pixelated`). The small module
 `js/avatares-magos.js` uses a `MutationObserver` to notice when Waline draws comments and
 swaps each avatar's `src`. Wizards are handed out in order of arrival, counting the chat and
-the essays together: each new name takes the next wizard from 1 to 16 (and keeps it), while each
-anonymous comment takes the next one from 16 down to 1; both loop. The order is worked out in
+the essays together: each new name takes the next wizard from 1 to 24 (and keeps it), while each
+anonymous comment takes the next one from 24 down to 1; both loop. The order is worked out in
 the browser from the full comment list of the pages in `PAGINAS`, so deleting a comment shifts
 the turns after it. The first six comments, older than this rule, have their wizards fixed by hand.
+Visitors can also pick a wizard themselves: `js/escoger-mago.js` adds a picker to the form and,
+on submit, stores the choice in Waline's unused `link` field (a URL ending in `#magoN`). A picked
+wizard takes no turn, and a named commenter keeps it from then on. The picker is hidden for
+logged-in users, because Waline replaces their `link` with the one from their account.
 On the server side, the `GRAVATAR_STR` environment variable of the Waline project points to
 one of the wizards, so no avatar is requested from an external service.
 

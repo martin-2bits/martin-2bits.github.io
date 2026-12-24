@@ -1089,6 +1089,25 @@ a:hover { color: var(--acento); }
   border-color: var(--cromo-luz) var(--cromo-oscuro) var(--cromo-oscuro) var(--cromo-luz);
 }
 
+/* Selector "escoger avatar" (js/escoger-mago.js), bajo la casilla del nombre */
+.escoger-mago { padding: 6px 10px; font-size: 13px; border-bottom: 2px dashed var(--borde); }
+.escoger-mago summary { color: var(--acento-2); }
+.escoger-mago img { display: block; width: 48px; height: 48px; image-rendering: pixelated; }
+.escoger-mago .mago-actual img { display: inline-block; width: 24px; height: 24px; vertical-align: middle; }
+.mago-actual { color: var(--texto-suave); }
+.mago-lista { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.mago-opcion {
+  box-sizing: content-box;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 2px solid;
+  border-color: var(--cromo-luz) var(--cromo-oscuro) var(--cromo-oscuro) var(--cromo-luz);
+  background: var(--fondo-caja);
+  color: var(--texto);
+  font-size: 24px;
+}
+.mago-opcion[aria-pressed="true"] { border-color: var(--acento-2); }   /* el elegido */
 
 /* Panel de moderación de la galería (admin-galeria.html) */
 .admin { max-width: 900px; margin: 30px auto; background-color: var(--fondo-caja); }
@@ -1173,6 +1192,8 @@ a:hover { color: var(--acento); }
   #waline-chat [data-waline] > .wl-comment .wl-panel { margin: 0; }
   #waline-chat [data-waline] > .wl-comment .wl-editor { margin: 6px 8px 0; }
   #waline-chat [data-waline] > .wl-comment .wl-footer { margin: 4px 8px; }
+  .escoger-mago img, .mago-opcion { width: 24px; height: 24px; }   /* magos a tamaño real: ocupan menos alto */
+  .mago-opcion { padding: 4px; font-size: 16px; line-height: 1; }
   #waline-chat .wl-text-number { display: none; }   /* contador de palabras */
   #waline-chat .wl-meta-head { display: block; }    /* "N Comentarios" arriba, orden abajo */
   #waline-chat .wl-sort { margin: 4px 0 0; }
