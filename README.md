@@ -439,11 +439,14 @@ Messages are moderated in the same `/ui` panel, where they appear under `/libro-
 The `#v-chat` window opens automatically when entering the desktop.
 
 **Wizard avatars.** Instead of Waline's default profile picture, every commenter (in the chat
-and on the essays) gets one of six original pixel-art wizards (`img/comentarios/mago1.png` …
-`mago6.png`, 24×24, shown at 48px with `image-rendering: pixelated`). The small module
+and on the essays) gets one of sixteen original pixel-art wizards (`img/comentarios/mago1.png` …
+`mago16.png`, 24×24, shown at 48px with `image-rendering: pixelated`). The small module
 `js/avatares-magos.js` uses a `MutationObserver` to notice when Waline draws comments and
-swaps each avatar's `src`. The wizard is picked from a simple hash of the commenter's name, so
-the same name always gets the same wizard; anonymous comments are spread out by comment id.
+swaps each avatar's `src`. Wizards are handed out in order of arrival, counting the chat and
+the essays together: each new name takes the next wizard from 1 to 16 (and keeps it), while each
+anonymous comment takes the next one from 16 down to 1; both loop. The order is worked out in
+the browser from the full comment list of the pages in `PAGINAS`, so deleting a comment shifts
+the turns after it. The first six comments, older than this rule, have their wizards fixed by hand.
 On the server side, the `GRAVATAR_STR` environment variable of the Waline project points to
 one of the wizards, so no avatar is requested from an external service.
 
@@ -532,7 +535,7 @@ mouse position: `Math.ceil(fraction × 10) / 2`, which yields 0.5, 1, 1.5… up 
 
 | Task | How |
 |---|---|
-| **New essay** | Copy `reflexiones/primer-ensayo.html`, change the title and text, and add an `<li>` with the link in `reflexiones/index.html` **and** in the `#v-reflexiones` window of `escritorio.html`. |
+| **New essay** | Copy `reflexiones/primer-ensayo.html`, change the title and text, and add an `<li>` with the link in `reflexiones/index.html` **and** in the `#v-reflexiones` window of `escritorio.html`. Also add its path to `PAGINAS` in `js/avatares-magos.js`. |
 | **Album of the week** | Replace `img/bienvenida/album-semana.webp` and update the `<h3>` and `<p class="album-artista">` in the Welcome window. (Done by hand: Last.fm's API now requires a Pro account.) |
 | **Add a song** | Upload `mp3/trackN.mp3` and its cover, and add an object to the `canciones` list in `js/reproductor.js`. |
 | **New window** | Copy a `<section class="ventana">`, give it a new `id="v-…"`, add its `#v-… { --x; --y; --ancho }` rule to the CSS and an icon with `data-ventana="v-…"`. If a window is renamed, also update every `data-ventana` that opens it. |
