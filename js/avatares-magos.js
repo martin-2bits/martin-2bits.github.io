@@ -10,6 +10,9 @@
 //     24, 23, 22... hasta el 1, y vuelve al 24.
 //   - Si alguien usó "escoger avatar" (escoger-mago.js), se respeta su mago y
 //     no gasta turno. Con nombre, ese pasa a ser su mago desde ahí en adelante.
+//   - El administrador (con sesión iniciada) tiene siempre mago-admin.gif, que
+//     nadie más puede usar, y no gasta turno. Quién es admin lo dice el
+//     servidor de Waline, no el nombre: escribir "Martín" no basta.
 //   - Los 6 comentarios que existían antes de esta regla tienen su mago
 //     anotado a mano (FIJOS_...) y no gastan turno.
 // Ojo: si borras un comentario, los turnos que venían después se corren.
@@ -34,7 +37,8 @@ const FIJOS_ANONIMO = new Map([[2, 6], [3, 1], [6, 4], [8, 6]]);   // número de
 // Así la ruta a las imágenes sirve igual desde escritorio.html y desde
 // reflexiones/*.html (que están en carpetas distintas).
 export function rutaMago(numero) {
-  return new URL('../img/comentarios/mago' + numero + '.png', import.meta.url).href;
+  const archivo = numero === 'admin' ? 'mago-admin.gif' : 'mago' + numero + '.png';
+  return new URL('../img/comentarios/' + archivo, import.meta.url).href;
 }
 
 // Saca el mago elegido del campo "link" (termina en #mago7 → 7). 0 = no eligió.
@@ -44,7 +48,7 @@ function magoElegido(link) {
   return numero >= 1 && numero <= CANTIDAD ? numero : 0;
 }
 
-// Recibe todos los comentarios ({ id, nombre, elegido }) y devuelve un Map: id → mago.
+// Recibe todos los comentarios ({ id, nombre, elegido, admin }) y devuelve un Map: id → mago.
 // % es el resto de la división: hace que la cuenta vuelva a empezar (loop).
 export function repartirMagos(comentarios) {
   const magos = new Map();
@@ -55,8 +59,10 @@ export function repartirMagos(comentarios) {
   // Waline numera los comentarios en orden: id más chico = más antiguo.
   const enOrden = [...comentarios].sort(function (a, b) { return a.id - b.id; });
 
-  for (const { id, nombre, elegido } of enOrden) {
-    if (nombre && nombre !== 'Anónimo') {
+  for (const { id, nombre, elegido, admin } of enOrden) {
+    if (admin) {
+      magos.set(id, 'admin');
+    } else if (nombre && nombre !== 'Anónimo') {
       if (elegido) {
         porNombre.set(nombre, elegido);
       } else if (!porNombre.has(nombre)) {
@@ -89,7 +95,12 @@ async function leerPagina(path) {
     const { data } = await respuesta.json();
     for (const c of data.data) {
       for (const uno of [c, ...(c.children || [])]) {
-        lista.push({ id: Number(uno.objectId), nombre: (uno.nick || '').trim(), elegido: magoElegido(uno.link) });
+        lista.push({
+          id: Number(uno.objectId),
+          nombre: (uno.nick || '').trim(),
+          elegido: magoElegido(uno.link),
+          admin: uno.type === 'administrator',   // lo pone el servidor según la cuenta
+        });
       }
     }
     total = data.totalPages;

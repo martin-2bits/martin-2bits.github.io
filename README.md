@@ -452,6 +452,8 @@ Visitors can also pick a wizard themselves: `js/escoger-mago.js` adds a picker t
 on submit, stores the choice in Waline's unused `link` field (a URL ending in `#magoN`). A picked
 wizard takes no turn, and a named commenter keeps it from then on. The picker is hidden for
 logged-in users, because Waline replaces their `link` with the one from their account.
+The site owner has an exclusive animated wizard (`mago-admin.gif`): it is shown only on comments
+that Waline's server marks as `type: 'administrator'`, so typing the owner's name is not enough.
 On the server side, the `GRAVATAR_STR` environment variable of the Waline project points to
 one of the wizards, so no avatar is requested from an external service.
 

@@ -1089,6 +1089,11 @@ a:hover { color: var(--acento); }
   border-color: var(--cromo-luz) var(--cromo-oscuro) var(--cromo-oscuro) var(--cromo-luz);
 }
 
+/* Iconito de administrador de Waline: tapaba la pipa de mago-admin.gif, que ya
+   deja claro (corona y marco dorado) quién es el admin. */
+#waline .administrator-icon,
+#waline-chat .administrator-icon { display: none; }
+
 /* Selector "escoger avatar" (js/escoger-mago.js), bajo la casilla del nombre */
 .escoger-mago { padding: 6px 10px; font-size: 13px; border-bottom: 2px dashed var(--borde); }
 .escoger-mago summary { color: var(--acento-2); }
